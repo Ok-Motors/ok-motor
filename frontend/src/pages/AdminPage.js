@@ -622,6 +622,16 @@ const AdminPage = () => {
       return null;
     };
 
+    // Backend sends monthKey "YYYY-MM" with sellAmount/serviceAmount/buyAmount.
+    const key = `${year}-${String(monthIndex + 1).padStart(2, "0")}`;
+    const cur = monthly.find((m) => m.monthKey === key);
+    if (monthly.some((m) => m.monthKey)) {
+      return {
+        revenue: (cur?.sellAmount || 0) + (cur?.serviceAmount || 0),
+        expenses: cur?.buyAmount || 0,
+      };
+    }
+
     let found = false;
     let rev = 0;
     let exp = 0;

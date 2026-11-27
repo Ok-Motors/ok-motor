@@ -295,7 +295,7 @@ exports.getOwnerDashboardStats = async (req, res) => {
       monthlyServiceData,
     ] = await Promise.all([
       BuyLetter.aggregate([
-        { $match: buyMatch },
+        { $match: matchCriteria },
         {
           $group: {
             _id: null,
@@ -305,7 +305,7 @@ exports.getOwnerDashboardStats = async (req, res) => {
         },
       ]),
       SellLetter.aggregate([
-        { $match: sellMatch },
+        { $match: matchCriteria },
         {
           $group: {
             _id: null,
@@ -315,7 +315,7 @@ exports.getOwnerDashboardStats = async (req, res) => {
         },
       ]),
       Service.aggregate([
-        { $match: serviceMatch },
+        { $match: matchCriteria },
         {
           $group: {
             _id: null,
@@ -324,9 +324,9 @@ exports.getOwnerDashboardStats = async (req, res) => {
           },
         },
       ]),
-      getMonthlyData(BuyLetter, buyMatch),
-      getMonthlyData(SellLetter, sellMatch),
-      getMonthlyData(Service, serviceMatch),
+      getMonthlyData(BuyLetter, matchCriteria),
+      getMonthlyData(SellLetter, matchCriteria),
+      getMonthlyData(Service, matchCriteria),
     ]);
 
     const [recentBuy, recentSell, recentService, recentAdvance] =

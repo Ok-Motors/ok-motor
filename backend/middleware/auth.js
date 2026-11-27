@@ -13,7 +13,7 @@ const protect = async (req, res, next) => {
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
       req.user = await User.findById(decoded.id).select("-password");
-      if (!req.user) {
+      if (!req.user || req.user.status === "inactive") {
         console.log("User not found in database for ID:", decoded.id);
         return res
           .status(401)

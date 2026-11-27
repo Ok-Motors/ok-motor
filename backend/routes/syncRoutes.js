@@ -42,7 +42,9 @@ router.post(
     try {
       for (const doc of documents) {
         try {
-          const { synced, localOnly, syncedAt, ...cleanDoc } = doc;
+          // eslint-disable-next-line no-unused-vars
+          const { synced, localOnly, syncedAt, user, createdAt, __v, ...cleanDoc } = doc;
+          delete cleanDoc._id;
 
           const isValidObjectId =
             doc._id &&
@@ -182,7 +184,8 @@ router.post(
       try {
         for (const doc of documents) {
           try {
-            const { synced, localOnly, syncedAt, ...cleanDoc } = doc;
+            const { synced, localOnly, syncedAt, user, createdAt, __v, ...cleanDoc } = doc;
+            delete cleanDoc._id;
 
             let existingDoc = null;
             if (doc._id) {

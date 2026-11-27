@@ -6,6 +6,35 @@ const PUC = require("../models/PUC");
 const Insurance = require("../models/Insurance");
 const mongoose = require("mongoose");
 
+// One letter per vehicle: a re-made letter for the same registration replaces the
+// old one, so only the latest (by saleDate, then createdAt) counts in totals.
+const latestPerVehicle = (match = {}) => [
+  { $match: match },
+  { $sort: { saleDate: -1, createdAt: -1 } },
+  {
+    $group: {
+      _id: {
+        $let: {
+          vars: {
+            reg: {
+              $toUpper: {
+                $replaceAll: {
+                  input: { $ifNull: ["$registrationNumber", ""] },
+                  find: " ",
+                  replacement: "",
+                },
+              },
+            },
+          },
+          in: { $cond: [{ $eq: ["$$reg", ""] }, { $toString: "$_id" }, "$$reg"] },
+        },
+      },
+      doc: { $first: "$$ROOT" },
+    },
+  },
+  { $replaceRoot: { newRoot: "$doc" } },
+];
+
 const getMonthlyData = async (model, matchCriteria = {}) => {
   const currentDate = new Date();
   // 12 months so the dashboard can offer 1M / 3M / 6M / 1Y ranges.
@@ -28,10 +57,13 @@ const getMonthlyData = async (model, matchCriteria = {}) => {
       ? "$serviceDate"
       : "$saleDate";
 
+  const isLetter =
+    model.modelName === "BuyLetter" || model.modelName === "SellLetter";
   return model.aggregate([
+    ...(isLetter ? latestPerVehicle(matchCriteria) : []),
     {
       $match: {
-        ...matchCriteria,
+        ...(isLetter ? {} : matchCriteria),
         [dateField.replace("$", "")]: { $gte: sixMonthsAgo },
       },
     },
@@ -295,7 +327,7 @@ exports.getOwnerDashboardStats = async (req, res) => {
       monthlyServiceData,
     ] = await Promise.all([
       BuyLetter.aggregate([
-        { $match: matchCriteria },
+        ...latestPerVehicle(matchCriteria),
         {
           $group: {
             _id: null,
@@ -305,7 +337,7 @@ exports.getOwnerDashboardStats = async (req, res) => {
         },
       ]),
       SellLetter.aggregate([
-        { $match: matchCriteria },
+        ...latestPerVehicle(matchCriteria),
         {
           $group: {
             _id: null,
@@ -437,6 +469,7 @@ exports.getDashboardStats = async (req, res) => {
       monthlyServiceData,
     ] = await Promise.all([
       BuyLetter.aggregate([
+        ...latestPerVehicle(),
         {
           $group: {
             _id: null,
@@ -446,6 +479,7 @@ exports.getDashboardStats = async (req, res) => {
         },
       ]),
       SellLetter.aggregate([
+        ...latestPerVehicle(),
         {
           $group: {
             _id: null,

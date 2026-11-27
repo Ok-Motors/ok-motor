@@ -5,14 +5,14 @@ const asyncHandler = require("express-async-handler");
 const loginUser = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
-  const user = await User.findOne({ email });
+  const user = await User.findOne({ email: String(email || "") });
 
-  if (!user) {
+  if (!user || user.status === "inactive") {
     res.status(401);
     throw new Error("Invalid email or password");
   }
 
-  if (await user.matchPassword(password)) {
+  if (await user.matchPassword(String(password || ""))) {
     res.json({
       _id: user._id,
       name: user.name,

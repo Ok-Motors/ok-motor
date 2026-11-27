@@ -165,7 +165,6 @@ app.use((error, req, res, next) => {
     return res.status(403).json({
       message: "CORS error: Origin not allowed",
       origin: req.headers.origin,
-      allowedOrigins: getAllowedOrigins(),
     });
   }
 

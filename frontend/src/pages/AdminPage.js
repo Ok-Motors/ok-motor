@@ -44,7 +44,7 @@ import AuthContext from "../context/AuthContext";
 import AppSidebar from "../components/common/AppSidebar";
 import axios from "axios";
 import BikeHistory from "../components/BikeHistory";
-import { Bar, Doughnut, Line } from "react-chartjs-2";
+import { Doughnut, Line } from "react-chartjs-2";
 
 ChartJS.register(
   CategoryScale,
@@ -1099,6 +1099,8 @@ const AdminPage = () => {
         "count",
       ]),
     );
+    const bought = monthly.map((item) => numeric(item, ["buy"]));
+    const serviced = monthly.map((item) => numeric(item, ["service"]));
     const chartLabels = labels.length ? labels : ["Current"];
     const chartRevenue = revenue.length
       ? revenue
@@ -1113,6 +1115,21 @@ const AdminPage = () => {
       responsive: true,
       maintainAspectRatio: false,
       animation: { duration: 1400, easing: "easeOutQuart" },
+      // Lines/bars grow up from the x-axis on load.
+      animations: {
+        y: {
+          duration: 1400,
+          easing: "easeOutQuart",
+          from: (ctx) =>
+            ctx.type === "data" && ctx.chart.scales?.y
+              ? ctx.chart.scales.y.getPixelForValue(0)
+              : undefined,
+          delay: (ctx) =>
+            ctx.type === "data" && ctx.mode === "default"
+              ? ctx.dataIndex * 120 + ctx.datasetIndex * 200
+              : 0,
+        },
+      },
       plugins: { legend: { position: "bottom" } },
       scales: { y: { beginAtZero: true } },
     };
@@ -1137,16 +1154,29 @@ const AdminPage = () => {
         },
       ],
     };
+    const line = (label, data, color) => ({
+      label,
+      data,
+      borderColor: color,
+      backgroundColor: color,
+      tension: 0.35,
+      pointRadius: 4,
+      pointHoverRadius: 6,
+      borderWidth: 2.5,
+    });
     const salesData = {
       labels: chartLabels,
       datasets: [
-        {
-          label: "Sales",
-          data: chartSales,
-          backgroundColor: "#0E0F3B",
-          borderRadius: 6,
-        },
+        line("Bought", bought.length ? bought : [dashboardData.totalBuyLetters || 0], "#f7931e"),
+        line("Sold", chartSales, "#0E0F3B"),
+        line("Services", serviced.length ? serviced : [dashboardData.totalServices || 0], "#38bdf8"),
       ],
+    };
+    const doughnutOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { animateRotate: true, animateScale: true, duration: 1400, easing: "easeOutQuart" },
+      plugins: { legend: { position: "bottom" } },
     };
     const distributionData = {
       labels: ["Bought", "Sold", "Services"],
@@ -1240,10 +1270,10 @@ const AdminPage = () => {
                   color: "#0E0F3B",
                 }}
               />
-              Sales Trend
+              Bought vs Sold vs Services
             </h3>
             <div className="chart-wrapper">
-              <Bar data={salesData} options={chartOptions} />
+              <Line data={salesData} options={chartOptions} />
             </div>
           </article>
           <article className="chart-card">
@@ -1259,7 +1289,7 @@ const AdminPage = () => {
               Business Distribution
             </h3>
             <div className="chart-wrapper chart-wrapper-doughnut">
-              <Doughnut data={distributionData} options={chartOptions} />
+              <Doughnut data={distributionData} options={doughnutOptions} />
             </div>
           </article>
         </div>

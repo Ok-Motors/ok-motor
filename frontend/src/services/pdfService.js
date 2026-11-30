@@ -2254,8 +2254,10 @@ class PDFService {
 
     return String(text)
       .replace(/₹/g, "Rs. ")
-
-      .replace(/[^\u0020-\u00FF]/g, "");
+      .replace(/\r\n?/g, "\n")
+      .replace(/\t/g, " ")
+      // Keep newlines: the letter layout splits paragraphs on them.
+      .replace(/[^\n -ÿ]/g, "");
   }
 
   async generateLetterHeadPDFOffline(letterData, previewOnly = false) {

@@ -2413,9 +2413,25 @@ class PDFService {
       });
       yPosition -= 20;
 
+      // Wrap a line to maxWidth; collapses runs of spaces/tabs.
+      const wrapText = (text, f, size, maxWidth) => {
+        const out = [];
+        let line = "";
+        for (const word of String(text).trim().split(/\s+/).filter(Boolean)) {
+          const test = line ? `${line} ${word}` : word;
+          if (line && f.widthOfTextAtSize(test, size) > maxWidth) {
+            out.push(line);
+            line = word;
+          } else line = test;
+        }
+        if (line) out.push(line);
+        return out;
+      };
+
       const toLines = String(sanitizedData.to || "")
         .replace(/\r\n/g, "\n")
-        .split("\n");
+        .split("\n")
+        .flatMap((l) => wrapText(l, font, headerFontSize, contentWidth));
       for (const line of toLines) {
         checkPageBreak(20);
         currentPage.drawText(line, {
@@ -2449,12 +2465,25 @@ class PDFService {
         color: rgb(0, 0, 0),
       });
 
-      currentPage.drawText(sanitizedData.subject, {
-        x: 126,
-        y: yPosition,
-        size: headerFontSize,
-        font: fontBold,
-        color: rgb(0, 0, 0),
+      const subjectX =
+        58 + fontBold.widthOfTextAtSize("Subject: ", headerFontSize);
+      wrapText(
+        sanitizedData.subject,
+        fontBold,
+        headerFontSize,
+        contentX + contentWidth - subjectX,
+      ).forEach((line, i) => {
+        if (i > 0) {
+          yPosition -= 19;
+          checkPageBreak(20);
+        }
+        currentPage.drawText(line, {
+          x: subjectX,
+          y: yPosition,
+          size: headerFontSize,
+          font: fontBold,
+          color: rgb(0, 0, 0),
+        });
       });
       yPosition -= 40;
 

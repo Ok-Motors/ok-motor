@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
 import axios from "axios";
+import JSZip from "jszip";
+import { saveAs } from "file-saver";
 import {
   ChevronRight,
   FileText,
@@ -38,6 +40,10 @@ const ServiceHistory = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [downloadProgress, setDownloadProgress] = useState(0);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [zipMonth, setZipMonth] = useState(() =>
+    new Date().toISOString().slice(0, 7),
+  );
+  const [zipStatus, setZipStatus] = useState("");
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [confirmTargetId, setConfirmTargetId] = useState(null);
@@ -577,8 +583,7 @@ const ServiceHistory = () => {
           const url = window.URL.createObjectURL(result.blob);
           const link = document.createElement("a");
           link.href = url;
-          const reg = bill.registrationNumber || bill._id || bill.billNumber;
-          link.setAttribute("download", `OKM-SERVICE-${reg}.pdf`);
+          link.setAttribute("download", billFileName(bill));
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
@@ -596,6 +601,44 @@ const ServiceHistory = () => {
         delete newState[billId];
         return newState;
       });
+    }
+  };
+
+  // File name uses the bill number (OKMTR-2026-27-00012), never the Mongo id.
+  const billFileName = (bill) =>
+    `${String(bill.billNumber || bill.registrationNumber || "service-bill").replace(/[\\/:*?"<>|\s]+/g, "-")}.pdf`;
+
+  const handleDownloadMonthZip = async () => {
+    const bills = serviceBills.filter(
+      (b) => String(b.serviceDate || b.createdAt || "").slice(0, 7) === zipMonth,
+    );
+    if (bills.length === 0) {
+      alert("No service bills found for " + zipMonth);
+      return;
+    }
+    try {
+      setIsDownloading(true);
+      const zip = new JSZip();
+      const used = new Set();
+      for (let i = 0; i < bills.length; i++) {
+        setZipStatus(`Preparing ${i + 1} / ${bills.length}`);
+        const result = await pdfService.generateServiceBillPDF(bills[i], true);
+        if (!result.success || !result.blob) continue;
+        let name = billFileName(bills[i]);
+        while (used.has(name)) name = name.replace(".pdf", `-${i}.pdf`);
+        used.add(name);
+        zip.file(name, result.blob);
+      }
+      if (used.size === 0) throw new Error("No PDFs could be generated");
+      setZipStatus("Zipping...");
+      const blob = await zip.generateAsync({ type: "blob" });
+      saveAs(blob, `service-bills-${zipMonth}.zip`);
+    } catch (error) {
+      console.error("Error creating ZIP:", error);
+      alert("Failed to create ZIP. Please try again.");
+    } finally {
+      setZipStatus("");
+      setIsDownloading(false);
     }
   };
 
@@ -813,6 +856,23 @@ const ServiceHistory = () => {
                   style={styles.searchInput}
                 />
               </div>
+            </div>
+            <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+              <input
+                type="month"
+                value={zipMonth}
+                onChange={(e) => setZipMonth(e.target.value)}
+                style={styles.searchInput}
+                title="Month"
+              />
+              <button
+                type="button"
+                onClick={handleDownloadMonthZip}
+                disabled={isDownloading}
+                style={{ padding: "8px 12px", cursor: "pointer" }}
+              >
+                <Download size={14} /> {zipStatus || "Month ZIP"}
+              </button>
             </div>
             <HistoryExportToolbar
               rows={filteredServiceBills}

@@ -575,7 +575,7 @@ class PDFService {
       try {
         if (!previewOnly) {
           const filename = `service-bill-${
-            billData._id || billData.registrationNumber || Date.now()
+            billData.billNumber || billData.registrationNumber || billData._id || Date.now()
           }.pdf`;
           saveRes = await fileSaveService.savePdfToDefaultDir(
             filename,
@@ -1575,8 +1575,8 @@ class PDFService {
       let saveRes = null;
       if (!previewOnly) {
         const filename = `service-bill-${
-          serviceBill._id || serviceBill.registrationNumber
-        }-${Date.now()}.pdf`;
+          serviceBill.billNumber || serviceBill.registrationNumber || serviceBill._id
+        }.pdf`;
         saveRes = await fileSaveService.savePdfToDefaultDir(
           filename,
           pdfBytes,

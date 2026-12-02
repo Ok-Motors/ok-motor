@@ -159,8 +159,11 @@
       });
     </script>
     <script src="./top-banner.js" defer></script>
+    <link rel="stylesheet" href="./inventory-bb.css" />
+    <link rel="stylesheet" href="./bb-theme.css" />
   </head>
   <body>
+    <script src="./preloader.js"></script>
     <div class="top-banner" id="topBanner" role="banner">
       <div class="top-banner-container">
         <div class="top-banner-left">
@@ -335,156 +338,773 @@
         </div>
       </div>
     </header>
-    <section
-      class="hero-section"
-      itemscope
-      itemtype="https://schema.org/ItemList"
-    >
-      <div class="hero-slider">
-        <div
-          class="hero-slide active"
-          style="
-            background-image: url(&quot;https://m.media-amazon.com/images/I/71H3Wsh8rrL._AC_UF1000,1000_QL80_.jpg&quot;);
-          "
-        ></div>
-        <div
-          class="hero-slide"
-          style="
-            background-image: url(&quot;https://wallpapercave.com/wp/wp12477050.jpg&quot;);
-          "
-        ></div>
-        <div
-          class="hero-slide"
-          style="
-            background-image: url(&quot;https://www.bmw-m.com/content/dam/bmw/marketBMW_M/www_bmw-m_com/topics/magazine-article-pool/2024/wallpaper/m-wallpaper/3-0-csl/bmw-3-0-csl-mi-05.jpg&quot;);
-          "
-        ></div>
-        <div
-          class="hero-slide"
-          style="
-            background-image: url(&quot;https://wallpapers.com/images/hd/ktm-duke-390-front-angle-o247jx7vlg7ct83k.jpg&quot;);
-          "
-        ></div>
-        <div
-          class="hero-slide"
-          style="
-            background-image: url(&quot;https://www.hdwallpapers.in/download/bmw_f30_widebody_car_4k_8k_hd_cars-1366x768.jpg&quot;);
-          "
-        ></div>
-        <div
-          class="hero-slide"
-          style="
-            background-image: url(&quot;https://wallpapers.com/images/hd/ktm-duke-pictures-zapyw35oajg0sraj.jpg&quot;);
-          "
-        ></div>
-      </div>
-      <div class="hero-container">
-        <div class="hero-content">
-          <span class="hero-label">Our Vehicles</span>
-          <h1 itemprop="name">
-            <span class="hero-title-line1">Certified Pre-Owned</span>
-            <span class="hero-title-line2">Bikes & Cars for Sale in Bihar</span>
-          </h1>
-          <p class="hero-subtitle">
-            Get basic details and get an estimated market price for your
-            vehicle.
-          </p>
-        </div>
-      </div>
-    </section>
+    <div class="hero-section" style="padding-top:10px;min-height:0;height:auto;background:none">
+      <h1
+        style="
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+        "
+      >
+        Second Hand Bikes for Sale in Bihar, Bihar
+      </h1>
+      <section class="inventory-section full-inventory">
+        <div class="inventory-content">
+          <div class="filters-container">
+            <div class="desktop-filters">
+              <button class="filter-btn" data-filter="all">
+                <span data-translate="All Bikes">All Bikes</span>
+              </button>
 
-    <div class="filters-container">
-      <div class="desktop-filters">
-        <div class="filter-group">
-          <button
-            class="filter-btn"
-            data-filter="all"
-            aria-label="Show all vehicles"
-          >
-            <i class="fas fa-th" aria-hidden="true"></i> All Vehicles
-          </button>
-        </div>
-        <div class="filter-group">
-          <button
-            class="filter-btn"
-            data-filter="price"
-            aria-label="Filter by price range"
-            aria-expanded="false"
-          >
-            Price <i class="fas fa-chevron-down" aria-hidden="true"></i>
-          </button>
-          <div class="filter-dropdown" id="price-dropdown">
-            <h4>Price Range</h4>
-            <div id="price-options"></div>
+              <div class="filter-group">
+                <button class="filter-btn" data-filter="price">
+                  <span data-translate="Price">Price</span>
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="filter-dropdown" id="price-dropdown">
+                  <div class="price-presets">
+                    <button class="price-preset" data-min="0" data-max="50000">
+                      <span data-translate="Under 50K">Under 50K</span>
+                    </button>
+                    <button
+                      class="price-preset"
+                      data-min="50000"
+                      data-max="100000"
+                    >
+                      <span data-translate="50K-1L">50K-1L</span>
+                    </button>
+                    <button
+                      class="price-preset"
+                      data-min="100000"
+                      data-max="200000"
+                    >
+                      <span data-translate="1L-2L">1L-2L</span>
+                    </button>
+                    <button
+                      class="price-preset"
+                      data-min="200000"
+                      data-max="500000"
+                    >
+                      <span data-translate="2L-5L">2L-5L</span>
+                    </button>
+                    <button class="price-preset" data-min="500000">
+                      <span data-translate="5L+">5L+</span>
+                    </button>
+                  </div>
+                  <div class="price-range-inputs">
+                    <div class="range-input">
+                      <label for="min-price">Min</label>
+                      <input type="number" id="min-price" placeholder="Min" />
+                    </div>
+                    <div class="range-input">
+                      <label for="max-price">Max</label>
+                      <input type="number" id="max-price" placeholder="Max" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <button class="filter-btn" data-filter="brand">
+                  <span data-translate="Brand">Brand</span>
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="filter-dropdown" id="brand-dropdown">
+                  <div class="brand-options">
+                    <button class="filter-option" data-brand="Royal Enfield">
+                      Royal Enfield
+                    </button>
+                    <button class="filter-option" data-brand="Bajaj">
+                      Bajaj
+                    </button>
+                    <button class="filter-option" data-brand="Hero">
+                      Hero
+                    </button>
+                    <button class="filter-option" data-brand="Yamaha">
+                      Yamaha
+                    </button>
+                    <button class="filter-option" data-brand="KTM">KTM</button>
+                    <button class="filter-option" data-brand="TVS">TVS</button>
+                    <button class="filter-option" data-brand="Maruti">Maruti</button>
+                    <button class="filter-option" data-brand="Hyundai">Hyundai</button>
+                    <button class="filter-option" data-brand="Tata">Tata</button>
+                    <button class="filter-option" data-brand="Mahindra">Mahindra</button>
+                    <button class="filter-option" data-brand="Toyota">Toyota</button>
+                    <button class="filter-option" data-brand="Kia">Kia</button>
+                    <button class="filter-option" data-brand="Honda">
+                      Honda
+                    </button>
+                    <button class="filter-option" data-brand="Suzuki">
+                      Suzuki
+                    </button>
+                    <button class="filter-option" data-brand="Kawasaki">
+                      Kawasaki
+                    </button>
+                    <button class="filter-option" data-brand="Ola">Ola</button>
+                    <button class="filter-option" data-brand="Ather">
+                      Ather
+                    </button>
+                    <button class="filter-option" data-brand="Triumph">
+                      Triumph
+                    </button>
+                    <button class="filter-option" data-brand="Harley-Davidson">
+                      Harley-Davidson
+                    </button>
+                    <button class="filter-option" data-brand="BMW">BMW</button>
+                    <button class="filter-option" data-brand="Ducati">
+                      Ducati
+                    </button>
+                    <button class="filter-option" data-brand="Aprilia">
+                      Aprilia
+                    </button>
+                    <button class="filter-option" data-brand="Husqvarna">
+                      Husqvarna
+                    </button>
+                    <button class="filter-option" data-brand="Yezdi">
+                      Yezdi
+                    </button>
+                    <button class="filter-option" data-brand="Indian">
+                      Indian
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <button class="filter-btn" data-filter="year">
+                  <span data-translate="Year">Year</span>
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="filter-dropdown" id="year-dropdown">
+                  <div class="year-range">
+                    <div class="range-values">
+                      <span id="year-min-value">2015</span> -
+                      <span id="year-max-value">2024</span>
+                    </div>
+                    <div class="range-sliders">
+                      <input
+                        type="range"
+                        id="year-min"
+                        min="2000"
+                        max="2024"
+                        value="2015"
+                      />
+                      <input
+                        type="range"
+                        id="year-max"
+                        min="2000"
+                        max="2024"
+                        value="2024"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <button class="filter-btn" data-filter="km">
+                  <span data-translate="KM Driven">KM Driven</span>
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="filter-dropdown" id="km-dropdown">
+                  <div class="km-range">
+                    <div class="range-values">
+                      <span id="km-min-value">0</span> -
+                      <span id="km-max-value">50,000</span> km
+                    </div>
+                    <div class="range-sliders">
+                      <input
+                        type="range"
+                        id="km-min"
+                        min="0"
+                        max="100000"
+                        value="0"
+                        step="1000"
+                      />
+                      <input
+                        type="range"
+                        id="km-max"
+                        min="0"
+                        max="100000"
+                        value="50000"
+                        step="1000"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <button class="filter-btn" data-filter="owner">
+                  <span data-translate="Ownership">Ownership</span>
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="filter-dropdown" id="owner-dropdown">
+                  <div class="ownership-options">
+                    <button class="filter-option" data-owner="1">
+                      <span data-translate="1st Owner">1st Owner</span>
+                    </button>
+                    <button class="filter-option" data-owner="2">
+                      <span data-translate="2nd Owner">2nd Owner</span>
+                    </button>
+                    <button class="filter-option" data-owner="3">
+                      <span data-translate="3+ Owner">3+ Owner</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <button class="filter-btn" data-filter="fuel">
+                  <span data-translate="Fuel Type">Fuel Type</span>
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="filter-dropdown" id="fuel-dropdown">
+                  <div class="fuel-options">
+                    <button class="filter-option" data-fuel="Petrol">
+                      <span data-translate="Petrol">Petrol</span>
+                    </button>
+                    <button class="filter-option" data-fuel="Electric">
+                      <span data-translate="Electric">Electric</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="filter-group sort-dropdown">
+                <button class="sort-btn">
+                  <span id="sort-text" data-translate="Sort: Default"
+                    >Sort: Default</span
+                  >
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="sort-options">
+                  <button class="sort-option" data-sort="default">
+                    <span data-translate="Default">Default</span>
+                  </button>
+                  <button class="sort-option" data-sort="price-low">
+                    <span data-translate="Price: Low to High"
+                      >Price: Low to High</span
+                    >
+                  </button>
+                  <button class="sort-option" data-sort="price-high">
+                    <span data-translate="Price: High to Low"
+                      >Price: High to Low</span
+                    >
+                  </button>
+                  <button class="sort-option" data-sort="year-new">
+                    <span data-translate="Year: Newest First"
+                      >Year: Newest First</span
+                    >
+                  </button>
+                  <button class="sort-option" data-sort="year-old">
+                    <span data-translate="Year: Oldest First"
+                      >Year: Oldest First</span
+                    >
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mobile-filters-container">
+            <div class="mobile-filters">
+              <div class="mobile-filters-header">
+                <h3 data-translate="Filters">Filters</h3>
+                <button class="close-filters-btn">&times;</button>
+              </div>
+
+              <div class="mobile-filter-group">
+                <h4 data-translate="Price">Price</h4>
+                <div class="price-presets">
+                  <button class="price-preset" data-min="0" data-max="50000">
+                    <span data-translate="Under 50K">Under 50K</span>
+                  </button>
+                  <button
+                    class="price-preset"
+                    data-min="50000"
+                    data-max="100000"
+                  >
+                    <span data-translate="50K-1L">50K-1L</span>
+                  </button>
+                  <button
+                    class="price-preset"
+                    data-min="100000"
+                    data-max="200000"
+                  >
+                    <span data-translate="1L-2L">1L-2L</span>
+                  </button>
+                  <button
+                    class="price-preset"
+                    data-min="200000"
+                    data-max="500000"
+                  >
+                    <span data-translate="2L-5L">2L-5L</span>
+                  </button>
+                  <button class="price-preset" data-min="500000">
+                    <span data-translate="5L+">5L+</span>
+                  </button>
+                </div>
+                <div class="price-range-inputs">
+                  <div class="range-input">
+                    <label for="min-price-mobile">Min</label>
+                    <input
+                      type="number"
+                      id="min-price-mobile"
+                      placeholder="Min"
+                    />
+                  </div>
+                  <div class="range-input">
+                    <label for="max-price-mobile">Max</label>
+                    <input
+                      type="number"
+                      id="max-price-mobile"
+                      placeholder="Max"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="mobile-filter-group">
+                <h4 data-translate="Brand">Brand</h4>
+                <div class="mobile-brand-options" id="brand-dropdown-mobile">
+                  <button class="filter-option" data-brand="Royal Enfield">
+                    Royal Enfield
+                  </button>
+                  <button class="filter-option" data-brand="Bajaj">
+                    Bajaj
+                  </button>
+                  <button class="filter-option" data-brand="Hero">Hero</button>
+                  <button class="filter-option" data-brand="Yamaha">
+                    Yamaha
+                  </button>
+                  <button class="filter-option" data-brand="KTM">KTM</button>
+                  <button class="filter-option" data-brand="TVS">TVS</button>
+                  <button class="filter-option" data-brand="Maruti">Maruti</button>
+                  <button class="filter-option" data-brand="Hyundai">Hyundai</button>
+                  <button class="filter-option" data-brand="Tata">Tata</button>
+                  <button class="filter-option" data-brand="Mahindra">Mahindra</button>
+                  <button class="filter-option" data-brand="Toyota">Toyota</button>
+                  <button class="filter-option" data-brand="Kia">Kia</button>
+                  <button class="filter-option" data-brand="Honda">
+                    Honda
+                  </button>
+                  <button class="filter-option" data-brand="Suzuki">
+                    Suzuki
+                  </button>
+                  <button class="filter-option" data-brand="Kawasaki">
+                    Kawasaki
+                  </button>
+                  <button class="filter-option" data-brand="Ola">Ola</button>
+                  <button class="filter-option" data-brand="Ather">
+                    Ather
+                  </button>
+                  <button class="filter-option" data-brand="Triumph">
+                    Triumph
+                  </button>
+                  <button class="filter-option" data-brand="Harley-Davidson">
+                    Harley-Davidson
+                  </button>
+                  <button class="filter-option" data-brand="BMW">BMW</button>
+                  <button class="filter-option" data-brand="Ducati">
+                    Ducati
+                  </button>
+                  <button class="filter-option" data-brand="Aprilia">
+                    Aprilia
+                  </button>
+                  <button class="filter-option" data-brand="Husqvarna">
+                    Husqvarna
+                  </button>
+                  <button class="filter-option" data-brand="Yezdi">
+                    Yezdi
+                  </button>
+                  <button class="filter-option" data-brand="Indian">
+                    Indian
+                  </button>
+                </div>
+              </div>
+
+              <div class="mobile-filter-group">
+                <h4 data-translate="Year">Year</h4>
+                <div class="year-range">
+                  <div class="range-values">
+                    <span id="year-min-value-mobile">2015</span> -
+                    <span id="year-max-value-mobile">2024</span>
+                  </div>
+                  <div class="range-sliders">
+                    <input
+                      type="range"
+                      id="year-min-mobile"
+                      min="2000"
+                      max="2024"
+                      value="2015"
+                    />
+                    <input
+                      type="range"
+                      id="year-max-mobile"
+                      min="2000"
+                      max="2024"
+                      value="2024"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="mobile-filter-group">
+                <h4 data-translate="KM Driven">KM Driven</h4>
+                <div class="km-range">
+                  <div class="range-values">
+                    <span id="km-min-value-mobile">0</span> -
+                    <span id="km-max-value-mobile">50,000</span> km
+                  </div>
+                  <div class="range-sliders">
+                    <input
+                      type="range"
+                      id="km-min-mobile"
+                      min="0"
+                      max="100000"
+                      value="0"
+                      step="1000"
+                    />
+                    <input
+                      type="range"
+                      id="km-max-mobile"
+                      min="0"
+                      max="100000"
+                      value="50000"
+                      step="1000"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="mobile-filter-group">
+                <h4 data-translate="Ownership">Ownership</h4>
+                <div
+                  class="mobile-ownership-options"
+                  id="owner-dropdown-mobile"
+                >
+                  <button class="filter-option" data-owner="1">
+                    <span data-translate="1st Owner">1st Owner</span>
+                  </button>
+                  <button class="filter-option" data-owner="2">
+                    <span data-translate="2nd Owner">2nd Owner</span>
+                  </button>
+                  <button class="filter-option" data-owner="3">
+                    <span data-translate="3+ Owner">3+ Owner</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mobile-filter-group">
+                <h4 data-translate="Fuel Type">Fuel Type</h4>
+                <div class="mobile-fuel-options" id="fuel-dropdown-mobile">
+                  <button class="filter-option" data-fuel="Petrol">
+                    <span data-translate="Petrol">Petrol</span>
+                  </button>
+                  <button class="filter-option" data-fuel="Electric">
+                    <span data-translate="Electric">Electric</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mobile-filter-actions">
+                <button class="reset-filters-btn" data-translate="Reset">
+                  Reset
+                </button>
+                <button class="apply-filters-btn" data-translate="Apply">
+                  Apply
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="bike-grid-container">
+            <div class="section-header">
+              <div class="search-container">
+                <div class="search-box">
+                  <input
+                    type="text"
+                    id="inventory-search"
+                    placeholder="Search bikes by brand or model..."
+                  />
+                  <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+              </div>
+            </div>
+            <script>
+              // same eased glide as the home page bike slider (native smooth
+              // scroll + snap jumps); moves ~3 brands per click
+              function brandGlide(btn, dir) {
+                var row = btn.parentNode.querySelector(".brand-logos");
+                cancelAnimationFrame(row._anim);
+                row.style.scrollSnapType = "none";
+                row.style.scrollBehavior = "auto";
+                var item = row.querySelector(".brand-logo");
+                var stepPx = item ? (item.offsetWidth + 12) * 3 : 240;
+                var from = row.scrollLeft;
+                var max = row.scrollWidth - row.clientWidth;
+                var to = Math.max(0, Math.min(max, from + dir * stepPx));
+                var t0 = performance.now();
+                (function tick(now) {
+                  var p = Math.min(1, (now - t0) / 500);
+                  row.scrollLeft =
+                    from + (to - from) * (1 - Math.pow(1 - p, 3));
+                  if (p < 1) row._anim = requestAnimationFrame(tick);
+                })(t0);
+              }
+            </script>
+            <div class="brand-logos-container">
+              <button
+                class="brand-nav prev"
+                aria-label="Previous brands"
+                onclick="brandGlide(this, -1)"
+              >
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button
+                class="brand-nav next"
+                aria-label="Next brands"
+                onclick="brandGlide(this, 1)"
+              >
+                <i class="fas fa-chevron-right"></i>
+              </button>
+              <div class="brand-logos">
+                <div class="brand-logo" data-brand="Royal Enfield">
+                  <img
+                    src="./assets/images/relogo.webp"
+                    alt="Royal Enfield logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Bajaj">
+                  <img
+                    src="./assets/images/brands/bajaj.webp"
+                    alt="Bajaj logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Hero">
+                  <img
+                    src="./assets/images/brands/hero.webp"
+                    alt="Hero MotoCorp logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Yamaha">
+                  <img
+                    src="./assets/images/brands/yamaha.webp"
+                    alt="Yamaha logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="KTM">
+                  <img
+                    src="./assets/images/brands/ktm.webp"
+                    alt="KTM logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="TVS">
+                  <img
+                    src="./assets/images/brands/tvs.webp"
+                    alt="TVS logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Honda">
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg"
+                    alt="Honda logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Suzuki">
+                  <img
+                    src="./assets/images/brands/suzuki.webp"
+                    alt="Suzuki logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Kawasaki">
+                  <img
+                    src="./assets/images/brands/kawasaki.png"
+                    alt="Kawasaki logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Ola">
+                  <img
+                    src="./assets/images/brands/ola.png"
+                    alt="Ola Electric logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Ather">
+                  <img
+                    src="./assets/images/brands/ather.png"
+                    alt="Ather Energy logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Triumph">
+                  <img
+                    src="./assets/images/brands/triumph.svg"
+                    alt="Triumph logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Harley-Davidson">
+                  <img
+                    src="./assets/images/brands/harley-davidson.svg"
+                    alt="Harley-Davidson logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="BMW">
+                  <img
+                    src="./assets/images/brands/bmw.svg"
+                    alt="BMW logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Ducati">
+                  <img
+                    src="./assets/images/brands/ducati.svg"
+                    alt="Ducati logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Aprilia">
+                  <img
+                    src="./assets/images/brands/aprilia.svg"
+                    alt="Aprilia logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Husqvarna">
+                  <img
+                    src="./assets/images/brands/husqvarna.png"
+                    alt="Husqvarna logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Yezdi">
+                  <img
+                    src="./assets/images/brands/yezdi.png"
+                    alt="Yezdi logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Indian">
+                  <img
+                    src="./assets/images/brands/indian.svg"
+                    alt="Indian logo"
+                    loading="lazy"
+                    decoding="async"
+                    width="80"
+                    height="80"
+                  />
+                </div>
+              </div>
+            </div>
+            <h2 id="filtered-count">0 Bikes Available</h2>
+            <div class="bike-grid"></div>
           </div>
         </div>
-
-        <div class="filter-group">
-          <button
-            class="filter-btn"
-            data-filter="brand"
-            aria-label="Filter by brand"
-            aria-expanded="false"
-          >
-            Brand <i class="fas fa-chevron-down" aria-hidden="true"></i>
-          </button>
-          <div class="filter-dropdown" id="brand-dropdown">
-            <h4>Brands</h4>
-            <div id="brand-options"></div>
+      </section>
+    </div>
+    <div class="bike-popup-overlay">
+      <div class="bike-popup">
+        <button class="close-popup">&times;</button>
+        <div class="popup-content">
+          <div class="popup-image-container">
+            <img id="popup-bike-image" src="" alt="Bike Image" />
           </div>
-        </div>
+          <div class="popup-details">
+            <h2 id="popup-bike-title"></h2>
+            <span class="model" id="popup-bike-model"></span>
+            <div class="details">
+              <div class="detail-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span id="popup-bike-km"></span>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-user"></i>
+                <span id="popup-bike-owner"></span>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-gas-pump"></i>
+                <span id="popup-bike-fuel"></span>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span id="popup-bike-age"></span>
+              </div>
+            </div>
+            <div class="price-container">
+              <div class="price" id="popup-bike-price"></div>
+              <div class="emi" id="popup-bike-emi"></div>
+            </div>
 
-        <div class="filter-group">
-          <button
-            class="filter-btn"
-            data-filter="year"
-            aria-label="Filter by manufacturing year"
-            aria-expanded="false"
-          >
-            Year <i class="fas fa-chevron-down" aria-hidden="true"></i>
-          </button>
-          <div class="filter-dropdown" id="year-dropdown">
-            <h4>Year</h4>
-            <div id="year-options"></div>
-          </div>
-        </div>
-
-        <div class="filter-group">
-          <button
-            class="filter-btn"
-            data-filter="type"
-            aria-label="Filter by vehicle type"
-            aria-expanded="false"
-          >
-            Type <i class="fas fa-chevron-down" aria-hidden="true"></i>
-          </button>
-          <div class="filter-dropdown" id="type-dropdown">
-            <h4>Type</h4>
-            <div id="type-options"></div>
+            <button class="contact-btn">Contact Seller</button>
           </div>
         </div>
       </div>
     </div>
-
-    <div class="bike-grid-container">
-      <div
-        class="bike-grid"
-        id="bike-grid"
-        role="list"
-        aria-label="Vehicle inventory listings"
-      ></div>
-      <div class="load-more-container">
-        <button
-          id="load-more-btn"
-          class="load-more-btn"
-          style="display: none"
-          aria-label="Load more vehicles"
-        >
-          Load More
-        </button>
-      </div>
-    </div>
-
     <footer class="footer">
       <div class="footer-content">
         <div class="footer-section">
@@ -606,447 +1226,1667 @@
     </footer>
     <script src="./scroll-bg-handler.js"></script>
     <script>
-      (function () {
-        const slides = document.querySelectorAll(".hero-slide");
-        let currentSlide = 0;
-
-        function nextSlide() {
-          slides[currentSlide].classList.remove("active");
-          currentSlide = (currentSlide + 1) % slides.length;
-          slides[currentSlide].classList.add("active");
-        }
-
-        setInterval(nextSlide, 5000);
-      })();
-    </script>
-
-    <script>
-      document.querySelectorAll(".filter-btn").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          const dropdown = this.nextElementSibling;
-          if (dropdown && dropdown.classList.contains("filter-dropdown")) {
-            dropdown.classList.toggle("active");
-          }
-
-          document.querySelectorAll(".filter-dropdown").forEach((d) => {
-            if (d !== dropdown) d.classList.remove("active");
-          });
-        });
-      });
-
-      document.addEventListener("click", function (e) {
-        if (!e.target.closest(".filter-group")) {
-          document.querySelectorAll(".filter-dropdown").forEach((d) => {
-            d.classList.remove("active");
-          });
-        }
-      });
-
       document.addEventListener("DOMContentLoaded", function () {
-        const grid = document.getElementById("bike-grid");
-        let selectedBrand = null;
-        let selectedYear = null;
-        let selectedType = null;
-        let selectedPrice = null; // {min, max, label}
-        let currentPage = 1;
-        let totalPages = 1;
-        let allVehicles = []; // Store all loaded vehicles
+        let allBikes = [];
+        let currentFilters = {
+          brand: null,
+          minPrice: 0,
+          maxPrice: Infinity,
+          minYear: 0,
+          maxYear: Infinity,
+          minKm: 0,
+          maxKm: Infinity,
+          owner: null,
+          fuel: null,
+        };
+        let currentSort = "default";
 
-        function priceFormatter(num) {
-          if (num === null || num === undefined) return "-";
-          return new Intl.NumberFormat("en-IN").format(num);
-        }
+        const API_BASE = "https://backend.okmotors.in";
 
-        async function loadVehicleData() {
+        // Only show the "Under ₹X" range label in the heading when the user
+        // arrived via a homepage price-range card (i.e. ?price= in the URL).
+        let priceFromUrl = false;
+
+        (function applyPriceFromUrl() {
           try {
-            const API_BASE = "https://backend.okmotors.in";
-            const res = await fetch(
-              `${API_BASE}/api/vehicles/public/listings?limit=100`,
-            );
-            if (!res.ok) throw new Error("Failed to fetch vehicles");
-            const data = await res.json();
+            const params = new URLSearchParams(window.location.search);
+            if (params.has("price")) {
+              priceFromUrl = true;
+              const v = params.get("price");
+              let min = null;
+              let max = null;
+              let label = "";
 
-            allVehicles = data.vehicles || [];
-            return true;
-          } catch (error) {
-            console.error("Error loading vehicle data:", error);
-            grid.innerHTML =
-              '<p style="padding:20px;color:#b00">Failed to load vehicles. Make sure backend is running on https://backend.okmotors.in</p>';
-            return false;
+              if (!v) return;
+
+              if (v === "under-50000" || /^under-?50?k$/i.test(v)) {
+                min = 0;
+                max = 50000;
+                label = "Under 50K";
+              } else if (v === "50000-100000" || /^50000-100000$/.test(v)) {
+                min = 50000;
+                max = 100000;
+                label = "50K-1L";
+              } else if (v === "100000-200000" || /^100000-200000$/.test(v)) {
+                min = 100000;
+                max = 200000;
+                label = "1L-2L";
+              } else if (
+                v === "200000-plus" ||
+                v === "200000_plus" ||
+                v === "200000+" ||
+                /^(\d+)\+$/i.test(v)
+              ) {
+                min = 200000;
+                max = null;
+                label = "2L+";
+              } else {
+                // support numeric ranges like 50000-100000
+                const m = v.match(/^(\d+)-(\d+)$/);
+                if (m) {
+                  min = Number(m[1]);
+                  max = Number(m[2]);
+                  label = `${m[1]}-${m[2]}`;
+                }
+              }
+
+              if (min !== null) currentFilters.minPrice = Number(min);
+              if (max !== null) currentFilters.maxPrice = Number(max);
+
+              // Update price button text
+              const priceBtn = document.querySelector('[data-filter="price"]');
+              if (priceBtn) {
+                const text = label || v.replace(/[-_]/g, " ");
+                priceBtn.innerHTML = `${text} <i class="fas fa-chevron-down"></i>`;
+              }
+
+              // Highlight matching preset if present
+              document.querySelectorAll(".price-preset").forEach((btn) => {
+                const bmin = btn.dataset.min ? Number(btn.dataset.min) : null;
+                const bmax = btn.dataset.max ? Number(btn.dataset.max) : null;
+                const matchesMin = bmin === (min === null ? null : Number(min));
+                const matchesMax =
+                  (bmax === null && max === null) || bmax === Number(max);
+                btn.classList.toggle("active", matchesMin && matchesMax);
+              });
+            }
+          } catch (e) {
+            console.warn("Failed to read price from URL", e);
           }
-        }
-
-        function createCard(vehicle) {
-          const div = document.createElement("div");
-          div.className = "bike-card";
-
-          const imageUrl =
-            (vehicle.primaryImage && vehicle.primaryImage.url) ||
-            (vehicle.images &&
-              vehicle.images.length &&
-              vehicle.images[0].url) ||
-            "https://via.placeholder.com/400x300/cccccc/666666?text=No+Image";
-
-          const photos = vehicle.images ? vehicle.images.length : 0;
-
-          div.innerHTML = `
-            <div class="image-container">
-              <span class="status-badge ${
-                /sold/i.test(vehicle.availabilityStatus || "")
-                  ? "status-sold"
-                  : /coming/i.test(vehicle.availabilityStatus || "")
-                    ? "status-coming-soon"
-                    : ""
-              }">${vehicle.availabilityStatus || "Available"}</span>
-              ${
-                photos > 0
-                  ? `<span class="photo-count">ðŸ“· ${photos}</span>`
-                  : ""
-              }
-              <img src="${imageUrl}" alt="${
-                (vehicle.vehicleName || "") + " " + (vehicle.vehicleModel || "")
-              }" />
-            </div>
-            <div class="card-content">
-                              <div class="car-body">${
-                                vehicle.vehicleType || ""
-                              }</div>
-
-              <div class="title-row">
-              <h3 class="vehicle-title">${vehicle.vehicleName || ""} ${
-                vehicle.vehicleModel || ""
-              }</h3>
-          <div class="vehicle-meta">
-                <span class="year">${vehicle.manufacturingYear || "-"}</span>
-              </div>
-                </div>
-              
-              <div class="details">
-                <div class="detail-item"><i class="fas fa-tachometer-alt" style="color:#fff"></i><span>${
-                  vehicle.kilometersRun
-                    ? priceFormatter(vehicle.kilometersRun) + " km"
-                    : "-"
-                }</span></div>
-                <div class="detail-item"><i class="fas fa-user" style="color:#fff"></i><span>${
-                  vehicle.ownershipNumber
-                    ? vehicle.ownershipNumber +
-                      (vehicle.ownershipNumber === 1 ? "st Owner" : "th Owner")
-                    : "-"
-                }</span></div>
-                <div class="detail-item"><i class="fas fa-gas-pump" style="color:#fff"></i><span>${
-                  vehicle.fuelType || "-"
-                }</span></div>
-                <div class="detail-item"><i class="fas fa-calendar-alt" style="color:#fff"></i><span>${
-                  vehicle.manufacturingYear
-                    ? new Date().getFullYear() -
-                      vehicle.manufacturingYear +
-                      " years"
-                    : "-"
-                }</span></div>
-              </div>
-              <div class="price-container">
-                <div class="price">₹${priceFormatter(
-                  vehicle.sellingPrice ||
-                    vehicle.expectedPrice ||
-                    vehicle.purchasePrice ||
-                    0,
-                )}</div>
-                <div class="emi">${
-                  vehicle.downPayment
-                    ? "Down: ₹" + priceFormatter(vehicle.downPayment)
-                    : ""
-                } ${
-                  vehicle.emi
-                    ? "| EMI: ₹" + priceFormatter(vehicle.emi) + "/month"
-                    : ""
-                }</div>
-                <div class="button-group">
-                  <button class="view-details-btn" data-id="${
-                    vehicle._id
-                  }">View Details</button>
-                </div>
-              </div>
-            </div>
-          `;
-
-          const detailsBtn = div.querySelector(".view-details-btn");
-
-          detailsBtn.addEventListener("click", () => {
-            const vehicleData = encodeURIComponent(JSON.stringify(vehicle));
-            window.location.href = `vehicledetail.html?car=${vehicleData}`;
-          });
-
-          return div;
-        }
-
-        async function loadListings(page = 1, limit = 12, append = false) {
-          if (!append)
-            grid.innerHTML = '<div class="loading">Loading vehicles...</div>';
+        })();
+        (function applyBrandFromUrl() {
           try {
-            let filtered = allVehicles.filter((v) => {
-              if (selectedType && v.vehicleType !== selectedType) return false;
-              if (selectedBrand && v.vehicleName !== selectedBrand)
-                return false;
-              if (selectedYear && v.manufacturingYear !== selectedYear)
-                return false;
-              if (selectedPrice) {
-                const price =
-                  v.sellingPrice || v.expectedPrice || v.purchasePrice || 0;
-                if (
-                  selectedPrice.min !== null &&
-                  selectedPrice.min !== undefined
-                )
-                  if (price < selectedPrice.min) return false;
-                if (
-                  selectedPrice.max !== null &&
-                  selectedPrice.max !== undefined
-                )
-                  if (price > selectedPrice.max) return false;
+            const params = new URLSearchParams(window.location.search);
+            if (params.has("brand")) {
+              const brandParam = params.get("brand");
+              if (brandParam && brandParam.trim() !== "") {
+                const decoded = decodeURIComponent(brandParam);
+                currentFilters.brand = decoded;
+
+                const brandBtn = document.querySelector(
+                  '[data-filter="brand"]',
+                );
+                if (brandBtn) {
+                  brandBtn.innerHTML = `${decoded} <i class="fas fa-chevron-down"></i>`;
+                }
+
+                document.querySelectorAll(".brand-logo").forEach((el) => {
+                  try {
+                    if (
+                      el.dataset &&
+                      normalizeBrand(el.dataset.brand) ===
+                        normalizeBrand(decoded)
+                    ) {
+                      el.classList.add("active");
+                    } else {
+                      el.classList.remove("active");
+                    }
+                  } catch (e) {}
+                });
               }
-              return true;
-            });
+            }
+          } catch (e) {
+            console.warn("Failed to read brand from URL:", e);
+          }
+        })();
 
-            const total = filtered.length;
-            currentPage = page;
-            totalPages = Math.ceil(total / limit);
-            const skip = (page - 1) * limit;
-            const vehicles = filtered.slice(skip, skip + limit);
+        function normalizeBrand(str) {
+          if (!str) return "";
+          return String(str).toLowerCase().replace(/\s+/g, " ").trim();
+        }
 
-            if (!append) grid.innerHTML = "";
-            if (vehicles.length === 0) {
-              if (!append)
-                grid.innerHTML =
-                  '<p style="padding:20px">No vehicles found.</p>';
-              document.getElementById("load-more-btn").style.display = "none";
+        function normalizeImageUrl(url) {
+          if (!url) return url;
+          if (
+            /^https?:\/\//i.test(url) ||
+            url.startsWith("data:") ||
+            url.startsWith("//")
+          )
+            return url;
+          if (url.startsWith("/")) return API_BASE + url;
+          return API_BASE + "/uploads/" + url.replace(/^\/+/, "");
+        }
+
+        function loadBikes() {
+          const imgs = (v) =>
+            (Array.isArray(v.images) ? v.images : [])
+              .map((i) => (i && i.url) || i)
+              .filter(Boolean);
+          const toBike = (v) => ({
+            _id: v._id,
+            brand: v.vehicleName || "",
+            model: v.vehicleModel || "",
+            modelYear: v.manufacturingYear,
+            year: v.manufacturingYear,
+            kmDriven: v.kilometersRun || 0,
+            ownership: String(v.ownershipNumber || 1),
+            fuelType: v.fuelType || "Petrol",
+            price: v.sellingPrice || v.expectedPrice || v.purchasePrice || 0,
+            downPayment: v.downPayment || 0,
+            status: v.availabilityStatus || "Available",
+            createdAt: v.createdAt,
+            daysOld: v.daysOld || (v.createdAt ? Math.floor((Date.now() - new Date(v.createdAt)) / 864e5) : 0),
+            emiAmount: v.emi || v.emiAmount,
+            emiAvailable: !!(v.emi || v.emiAmount),
+            vehicleType: v.vehicleType,
+            imageUrl: imgs(v),
+            _raw: v,
+          });
+          fetch(API_BASE + "/api/vehicles/public/listings")
+            .then((r) => r.json())
+            .then((data) => {
+              const list = Array.isArray(data) ? data : data.vehicles || data.data || [];
+              let bikes = list.map(toBike);
+              const type = new URLSearchParams(location.search).get("type");
+              if (type) bikes = bikes.filter((b) => String(b.vehicleType || "").toLowerCase() === type.toLowerCase());
+              allBikes = bikes;
+              try { if (typeof renderBrandCounts === "function") renderBrandCounts(bikes); } catch (e) {}
+              if (bikes.length === 0) showNoBikesMessage();
+              else applyAllFilters();
+            })
+            .catch(() => showNoBikesMessage());
+        }
+
+        function __bbLoadBikes() {
+          // Use cached bikes from homepage prefetch if available (short TTL)
+          try {
+            const cacheKey = "cachedBikes";
+            const tsKey = "cachedBikesTS";
+            const maxAge = 5 * 60 * 1000; // 5 minutes
+            const now = Date.now();
+            const cached = localStorage.getItem(cacheKey);
+            const cachedTS = localStorage.getItem(tsKey);
+            if (cached && cachedTS && now - parseInt(cachedTS, 10) <= maxAge) {
+              let bikes = JSON.parse(cached || "[]");
+              // Normalize image URLs (assume non-cloudinary cached data)
+              bikes = (bikes || []).map((b) => {
+                try {
+                  const copy = Object.assign({}, b);
+                  if (Array.isArray(copy.imageUrl)) {
+                    copy.imageUrl = copy.imageUrl
+                      .map((u) => normalizeImageUrl(u))
+                      .filter(Boolean);
+                  } else if (
+                    typeof copy.imageUrl === "string" &&
+                    copy.imageUrl.trim() !== ""
+                  ) {
+                    copy.imageUrl = [normalizeImageUrl(copy.imageUrl)];
+                  } else {
+                    copy.imageUrl = [];
+                  }
+                  return copy;
+                } catch (e) {
+                  return b;
+                }
+              });
+              allBikes = bikes;
+              try {
+                if (typeof renderBrandCounts === "function")
+                  renderBrandCounts(bikes);
+              } catch (e) {}
+              if (bikes.length === 0) showNoBikesMessage();
+              else applyAllFilters();
+
+              // Refresh cache in background
+              try {
+                fetch(API_BASE + "/api/config")
+                  .then((r) => r.json())
+                  .then(() => fetch(API_BASE + "/api/bikes"))
+                  .then((r) => r.json())
+                  .then((data) => {
+                    let fresh = [];
+                    if (Array.isArray(data)) fresh = data;
+                    else if (data && Array.isArray(data.bikes))
+                      fresh = data.bikes;
+                    localStorage.setItem(cacheKey, JSON.stringify(fresh));
+                    localStorage.setItem(tsKey, String(Date.now()));
+                  })
+                  .catch(() => {});
+              } catch (e) {}
+
               return;
             }
-
-            vehicles.forEach((v) => {
-              const card = createCard(v);
-              grid.appendChild(card);
-            });
-
-            const loadMoreBtn = document.getElementById("load-more-btn");
-            if (currentPage < totalPages) {
-              loadMoreBtn.style.display = "inline-block";
-            } else {
-              loadMoreBtn.style.display = "none";
-            }
-          } catch (err) {
-            console.error(err);
-            if (!append)
-              grid.innerHTML =
-                '<p style="padding:20px;color:#b00">Failed to load vehicles. Try again later.</p>';
+          } catch (e) {
+            /* ignore cache errors */
           }
+          fetch(API_BASE + "/api/config")
+            .then((r) => r.json())
+            .then((cfg) => {
+              const USE_CLOUDINARY = cfg && cfg.success && cfg.cloudinary;
+
+              return fetch(API_BASE + "/api/bikes")
+                .then((response) => {
+                  if (!response.ok)
+                    throw new Error("Network response was not ok");
+                  return response.json();
+                })
+                .then((data) => ({ data, USE_CLOUDINARY }));
+            })
+            .catch((configErr) => {
+              return fetch(API_BASE + "/api/bikes")
+                .then((response) => {
+                  if (!response.ok)
+                    throw new Error("Network response was not ok");
+                  return response.json();
+                })
+                .then((data) => ({ data, USE_CLOUDINARY: false }));
+            })
+            .then(({ data, USE_CLOUDINARY }) => {
+              let bikes = [];
+              if (Array.isArray(data)) {
+                bikes = data;
+              } else if (data && Array.isArray(data.bikes)) {
+                bikes = data.bikes;
+              } else {
+                console.warn("Unexpected bikes response:", data);
+              }
+
+              // ensure bikes' image paths are normalized to point to the backend
+              bikes = (bikes || []).map((b) => {
+                try {
+                  const copy = Object.assign({}, b);
+                  if (Array.isArray(copy.imageUrl)) {
+                    copy.imageUrl = copy.imageUrl
+                      .map((u) => normalizeImageUrl(u))
+                      .filter((u) => {
+                        if (!u) return false;
+                        if (USE_CLOUDINARY) return /^https?:\/\//i.test(u);
+                        return true;
+                      });
+                  } else if (
+                    typeof copy.imageUrl === "string" &&
+                    copy.imageUrl.trim() !== ""
+                  ) {
+                    const nu = normalizeImageUrl(copy.imageUrl);
+                    copy.imageUrl =
+                      !USE_CLOUDINARY || /^https?:\/\//i.test(nu) ? [nu] : [];
+                  } else {
+                    copy.imageUrl = [];
+                  }
+                  return copy;
+                } catch (e) {
+                  return b;
+                }
+              });
+              allBikes = bikes;
+              // Render brand counts and logos (show number of listings per brand)
+              try {
+                if (typeof renderBrandCounts === "function") {
+                  renderBrandCounts(bikes);
+                }
+              } catch (e) {
+                console.warn("renderBrandCounts failed:", e);
+              }
+
+              if (bikes.length === 0) {
+                showNoBikesMessage();
+              } else {
+                applyAllFilters();
+              }
+            })
+            .catch((error) => {
+              console.error("Error fetching bikes:", error);
+              showErrorMessage();
+            });
         }
 
-        function setFilterBadge(filterKey, label) {
-          const btn = document.querySelector(
-            `.filter-btn[data-filter="${filterKey}"]`,
-          );
-          if (!btn) return;
-          const old = btn.querySelector(".filter-badge");
-          if (old) old.remove();
-          if (!label) return;
-          const span = document.createElement("span");
-          span.className = "filter-badge";
-          span.innerHTML = `${label} <span class="clear-filter" title="Clear">Ã—</span>`;
-          btn.appendChild(span);
-          span.querySelector(".clear-filter").addEventListener("click", (e) => {
+        // Initialize sort dropdown function - moved to top level
+        function initSortDropdown() {
+          const sortBtn = document.querySelector(".sort-btn");
+          const sortOptions = document.querySelector(".sort-options");
+
+          if (!sortBtn || !sortOptions) return; // Safety check
+
+          sortBtn.addEventListener("click", function (e) {
             e.stopPropagation();
-            if (filterKey === "brand") selectedBrand = null;
-            if (filterKey === "year") selectedYear = null;
-            if (filterKey === "type") selectedType = null;
-            if (filterKey === "price") selectedPrice = null;
-            span.remove();
-            loadListings(1, 12, false);
+            sortOptions.style.display =
+              sortOptions.style.display === "block" ? "none" : "block";
+          });
+
+          document.addEventListener("click", function (e) {
+            if (!e.target.closest(".sort-dropdown")) {
+              sortOptions.style.display = "none";
+            }
+          });
+
+          document.querySelectorAll(".sort-option").forEach((option) => {
+            option.addEventListener("click", function () {
+              const sortType = this.dataset.sort;
+              currentSort = sortType; // This now references the top-level variable
+
+              // Update the sort button text
+              document.getElementById("sort-text").textContent =
+                `Sort: ${this.textContent}`;
+
+              // Close the dropdown
+              sortOptions.style.display = "none";
+
+              // Apply filters with new sorting
+              applyAllFilters();
+            });
           });
         }
 
-        async function populateFilters() {
+        function displayBikes(bikes) {
+          const bikeGrid = document.querySelector(".bike-grid");
+          bikeGrid.innerHTML = "";
+
+          if (bikes.length === 0) {
+            showNoBikesMessage();
+            return;
+          }
+
+          bikes.forEach((bike, i) => {
+            const bikeCard = createBikeCard(bike);
+            // stagger the slide-in (capped so long lists don't drag)
+            bikeCard.style.setProperty("--i", Math.min(i, 11));
+            bikeGrid.appendChild(bikeCard);
+          });
+
+          injectBikeListSchema(bikes);
+
+          // Initialize car image sliders
+          initImageSliders();
+
+          addBikeCardClickListeners();
+        }
+
+        function injectBikeListSchema(bikes) {
+          const existing = document.getElementById("bike-list-schema");
+          if (existing) existing.remove();
+          const available = bikes.filter((b) => b.status === "Available");
+          if (!available.length) return;
+          const items = available.map((bike, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+              "@type": "Product",
+              name: `${bike.brand} ${bike.model} ${bike.modelYear}`,
+              description: `Used ${bike.brand} ${bike.model} (${bike.modelYear}) — ${(bike.kmDriven || 0).toLocaleString()} km driven, ${bike.fuelType || "Petrol"}, ${bike.ownership || "1"} owner. Available at Ok Motors, Bihar.`,
+              image: (bike.imageUrl || []).filter(Boolean)[0] || "",
+              offers: {
+                "@type": "Offer",
+                priceCurrency: "INR",
+                price: bike.price || 0,
+                availability: "https://schema.org/InStock",
+                seller: { "@id": "https://www.okmotors.in/#dealer" },
+              },
+            },
+          }));
+          const schema = {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "Second Hand Bikes for Sale in Bihar",
+            description:
+              "Certified pre-owned motorcycles available at Ok Motors, Bihar, Bihar.",
+            numberOfItems: available.length,
+            itemListElement: items,
+          };
+          const script = document.createElement("script");
+          script.id = "bike-list-schema";
+          script.type = "application/ld+json";
+          script.textContent = JSON.stringify(schema);
+          document.head.appendChild(script);
+        }
+
+        // Create individual bike card
+        function createBikeCard(bike) {
+          const bikeCard = document.createElement("div");
+          bikeCard.className = "bike-card";
+
+          // Set data attributes
+          bikeCard.dataset.brand = bike.brand || "";
+          bikeCard.dataset.price = bike.price || 0;
+          bikeCard.dataset.year = bike.modelYear || new Date().getFullYear();
+          bikeCard.dataset.km = bike.kmDriven || 0;
+          bikeCard.dataset.emiAmount = bike.emiAmount || 0;
+          bikeCard.dataset.owner = bike.ownership || "1";
+          bikeCard.dataset.fuel = bike.fuelType || "Petrol";
+
+          // Store bike data for popup
+          bikeCard.dataset.bikeData = JSON.stringify(bike);
+
+          const statusClass =
+            bike.status === "Available"
+              ? "status-available"
+              : bike.status === "Sold Out"
+                ? "status-sold"
+                : bike.status === "Coming Soon"
+                  ? "status-coming-soon"
+                  : "status-available";
+
+          // Get non-empty image URLs
+          const images = (bike.imageUrl || []).filter(
+            (url) => url && url.trim() !== "",
+          );
+          if (images.length === 0) {
+            images.push("https://via.placeholder.com/300?text=No+Image");
+          }
+
+          bikeCard.innerHTML = `
+    <div class="image-container">
+      <div class="status-badge ${statusClass}">${bike.status}</div>
+      <div class="bike-slider">
+        <div class="slider-images">
+          ${images
+            .map(
+              (img) => `
+            <img src="${img}" alt="${bike.brand} ${bike.model}" loading="lazy">
+          `,
+            )
+            .join("")}
+        </div>
+        ${
+          images.length > 1
+            ? `
+        <div class="slider-dots">
+          ${images
+            .map(
+              (_, index) => `
+            <span class="dot" data-index="${index}"></span>
+          `,
+            )
+            .join("")}
+        </div>
+        ${
+          images.length > 1
+            ? `
+  <div class="slider-dots">
+    ${images
+      .map(
+        (_, index) => `
+      <span class="dot" data-index="${index}"></span>
+    `,
+      )
+      .join("")}
+  </div>
+  <button class="slider-prev"><i class="fas fa-chevron-left"></i></button>
+  <button class="slider-next"><i class="fas fa-chevron-right"></i></button>
+`
+            : ""
+        }
+        `
+            : ""
+        }
+      </div>
+      
+    </div>
+    <div class="card-content">
+      <h3>${bike.brand} ${bike.model}</h3>
+      <span class="model">${bike.modelYear} Model</span>
+      <div class="details">
+        <div class="detail-item">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>${(bike.kmDriven || 0).toLocaleString()} km</span>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-user"></i>
+          <span>${formatOwnership(bike.ownership || "1")}</span>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-gas-pump"></i>
+          <span>${bike.fuelType || "Petrol"}</span>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-calendar-alt"></i>
+          <span>${formatAge(bike.daysOld || 0)}</span>
+        </div>
+      </div>
+      <div class="price-container">
+        <div class="price">₹${(bike.price || 0).toLocaleString()}</div>
+        <div class="emi">Down: ₹${(
+          bike.downPayment || 0
+        ).toLocaleString()} | EMI: ₹${(
+          bike.emiAmount || 0
+        ).toLocaleString()}/month</div>
+        <div class="button-group">
+          <button class="contact-btn" ${
+            bike.status !== "Available" ? "disabled" : ""
+          }>
+            Book Now
+          </button>
+          <button class="view-details-btn" ${
+            bike.status !== "Available" ? "disabled" : ""
+          }>
+            View Details
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+          return bikeCard;
+        }
+
+        // Helper function to format ownership
+        function formatOwnership(owner) {
+          if (owner === "1") return "1st Owner";
+          if (owner === "2") return "2nd Owner";
+          if (owner === "3") return "3+ Owner";
+          return owner;
+        }
+
+        function addBikeCardClickListeners() {
+          document.querySelectorAll(".bike-card").forEach((card) => {
+            const viewDetailsBtn = card.querySelector(".view-details-btn");
+            const contactBtn = card.querySelector(".contact-btn");
+
+            if (viewDetailsBtn && !viewDetailsBtn.disabled) {
+              viewDetailsBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const bikeData = JSON.parse(card.dataset.bikeData);
+                // Navigate to vehicle detail page by id
+                if (bikeData && bikeData._id) {
+                  window.location.href = `vehicledetail.html?car=${encodeURIComponent(JSON.stringify(bikeData._raw || bikeData))}`;
+                } else {
+                  // fallback to popup if id missing
+                  showBikePopup(bikeData);
+                }
+              });
+            }
+
+            if (contactBtn && !contactBtn.disabled) {
+              contactBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const bikeData = JSON.parse(card.dataset.bikeData);
+                window.location.href = `book.html?vehicleId=${bikeData._id}`;
+              });
+            }
+          });
+        }
+
+        // Show bike details popup
+        function showBikePopup(bike) {
+          const popup = document.querySelector(".bike-popup-overlay");
+
+          // Get non-empty image URLs
+          const images = (bike.imageUrl || []).filter(
+            (url) => url && url.trim() !== "",
+          );
+          if (images.length === 0) {
+            images.push("https://via.placeholder.com/600x400?text=No+Image");
+          }
+
+          // Populate popup with bike data
+          document.getElementById("popup-bike-title").textContent =
+            `${bike.brand} ${bike.model}`;
+          document.getElementById("popup-bike-model").textContent =
+            `${bike.modelYear} Model`;
+          document.getElementById("popup-bike-km").textContent = `${(
+            bike.kmDriven || 0
+          ).toLocaleString()} km`;
+          document.getElementById("popup-bike-owner").textContent =
+            formatOwnership(bike.ownership || "1");
+          document.getElementById("popup-bike-fuel").textContent =
+            bike.fuelType || "Petrol";
+          document.getElementById("popup-bike-age").textContent = formatAge(
+            bike.daysOld || 0,
+          );
+          document.getElementById("popup-bike-price").textContent = `₹${(
+            bike.price || 0
+          ).toLocaleString()}`;
+          document.getElementById("popup-bike-emi").textContent = `Down: ₹${(
+            bike.downPayment || 0
+          ).toLocaleString()} | EMI: ₹${Math.round(
+            ((bike.price || 0) - (bike.downPayment || 0)) / 36,
+          ).toLocaleString()}/month`;
+
+          // Create slider HTML
+          const sliderContainer = document.querySelector(
+            ".popup-image-container",
+          );
+          sliderContainer.innerHTML = `
+    <div class="popup-slider">
+      ${images
+        .map(
+          (img) => `
+        <div class="slide">
+          <img src="${img}" alt="${bike.brand} ${bike.model}">
+        </div>
+      `,
+        )
+        .join("")}
+    </div>
+  `;
+
+          // Initialize popup slider
+          initPopupSlider();
+
+          // Show popup
+          popup.classList.add("active");
+          document.body.style.overflow = "hidden";
+        }
+
+        // Close popup functionality
+        function initPopupClose() {
+          const popup = document.querySelector(".bike-popup-overlay");
+          const closeBtn = document.querySelector(".close-popup");
+
+          closeBtn.addEventListener("click", closePopup);
+
+          popup.addEventListener("click", (e) => {
+            if (e.target === popup) {
+              closePopup();
+            }
+          });
+
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+              closePopup();
+            }
+          });
+        }
+
+        function closePopup() {
+          const popup = document.querySelector(".bike-popup-overlay");
+          popup.classList.remove("active");
+          document.body.style.overflow = "";
+        }
+
+        // Image slider function from reference
+        function initImageSliders() {
+          document
+            .querySelectorAll(".car-slider, .bike-slider")
+            .forEach((slider) => {
+              const images = slider.querySelector(".slider-images");
+              const dots = slider.querySelectorAll(".dot");
+              const prevBtn = slider.querySelector(".slider-prev");
+              const nextBtn = slider.querySelector(".slider-next");
+
+              if (!images || !prevBtn || !nextBtn) return;
+
+              let currentIndex = 0;
+
+              function showSlide(index) {
+                images.style.transform = `translateX(-${index * 100}%)`;
+                dots.forEach((dot) => dot.classList.remove("active"));
+                if (dots[index]) dots[index].classList.add("active");
+                currentIndex = index;
+              }
+
+              // Initialize first slide
+              showSlide(0);
+
+              dots.forEach((dot) => {
+                dot.addEventListener("click", () => {
+                  showSlide(parseInt(dot.dataset.index));
+                });
+              });
+
+              prevBtn.addEventListener("click", () => {
+                const newIndex = (currentIndex - 1 + dots.length) % dots.length;
+                showSlide(newIndex);
+              });
+
+              nextBtn.addEventListener("click", () => {
+                const newIndex = (currentIndex + 1) % dots.length;
+                showSlide(newIndex);
+              });
+            });
+        }
+
+        function initPopupSlider() {
+          const slider = document.querySelector(".popup-slider");
+          if (!slider) return;
+
+          const images = slider.querySelector(".popup-slider-images");
+          const dots = slider.querySelectorAll(".popup-dot");
+          const prevBtn = slider.querySelector(".popup-slider-prev");
+          const nextBtn = slider.querySelector(".popup-slider-next");
+
+          if (!images || !prevBtn || !nextBtn) return;
+
+          let currentIndex = 0;
+
+          function showSlide(index) {
+            images.style.transform = `translateX(-${index * 100}%)`;
+            dots.forEach((dot) => dot.classList.remove("active"));
+            if (dots[index]) dots[index].classList.add("active");
+            currentIndex = index;
+          }
+
+          // Initialize first slide
+          showSlide(0);
+
+          // Dot click event
+          dots.forEach((dot) => {
+            dot.addEventListener("click", () => {
+              showSlide(parseInt(dot.dataset.index));
+            });
+          });
+
+          // Previous button
+          prevBtn.addEventListener("click", () => {
+            const newIndex = (currentIndex - 1 + dots.length) % dots.length;
+            showSlide(newIndex);
+          });
+
+          // Next button
+          nextBtn.addEventListener("click", () => {
+            const newIndex = (currentIndex + 1) % dots.length;
+            showSlide(newIndex);
+          });
+        }
+
+        // Show no bikes message
+        function showNoBikesMessage() {
+          window.bbLoaded && window.bbLoaded();
+          const bikeGrid = document.querySelector(".bike-grid");
+          bikeGrid.innerHTML = `
+      <div class="no-bikes-message" style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
+        <i class="fas fa-motorcycle" style="font-size: 4rem; color: #ccc; margin-bottom: 20px;"></i>
+        <h3 style="color: #666; margin-bottom: 10px;">No Bikes Available</h3>
+        <p style="color: #999;">New bikes coming soon! Check back later.</p>
+      </div>
+    `;
+        }
+
+        // Show error message
+        function showErrorMessage() {
+          window.bbLoaded && window.bbLoaded();
+          const bikeGrid = document.querySelector(".bike-grid");
+          bikeGrid.innerHTML = `
+      <div class="error-message" style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
+        <i class="fas fa-exclamation-triangle" style="font-size: 4rem; color: #ff6b00; margin-bottom: 20px;"></i>
+        <h3 style="color: #666; margin-bottom: 10px;">Failed to Load Bikes</h3>
+        <p style="color: #999; margin-bottom: 20px;">Please check your connection and try again.</p>
+        <button onclick="location.reload()" style="background: #ff6b00; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+          Retry
+        </button>
+      </div>
+    `;
+        }
+
+        // Update bike count
+        function updateBikeCount(count) {
+          const rangeLabel = (function () {
+            // Show the price-range label only when it came from a homepage range card
+            if (!priceFromUrl) return null;
+            try {
+              const min = currentFilters.minPrice;
+              const max = currentFilters.maxPrice;
+              const finiteMin = Number.isFinite(min) && min > 0;
+              const finiteMax = Number.isFinite(max) && max > 0;
+              if (finiteMin && finiteMax) {
+                return `₹${Number(min).toLocaleString()} — ₹${Number(max).toLocaleString()}`;
+              }
+              if (finiteMin && !finiteMax) {
+                return `₹${Number(min).toLocaleString()}+`;
+              }
+              if (!finiteMin && finiteMax) {
+                return `Under ₹${Number(max).toLocaleString()}`;
+              }
+            } catch (e) {}
+            return null;
+          })();
+
+          const noun = count === 1 ? "bike" : "bikes";
+          const rangePart = rangeLabel ? ` ${rangeLabel}` : "";
+          const countEl = document.getElementById("filtered-count");
+          countEl.textContent = `${count} second hand ${noun}${rangePart} in Bihar`;
+          // show the searched brand's logo before the count
+          const activeBrand =
+            typeof currentFilters !== "undefined" && currentFilters.brand;
+          const activeLogo =
+            activeBrand && activeBrand !== "all"
+              ? [...document.querySelectorAll(".brand-logo")]
+                  .find(
+                    (el) =>
+                      normalizeBrand(el.dataset.brand) ===
+                      normalizeBrand(activeBrand),
+                  )
+                  ?.querySelector("img")
+              : null;
+          if (activeLogo) {
+            const img = document.createElement("img");
+            img.src = activeLogo.src;
+            img.alt = activeLogo.alt;
+            img.className = "count-brand-logo";
+            countEl.prepend(img);
+          }
+        }
+
+        // Filter functionality
+        function initFilters() {
+          const filterButtons = document.querySelectorAll(".filter-btn");
+          const filterDropdowns = document.querySelectorAll(".filter-dropdown");
+
+          // Toggle filter dropdowns
+          filterButtons.forEach((button) => {
+            button.addEventListener("click", function (e) {
+              e.stopPropagation();
+              const filterType = this.dataset.filter;
+              const dropdown = document.getElementById(
+                `${filterType}-dropdown`,
+              );
+
+              const wasOpen = dropdown && dropdown.style.display === "block";
+              // Close all dropdowns first
+              filterDropdowns.forEach((d) => {
+                d.style.display = "none";
+              });
+              filterButtons.forEach((btn) => {
+                btn.classList.remove("active");
+              });
+
+              // If "All Bikes" was clicked
+              if (filterType === "all") {
+                resetFilters();
+                displayBikes(allBikes);
+                updateBikeCount(allBikes.length);
+                return;
+              }
+
+              // Toggle the clicked dropdown
+              if (!dropdown) return;
+              if (wasOpen) {
+                dropdown.style.display = "none";
+                this.classList.remove("active");
+              } else {
+                dropdown.style.display = "block";
+                this.classList.add("active");
+              }
+            });
+          });
+
+          // Close dropdowns when clicking outside
+          document.addEventListener("click", function (e) {
+            if (
+              !e.target.closest(".filter-btn") &&
+              !e.target.closest(".filter-dropdown")
+            ) {
+              filterDropdowns.forEach((dropdown) => {
+                dropdown.style.display = "none";
+              });
+              filterButtons.forEach((btn) => {
+                btn.classList.remove("active");
+              });
+            }
+          });
+
+          // Initialize specific filters
+          initPriceFilter();
+          initBrandFilter();
+          initYearFilter();
+          initKmFilter();
+          initOwnerFilter();
+          initFuelFilter();
+          initBrandLogos();
+
+          document
+            .querySelectorAll(
+              ".desktop-filters .filter-option, .desktop-filters .price-preset",
+            )
+            .forEach((opt) => {
+              opt.addEventListener("click", () => {
+                const wasSel = opt.classList.contains("selected");
+                opt.parentNode
+                  .querySelectorAll(".selected")
+                  .forEach((o) => o.classList.remove("selected"));
+                if (!wasSel) opt.classList.add("selected");
+              });
+            });
+          document
+            .querySelector('.desktop-filters [data-filter="all"]')
+            ?.addEventListener("click", () =>
+              document
+                .querySelectorAll(".desktop-filters .selected")
+                .forEach((o) => o.classList.remove("selected")),
+            );
+        }
+
+        function initBrandLogos() {
+          document.querySelectorAll(".brand-logo").forEach((logo) => {
+            logo.addEventListener("click", function () {
+              const brand = this.dataset.brand;
+              currentFilters.brand = brand;
+
+              // Clear any existing search term from URL
+              if (window.location.search.includes("search=")) {
+                window.history.pushState(
+                  {},
+                  "",
+                  "https://www.okmotors.in/inventory.html",
+                );
+              }
+
+              applyAllFilters();
+
+              // Update UI
+              document.querySelectorAll(".brand-logo").forEach((l) => {
+                l.classList.remove("active");
+              });
+              this.classList.add("active");
+
+              // Update brand filter button text
+              const brandBtn = document.querySelector('[data-filter="brand"]');
+              if (brandBtn)
+                brandBtn.innerHTML = `${brand} <i class="fas fa-chevron-down"></i>`;
+            });
+          });
+        }
+
+        // Render brand counts next to each logo. Expects `bikes` array where each
+        // bike has a `brand` property. This function normalizes brand strings for
+        // matching and updates the DOM.
+        function renderBrandCounts(bikes) {
           try {
-            const brands = [
-              ...new Set(allVehicles.map((v) => v.vehicleName || v.brand)),
-            ].filter(Boolean);
-            const years = [
-              ...new Set(
-                allVehicles.map((v) => v.manufacturingYear || v.modelYear),
-              ),
-            ].sort((a, b) => b - a);
-            const types = [
-              ...new Set(allVehicles.map((v) => v.vehicleType)),
-            ].filter(Boolean);
-
-            const priceContainer = document.getElementById("price-options");
-            priceContainer.innerHTML = "";
-            const allPriceBtn = document.createElement("button");
-            allPriceBtn.className = "filter-option";
-            allPriceBtn.textContent = "All";
-            allPriceBtn.addEventListener("click", () => {
-              selectedPrice = null;
-              setFilterBadge("price", null);
-              document
-                .getElementById("price-dropdown")
-                .classList.remove("active");
-              loadListings(1, 12, false);
-            });
-            priceContainer.appendChild(allPriceBtn);
-
-            const priceRanges = [
-              { label: "₹0 - ₹5 Lakhs", min: 0, max: 500000 },
-              { label: "₹5 - ₹10 Lakhs", min: 500000, max: 1000000 },
-              { label: "₹10 - ₹20 Lakhs", min: 1000000, max: 2000000 },
-              { label: "₹20+ Lakhs", min: 2000000, max: null },
-            ];
-            priceRanges.forEach((pr) => {
-              const btn = document.createElement("button");
-              btn.className = "filter-option";
-              btn.textContent = pr.label;
-              btn.addEventListener("click", () => {
-                selectedPrice = { min: pr.min, max: pr.max, label: pr.label };
-                setFilterBadge("price", pr.label);
-                document
-                  .getElementById("price-dropdown")
-                  .classList.remove("active");
-                loadListings(1, 12, false);
-              });
-              priceContainer.appendChild(btn);
+            const counts = {};
+            (bikes || []).forEach((b) => {
+              const brand = (b.brand || "").toString().trim();
+              if (!brand) return;
+              const key = normalizeBrand(brand);
+              counts[key] = (counts[key] || 0) + 1;
             });
 
-            const brandContainer = document.getElementById("brand-options");
-            brandContainer.innerHTML = "";
-            const allBrandBtn = document.createElement("button");
-            allBrandBtn.className = "filter-option";
-            allBrandBtn.textContent = "All";
-            allBrandBtn.addEventListener("click", () => {
-              selectedBrand = null;
-              setFilterBadge("brand", null);
-              document
-                .getElementById("brand-dropdown")
-                .classList.remove("active");
-              loadListings(1, 12, false);
-            });
-            brandContainer.appendChild(allBrandBtn);
-            brands.forEach((b) => {
-              const btn = document.createElement("button");
-              btn.className = "filter-option";
-              btn.textContent = b;
-              btn.addEventListener("click", () => {
-                selectedBrand = b;
-                setFilterBadge("brand", b);
-                document
-                  .getElementById("brand-dropdown")
-                  .classList.remove("active");
-                loadListings(1, 12, false);
-              });
-              brandContainer.appendChild(btn);
+            document.querySelectorAll(".brand-logo").forEach((el) => {
+              const brand = (el.dataset.brand || "").toString().trim();
+              const key = normalizeBrand(brand);
+              const count = counts[key] || 0;
+
+              // Build pill content: logo + name + count
+              const img = el.querySelector("img");
+              const imgSrc = img ? img.getAttribute("src") : "";
+
+              // Minimal layout: brand image + small numeric badge (count)
+              el.classList.remove("brand-pill");
+              el.classList.add("brand-simple");
+              el.innerHTML = `
+                <div class="brand-simple-inner">
+                  <img src="${imgSrc}" alt="${brand}" />
+                  <span class="brand-count-badge">${count} Bikes</span>
+                </div>
+              `;
+              el.dataset.count = count;
             });
 
-            const yearContainer = document.getElementById("year-options");
-            yearContainer.innerHTML = "";
-            const allYearBtn = document.createElement("button");
-            allYearBtn.className = "filter-option";
-            allYearBtn.textContent = "All";
-            allYearBtn.addEventListener("click", () => {
-              selectedYear = null;
-              setFilterBadge("year", null);
-              document
-                .getElementById("year-dropdown")
-                .classList.remove("active");
-              loadListings(1, 12, false);
-            });
-            yearContainer.appendChild(allYearBtn);
-            years.forEach((y) => {
-              const btn = document.createElement("button");
-              btn.className = "filter-option";
-              btn.textContent = y;
-              btn.addEventListener("click", () => {
-                selectedYear = y;
-                setFilterBadge("year", y);
-                document
-                  .getElementById("year-dropdown")
-                  .classList.remove("active");
-                loadListings(1, 12, false);
-              });
-              yearContainer.appendChild(btn);
-            });
-
-            const typeContainer = document.getElementById("type-options");
-            typeContainer.innerHTML = "";
-            const allTypeBtn = document.createElement("button");
-            allTypeBtn.className = "filter-option";
-            allTypeBtn.textContent = "All";
-            allTypeBtn.addEventListener("click", () => {
-              selectedType = null;
-              setFilterBadge("type", null);
-              document
-                .getElementById("type-dropdown")
-                .classList.remove("active");
-              loadListings(1, 12, false);
-            });
-            typeContainer.appendChild(allTypeBtn);
-            types.forEach((t) => {
-              const btn = document.createElement("button");
-              btn.className = "filter-option";
-              btn.textContent = t;
-              btn.addEventListener("click", () => {
-                selectedType = t;
-                setFilterBadge("type", t);
-                document
-                  .getElementById("type-dropdown")
-                  .classList.remove("active");
-                loadListings(1, 12, false);
-              });
-              typeContainer.appendChild(btn);
-            });
-          } catch (err) {
-            console.error("Failed to load filters", err);
+            // order slider: most bikes first (stable sort keeps original order on ties)
+            const row = document.querySelector(".brand-logos");
+            if (row) {
+              Array.from(row.querySelectorAll(".brand-logo"))
+                .sort((a, b) => b.dataset.count - a.dataset.count)
+                .forEach((el) => row.appendChild(el));
+            }
+          } catch (e) {
+            console.warn("renderBrandCounts error", e);
           }
         }
 
-        loadVehicleData().then(() => {
-          const params = new URLSearchParams(window.location.search || "");
-          const maxPriceParam =
-            params.get("maxPrice") ||
-            params.get("priceMax") ||
-            params.get("max");
-          const typeParam = params.get("type");
-          const brandParam = params.get("brand");
+        // Price filter
+        function initPriceFilter() {
+          const minPriceInput = document.getElementById("min-price");
+          const maxPriceInput = document.getElementById("max-price");
 
-          if (typeParam) selectedType = typeParam;
-          if (brandParam) selectedBrand = brandParam;
-          if (maxPriceParam) {
-            const max = parseInt(maxPriceParam, 10);
-            if (!isNaN(max)) {
-              selectedPrice = {
-                min: 0,
-                max: max,
-                label: `Less than ₹${new Intl.NumberFormat("en-IN").format(
-                  max,
-                )}`,
-              };
+          if (minPriceInput && maxPriceInput) {
+            minPriceInput.addEventListener("input", applyPriceFilter);
+            maxPriceInput.addEventListener("input", applyPriceFilter);
+
+            document.querySelectorAll(".price-preset").forEach((preset) => {
+              preset.addEventListener("click", function () {
+                minPriceInput.value = this.dataset.min;
+                maxPriceInput.value = this.dataset.max || "";
+                applyPriceFilter();
+              });
+            });
+          }
+        }
+
+        // Initialize search functionality
+        function initSearch() {
+          const searchInput = document.getElementById("inventory-search");
+          const searchBtn = document.getElementById("search-btn");
+
+          // Handle search button click
+          searchBtn.addEventListener("click", () => {
+            const searchTerm = searchInput.value.trim();
+            if (searchTerm) {
+              // Update URL with search parameter
+              window.history.pushState(
+                {},
+                "",
+                `inventory.html?search=${encodeURIComponent(searchTerm)}`,
+              );
+              applyAllFilters();
+            }
+          });
+
+          searchInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+              const searchTerm = searchInput.value.trim();
+              if (searchTerm) {
+                window.history.pushState(
+                  {},
+                  "",
+                  `inventory.html?search=${encodeURIComponent(searchTerm)}`,
+                );
+                applyAllFilters();
+              }
+            }
+          });
+
+          // Check for search term in URL on page load
+          const urlParams = new URLSearchParams(window.location.search);
+          const searchTerm = urlParams.get("search");
+          if (searchTerm) {
+            searchInput.value = searchTerm;
+            applyAllFilters();
+          }
+        }
+        // Mobile filter functionality
+        function initMobileFilters() {
+          const mobileFilterBtn = document.createElement("button");
+          mobileFilterBtn.className = "mobile-filter-btn";
+          mobileFilterBtn.innerHTML = '<i class="fas fa-filter"></i> Filters';
+
+          // Add the button to the search container
+          const searchContainer = document.querySelector(".search-container");
+          if (searchContainer) {
+            searchContainer.appendChild(mobileFilterBtn);
+          }
+
+          // Mobile filter toggle
+          const mobileFiltersContainer = document.querySelector(
+            ".mobile-filters-container",
+          );
+          const closeFiltersBtn = document.querySelector(".close-filters-btn");
+
+          if (mobileFilterBtn && mobileFiltersContainer && closeFiltersBtn) {
+            mobileFilterBtn.addEventListener("click", function () {
+              mobileFiltersContainer.style.display = "block";
+              document.body.style.overflow = "hidden";
+            });
+
+            closeFiltersBtn.addEventListener("click", function () {
+              mobileFiltersContainer.style.display = "none";
+              document.body.style.overflow = "";
+            });
+
+            mobileFiltersContainer.addEventListener("click", function (e) {
+              if (e.target === mobileFiltersContainer) {
+                mobileFiltersContainer.style.display = "none";
+                document.body.style.overflow = "";
+              }
+            });
+          }
+
+          // Initialize mobile filter controls
+          initMobilePriceFilter();
+          initMobileBrandFilter();
+          initMobileYearFilter();
+          initMobileKmFilter();
+          initMobileOwnerFilter();
+          initMobileFuelFilter();
+        }
+
+        // Mobile price filter
+        function initMobilePriceFilter() {
+          const minPriceInput = document.getElementById("min-price-mobile");
+          const maxPriceInput = document.getElementById("max-price-mobile");
+
+          if (minPriceInput && maxPriceInput) {
+            minPriceInput.addEventListener("input", applyPriceFilterMobile);
+            maxPriceInput.addEventListener("input", applyPriceFilterMobile);
+
+            document
+              .querySelectorAll("#price-dropdown-mobile .price-preset")
+              .forEach((preset) => {
+                preset.addEventListener("click", function () {
+                  minPriceInput.value = this.dataset.min;
+                  maxPriceInput.value = this.dataset.max || "";
+                  applyPriceFilterMobile();
+                });
+              });
+          }
+        }
+
+        function applyPriceFilterMobile() {
+          const minPrice =
+            parseInt(document.getElementById("min-price-mobile").value) || 0;
+          const maxPrice =
+            parseInt(document.getElementById("max-price-mobile").value) ||
+            Infinity;
+
+          currentFilters.minPrice = minPrice;
+          currentFilters.maxPrice = maxPrice;
+
+          applyAllFilters();
+          document.querySelector(".mobile-filters-container").style.display =
+            "none";
+          document.body.style.overflow = "";
+        }
+
+        // Mobile brand filter
+        function initMobileBrandFilter() {
+          document
+            .querySelectorAll("#brand-dropdown-mobile .filter-option")
+            .forEach((option) => {
+              option.addEventListener("click", function () {
+                const brand = this.dataset.brand;
+                currentFilters.brand =
+                  brand === currentFilters.brand ? null : brand;
+                applyAllFilters();
+
+                // Update button text
+                const brandBtn = document.querySelector(
+                  '[data-filter="brand"]',
+                );
+                brandBtn.innerHTML = currentFilters.brand
+                  ? `${brand} <i class="fas fa-chevron-down"></i>`
+                  : `Brand <i class="fas fa-chevron-down"></i>`;
+
+                document.querySelector(
+                  ".mobile-filters-container",
+                ).style.display = "none";
+                document.body.style.overflow = "";
+              });
+            });
+        }
+
+        // Mobile year filter
+        function initMobileYearFilter() {
+          const yearMin = document.getElementById("year-min-mobile");
+          const yearMax = document.getElementById("year-max-mobile");
+          const yearMinValue = document.getElementById("year-min-value-mobile");
+          const yearMaxValue = document.getElementById("year-max-value-mobile");
+
+          if (yearMin && yearMax) {
+            yearMin.addEventListener("input", function () {
+              yearMinValue.textContent = this.value;
+              currentFilters.minYear = parseInt(this.value);
+              applyAllFilters();
+            });
+
+            yearMax.addEventListener("input", function () {
+              yearMaxValue.textContent = this.value;
+              currentFilters.maxYear = parseInt(this.value);
+              applyAllFilters();
+            });
+          }
+        }
+
+        // Mobile km filter
+        function initMobileKmFilter() {
+          const kmMin = document.getElementById("km-min-mobile");
+          const kmMax = document.getElementById("km-max-mobile");
+          const kmMinValue = document.getElementById("km-min-value-mobile");
+          const kmMaxValue = document.getElementById("km-max-value-mobile");
+
+          if (kmMin && kmMax) {
+            kmMin.addEventListener("input", function () {
+              kmMinValue.textContent = parseInt(this.value).toLocaleString();
+              currentFilters.minKm = parseInt(this.value);
+              applyAllFilters();
+            });
+
+            kmMax.addEventListener("input", function () {
+              kmMaxValue.textContent = parseInt(this.value).toLocaleString();
+              currentFilters.maxKm = parseInt(this.value);
+              applyAllFilters();
+            });
+          }
+        }
+
+        // Mobile owner filter
+        function initMobileOwnerFilter() {
+          document
+            .querySelectorAll("#owner-dropdown-mobile .filter-option")
+            .forEach((option) => {
+              option.addEventListener("click", function () {
+                const owner = this.dataset.owner;
+                currentFilters.owner =
+                  owner === currentFilters.owner ? null : owner;
+                applyAllFilters();
+
+                // Update button text if needed
+                const ownerBtn = document.querySelector(
+                  '[data-filter="owner"]',
+                );
+                if (ownerBtn) {
+                  ownerBtn.innerHTML = currentFilters.owner
+                    ? `${formatOwnership(
+                        owner,
+                      )} <i class="fas fa-chevron-down"></i>`
+                    : `Ownership <i class="fas fa-chevron-down"></i>`;
+                }
+
+                document.querySelector(
+                  ".mobile-filters-container",
+                ).style.display = "none";
+                document.body.style.overflow = "";
+              });
+            });
+        }
+
+        // Mobile fuel filter
+        function initMobileFuelFilter() {
+          document
+            .querySelectorAll("#fuel-dropdown-mobile .filter-option")
+            .forEach((option) => {
+              option.addEventListener("click", function () {
+                const fuel = this.dataset.fuel;
+                currentFilters.fuel =
+                  fuel === currentFilters.fuel ? null : fuel;
+                applyAllFilters();
+
+                // Update button text if needed
+                const fuelBtn = document.querySelector('[data-filter="fuel"]');
+                if (fuelBtn) {
+                  fuelBtn.innerHTML = currentFilters.fuel
+                    ? `${fuel} <i class="fas fa-chevron-down"></i>`
+                    : `Fuel Type <i class="fas fa-chevron-down"></i>`;
+                }
+
+                document.querySelector(
+                  ".mobile-filters-container",
+                ).style.display = "none";
+                document.body.style.overflow = "";
+              });
+            });
+        }
+
+        function applyPriceFilter() {
+          const minPrice =
+            parseInt(document.getElementById("min-price").value) || 0;
+          const maxPrice =
+            parseInt(document.getElementById("max-price").value) || Infinity;
+
+          currentFilters.minPrice = minPrice;
+          currentFilters.maxPrice = maxPrice;
+
+          applyAllFilters();
+        }
+
+        // Brand filter
+        function initBrandFilter() {
+          document
+            .querySelectorAll(".brand-options .filter-option")
+            .forEach((option) => {
+              option.addEventListener("click", function () {
+                const brand = this.dataset.brand;
+                currentFilters.brand =
+                  brand === currentFilters.brand ? null : brand;
+                applyAllFilters();
+
+                // Update button text
+                const brandBtn = document.querySelector(
+                  '[data-filter="brand"]',
+                );
+                brandBtn.innerHTML = currentFilters.brand
+                  ? `${brand} <i class="fas fa-chevron-down"></i>`
+                  : `Brand <i class="fas fa-chevron-down"></i>`;
+
+                // Update brand logos
+                document.querySelectorAll(".brand-logo").forEach((logo) => {
+                  logo.classList.remove("active");
+                  try {
+                    if (
+                      currentFilters.brand &&
+                      normalizeBrand(logo.dataset.brand) ===
+                        normalizeBrand(currentFilters.brand)
+                    ) {
+                      logo.classList.add("active");
+                    }
+                  } catch (e) {
+                    // ignore
+                  }
+                });
+              });
+            });
+        }
+
+        // Year filter
+        function initYearFilter() {
+          const yearMin = document.getElementById("year-min");
+          const yearMax = document.getElementById("year-max");
+          const yearMinValue = document.getElementById("year-min-value");
+          const yearMaxValue = document.getElementById("year-max-value");
+
+          if (yearMin && yearMax) {
+            yearMin.addEventListener("input", function () {
+              yearMinValue.textContent = this.value;
+              currentFilters.minYear = parseInt(this.value);
+              applyAllFilters();
+            });
+
+            yearMax.addEventListener("input", function () {
+              yearMaxValue.textContent = this.value;
+              currentFilters.maxYear = parseInt(this.value);
+              applyAllFilters();
+            });
+          }
+        }
+
+        // KM filter
+        function initKmFilter() {
+          const kmMin = document.getElementById("km-min");
+          const kmMax = document.getElementById("km-max");
+          const kmMinValue = document.getElementById("km-min-value");
+          const kmMaxValue = document.getElementById("km-max-value");
+
+          if (kmMin && kmMax) {
+            kmMin.addEventListener("input", function () {
+              kmMinValue.textContent = parseInt(this.value).toLocaleString();
+              currentFilters.minKm = parseInt(this.value);
+              applyAllFilters();
+            });
+
+            kmMax.addEventListener("input", function () {
+              kmMaxValue.textContent = parseInt(this.value).toLocaleString();
+              currentFilters.maxKm = parseInt(this.value);
+              applyAllFilters();
+            });
+          }
+        }
+
+        // Owner filter
+        function initOwnerFilter() {
+          document
+            .querySelectorAll(".ownership-options .filter-option")
+            .forEach((option) => {
+              option.addEventListener("click", function () {
+                const owner = this.dataset.owner;
+                currentFilters.owner =
+                  owner === currentFilters.owner ? null : owner;
+                applyAllFilters();
+
+                // Update button text if needed
+                const ownerBtn = document.querySelector(
+                  '[data-filter="owner"]',
+                );
+                if (ownerBtn) {
+                  ownerBtn.innerHTML = currentFilters.owner
+                    ? `${formatOwnership(
+                        owner,
+                      )} <i class="fas fa-chevron-down"></i>`
+                    : `Ownership <i class="fas fa-chevron-down"></i>`;
+                }
+              });
+            });
+        }
+
+        // Fuel filter
+        function initFuelFilter() {
+          document
+            .querySelectorAll(".fuel-options .filter-option")
+            .forEach((option) => {
+              option.addEventListener("click", function () {
+                const fuel = this.dataset.fuel;
+                currentFilters.fuel =
+                  fuel === currentFilters.fuel ? null : fuel;
+                applyAllFilters();
+
+                // Update button text if needed
+                const fuelBtn = document.querySelector('[data-filter="fuel"]');
+                if (fuelBtn) {
+                  fuelBtn.innerHTML = currentFilters.fuel
+                    ? `${fuel} <i class="fas fa-chevron-down"></i>`
+                    : `Fuel Type <i class="fas fa-chevron-down"></i>`;
+                }
+              });
+            });
+        }
+
+        function getSearchParam() {
+          const urlParams = new URLSearchParams(window.location.search);
+          return urlParams.get("search")?.toLowerCase() || "";
+        }
+
+        function applyAllFilters() {
+          window.bbLoaded && window.bbLoaded();
+          if (!allBikes || !Array.isArray(allBikes)) {
+            console.warn("allBikes is not ready or not an array:", allBikes);
+            if (!allBikes) {
+              allBikes = [];
+            }
+            if (!Array.isArray(allBikes)) {
+              console.error(
+                "allBikes is not an array. Type:",
+                typeof allBikes,
+                "Value:",
+                allBikes,
+              );
+              if (
+                allBikes &&
+                typeof allBikes === "object" &&
+                Array.isArray(allBikes.bikes)
+              ) {
+                allBikes = allBikes.bikes;
+              } else {
+                allBikes = [];
+              }
             }
           }
 
-          populateFilters().then(() => {
-            if (selectedPrice) setFilterBadge("price", selectedPrice.label);
-            if (selectedType) setFilterBadge("type", selectedType);
-            if (selectedBrand) setFilterBadge("brand", selectedBrand);
-            currentPage = 1;
-            loadListings(currentPage, 12, false);
-          });
-        });
+          if (allBikes.length === 0) {
+            displayBikes([]);
+            updateBikeCount(0);
+            return;
+          }
 
-        document
-          .getElementById("load-more-btn")
-          .addEventListener("click", () => {
-            if (currentPage < totalPages) {
-              currentPage += 1;
-              loadListings(currentPage, 12, true);
+          try {
+            const searchTerm = getSearchParam().trim().toLowerCase();
+
+            const filteredBikes = allBikes.filter((bike) => {
+              if (!bike || typeof bike !== "object") {
+                console.warn("Invalid bike object:", bike);
+                return false;
+              }
+
+              if (searchTerm) {
+                const brand = (bike.brand || "").toLowerCase();
+                const model = (bike.model || "").toLowerCase();
+
+                const searchMatch =
+                  model.includes(searchTerm) ||
+                  `${brand} ${model}`.includes(searchTerm) ||
+                  model
+                    .replace(/\s+/g, "")
+                    .includes(searchTerm.replace(/\s+/g, ""));
+
+                if (!searchMatch) return false;
+              }
+
+              const price = bike.price || 0;
+              const year = bike.modelYear || new Date().getFullYear();
+              const km = bike.kmDriven || 0;
+              const brand = normalizeBrand(bike.brand || "");
+              const owner = bike.ownership || "";
+              const fuel = bike.fuelType || "";
+              const priceMatch =
+                (!currentFilters.minPrice ||
+                  price >= currentFilters.minPrice) &&
+                (!currentFilters.maxPrice || price <= currentFilters.maxPrice);
+
+              const yearMatch =
+                (!currentFilters.minYear || year >= currentFilters.minYear) &&
+                (!currentFilters.maxYear || year <= currentFilters.maxYear);
+
+              const kmMatch =
+                (!currentFilters.minKm || km >= currentFilters.minKm) &&
+                (!currentFilters.maxKm || km <= currentFilters.maxKm);
+
+              const brandMatch = (function () {
+                if (!currentFilters.brand) return true;
+                return normalizeBrand(currentFilters.brand) === brand;
+              })();
+
+              const ownerMatch =
+                !currentFilters.owner || owner.includes(currentFilters.owner);
+
+              const fuelMatch =
+                !currentFilters.fuel || fuel === currentFilters.fuel;
+              const statusMatch =
+                !currentFilters.status || bike.status === currentFilters.status;
+
+              return (
+                priceMatch &&
+                yearMatch &&
+                kmMatch &&
+                brandMatch &&
+                ownerMatch &&
+                fuelMatch &&
+                statusMatch
+              );
+            });
+
+            const sortedBikes = sortBikes(filteredBikes, currentSort);
+            displayBikes(sortedBikes);
+            updateBikeCount(sortedBikes.length);
+
+            if (searchTerm) {
+              showSearchTerm(searchTerm);
             }
+          } catch (error) {
+            console.error("Error in applyAllFilters:", error);
+            displayBikes([]);
+            updateBikeCount(0);
+          }
+        }
+
+        function sortBikes(bikes, sortType) {
+          switch (sortType) {
+            case "price-low":
+              return [...bikes].sort((a, b) => (a.price || 0) - (b.price || 0));
+            case "price-high":
+              return [...bikes].sort((a, b) => (b.price || 0) - (a.price || 0));
+            case "year-new":
+              return [...bikes].sort(
+                (a, b) => (b.modelYear || 0) - (a.modelYear || 0),
+              );
+            case "year-old":
+              return [...bikes].sort(
+                (a, b) => (a.modelYear || 0) - (b.modelYear || 0),
+              );
+            default:
+              return bikes;
+          }
+        }
+
+        function showSearchTerm(term) {
+          const existingDisplay = document.querySelector(
+            ".search-term-display",
+          );
+          if (existingDisplay) {
+            existingDisplay.remove();
+          }
+
+          const searchContainer = document.createElement("div");
+          searchContainer.className = "search-term-display";
+
+          const searchText = document.createElement("span");
+          searchText.textContent = `Showing results for: ${term}`;
+          searchText.className = "search-term-text";
+
+          const clearBtn = document.createElement("button");
+          clearBtn.className = "clear-search-btn";
+          clearBtn.innerHTML = "&times;";
+          clearBtn.title = "Clear search";
+          clearBtn.addEventListener("click", () => {
+            window.location.href =
+              "https://www.okmotors.in/inventory.html";
           });
+
+          searchContainer.appendChild(searchText);
+          searchContainer.appendChild(clearBtn);
+
+          const sectionHeader = document.querySelector(".section-header");
+          if (sectionHeader) {
+            sectionHeader.insertBefore(
+              searchContainer,
+              sectionHeader.firstChild,
+            );
+          }
+        }
+
+        function resetFilters() {
+          currentFilters = {
+            brand: null,
+            minPrice: 0,
+            maxPrice: Infinity,
+            minYear: 2015,
+            maxYear: 2024,
+            minKm: 0,
+            maxKm: 50000,
+            owner: null,
+            fuel: null,
+          };
+
+          // Reset form inputs
+          document.getElementById("min-price").value = "";
+          document.getElementById("max-price").value = "";
+          document.getElementById("year-min").value = "2015";
+          document.getElementById("year-max").value = "2024";
+          document.getElementById("km-min").value = "0";
+          document.getElementById("km-max").value = "50000";
+
+          // Reset display values
+          document.getElementById("year-min-value").textContent = "2015";
+          document.getElementById("year-max-value").textContent = "2024";
+          document.getElementById("km-min-value").textContent = "0";
+          document.getElementById("km-max-value").textContent = "50,000";
+
+          // Reset all filter button texts
+          const brandBtn = document.querySelector('[data-filter="brand"]');
+          brandBtn.innerHTML = `Brand <i class="fas fa-chevron-down"></i>`;
+
+          const ownerBtn = document.querySelector('[data-filter="owner"]');
+          if (ownerBtn) {
+            ownerBtn.innerHTML = `Ownership <i class="fas fa-chevron-down"></i>`;
+          }
+
+          const fuelBtn = document.querySelector('[data-filter="fuel"]');
+          if (fuelBtn) {
+            fuelBtn.innerHTML = `Fuel Type <i class="fas fa-chevron-down"></i>`;
+          }
+
+          // Reset brand logos
+          document.querySelectorAll(".brand-logo").forEach((logo) => {
+            logo.classList.remove("active");
+          });
+        }
+
+        // Format age for display
+        function formatAge(days) {
+          if (days >= 365) {
+            const years = Math.floor(days / 365);
+            return `${years} year${years > 1 ? "s" : ""}`;
+          } else if (days >= 30) {
+            const months = Math.floor(days / 30);
+            return `${months} month${months > 1 ? "s" : ""}`;
+          } else {
+            return `${days} day${days !== 1 ? "s" : ""}`;
+          }
+        }
+
+        // Initialize everything
+        loadBikes();
+        initFilters();
+        initPopupClose();
+        initSortDropdown(); // Now this will work properly
+        initSearch(); // Initialize search functionality
+        initMobileFilters(); // Add this line
       });
     </script>
     <script src="./sticky-cta.js"></script>
+    <script src="./scroll-anim.js" defer></script>
   </body>
 </html>

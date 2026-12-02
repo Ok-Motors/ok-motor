@@ -562,17 +562,18 @@ const ServiceBillForm = () => {
         }
 
         const pdfService = (await import("../services/pdfService")).default;
+        let offlineBillNo;
         const pdfResult = await pdfService.generateServiceBillPDF({
           ...formattedData,
           includeBusinessInPdf: formattedData.includeBusinessInPdf,
           _id: billId,
-          billNumber: `OKMTR-${(() => {
+          billNumber: (offlineBillNo = `OKMTR-${(() => {
             const d = new Date();
             const y = d.getFullYear();
             return d.getMonth() >= 3
               ? `${y}-${String(y + 1).slice(-2)}`
               : `${y - 1}-${String(y).slice(-2)}`;
-          })()}-${billId.substring(0, 5).toUpperCase()}`,
+          })()}-${billId.substring(0, 5).toUpperCase()}`),
         });
 
         if (pdfResult.success) {
@@ -582,7 +583,7 @@ const ServiceBillForm = () => {
               `PDF saved to ${pdfResult.savedPath || "default PDF folder"}`,
             );
           } else {
-            saveAs(pdfBlob, `service-bill-${billId}.pdf`);
+            saveAs(pdfBlob, `${offlineBillNo}.pdf`);
           }
         } else {
           throw new Error(pdfResult.error || "Failed to generate PDF");
@@ -704,7 +705,10 @@ const ServiceBillForm = () => {
                 `PDF saved to ${pdfResult.savedPath || "default PDF folder"}`,
               );
             } else {
-              saveAs(pdfBlob, `service-bill-${billId}.pdf`);
+              saveAs(
+                pdfBlob,
+                `${saveResponse.data.data.billNumber || billId}.pdf`,
+              );
             }
           } else {
             throw new Error(pdfResult.error || "Failed to generate PDF");
@@ -1085,7 +1089,7 @@ const ServiceBillForm = () => {
         const pdfBlob = new Blob([pdfResponse.data], {
           type: "application/pdf",
         });
-        const filename = `service-bill-${billId}.pdf`;
+        const filename = `${saveResponse.data.data.billNumber || billId}.pdf`;
         try {
           const arrayBuf = await pdfResponse.data.arrayBuffer();
           const saveRes = await fileSaveService.savePdfToDefaultDir(

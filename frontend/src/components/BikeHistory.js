@@ -2503,7 +2503,9 @@ const BikeHistory = ({ externalSearchTerm }) => {
       case "sell":
         return `Sell_Letter_${registrationNumber}_${date}.pdf`;
       case "service":
-        return `Service_Bill_${registrationNumber}_${date}.pdf`;
+        return item.billNumber
+          ? `${item.billNumber}.pdf`
+          : `Service_Bill_${registrationNumber}_${date}.pdf`;
       case "advance":
         return `Advance_Receipt_${registrationNumber}_${date}.pdf`;
       case "insurance":

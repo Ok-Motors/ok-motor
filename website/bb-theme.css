@@ -1,0 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+/* Bike Builders look for Ok Motors: shared shell (header, fonts, animations) */
+@font-face{font-family:"Clash Display";src:url("./assets/fonts/ClashDisplay-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Clash Display";src:url("./assets/fonts/ClashDisplay-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Clash Display";src:url("./assets/fonts/ClashDisplay-Semibold.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Clash Display";src:url("./assets/fonts/ClashDisplay-Bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+
+:root { --font-display: "Clash Display", "Inter", system-ui, sans-serif; --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+body { font-family: var(--font-body); }
+h1, h2, .hero-title-line1, .hero-title-line2, .section-title { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+/* header: solid black bar, logo left, white links right */
+.top-banner { display: none !important; }
+.site-header, .top-banner ~ .site-header, .top-banner + .site-header, .site-header.scrolled {
+  top: 0; border-radius: 0; background: #000; box-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+.header-container { width: 100%; max-width: 1400px; padding: 10px 4%; transform: none; }
+.header-logo img { height: 56px; width: auto; border-radius: 8px; }
+.header-nav { gap: 28px; }
+.nav-item, .site-header.scrolled .nav-item, .nav-link, .site-header.scrolled .nav-dropdown .nav-link { color: #fff; font-size: 15px; font-weight: 500; }
+.nav-item:hover, .nav-link:hover { color: var(--primary-color, #cf1819); }
+@media (max-width: 1100px) { .header-container { padding: 8px 14px; } }
+
+/* Scroll-triggered animations */
+.scroll-anim {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.scroll-anim.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.scroll-anim-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.scroll-anim-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.scroll-anim-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.scroll-anim-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-anim,
+  .scroll-anim-left,
+  .scroll-anim-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+

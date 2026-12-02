@@ -176,6 +176,8 @@ function populateModelDropdown(make, vehicleType) {
 }
 
 function initCategoryTabs() {
+  // the valuation form is filled from the DB by index-valuation.js
+  if (document.getElementById("valuationForm")) return;
   const tabBtns = document.querySelectorAll(".tab-btn");
   const makeFilter = document.getElementById("makeFilter");
   const modelFilter = document.getElementById("modelFilter");

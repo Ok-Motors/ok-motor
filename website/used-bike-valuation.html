@@ -382,6 +382,13 @@
               </select>
             </div>
 
+            <div id="variantWrap" style="display: none">
+              <label for="variant">Variant</label>
+              <select id="variant" name="variant" class="filter-select">
+                <option value="">Select Variant</option>
+              </select>
+            </div>
+
             <div>
               <label for="kms">Kilometers Driven</label>
               <input
@@ -431,6 +438,7 @@
               display: none;
             "
           >
+            <img id="resultPhoto" alt="" style="display: none; max-width: 340px; width: 100%; margin: 0 auto 12px; border-radius: 8px" />
             <h3 style="margin: 0 0 16px; color: #222; text-align: center">
               Resale value of <span id="resultTitle"></span> in Bihar
             </h3>
@@ -670,23 +678,22 @@
         });
       }
 
-      async function loadBikeYears() {
+      async function loadBikeYears(make, model) {
         const yearSelect = document.getElementById("year");
         yearSelect.innerHTML = '<option value="">Select Year</option>';
-        const currentYear = new Date().getFullYear();
-        for (let year = currentYear; year >= 1990; year--) {
+        if (!make || !model) return;
+        (await fetchBikeYears(make, model)).forEach((year) => {
           const option = document.createElement("option");
           option.value = year;
           option.textContent = year;
           yearSelect.appendChild(option);
-        }
+        });
       }
 
       const loadBikeModels = (make) => fetchBikeModels(make);
 
       document.addEventListener("DOMContentLoaded", function () {
         loadBikeMakes();
-        loadBikeYears();
       });
 
       document
@@ -696,6 +703,7 @@
           const modelSelect = document.getElementById("model");
 
           modelSelect.innerHTML = '<option value="">Select Model</option>';
+          loadBikeYears();
 
           if (!makeSelect) return;
 
@@ -707,6 +715,23 @@
             modelSelect.appendChild(option);
           });
         });
+
+      document.getElementById("model").addEventListener("change", function () {
+        loadBikeYears(document.getElementById("make").value, this.value);
+        fillVariants(document.getElementById("variant"), []);
+        document.getElementById("variantWrap").style.display = "none";
+      });
+
+      document.getElementById("year").addEventListener("change", async function () {
+        const rows = await fetchBikeVariants(
+          document.getElementById("make").value,
+          document.getElementById("model").value,
+          this.value,
+        );
+        fillVariants(document.getElementById("variant"), rows);
+        document.getElementById("variantWrap").style.display =
+          rows.length > 1 ? "" : "none";
+      });
 
       document
         .getElementById("bikeValForm")
@@ -725,7 +750,7 @@
             return;
           }
 
-          const bikeData = await fetchBikeDetails(make, model);
+          const bikeData = await fetchBikeDetails(make, model, year, document.getElementById("variant").value);
           if (!bikeData) {
             alert(
               "Price for this model is not available yet. Please call us for a quote.",
@@ -755,6 +780,11 @@
             `Rs. ${priceGood.toLocaleString()}`;
           document.getElementById("priceExcellent").textContent =
             `Rs. ${priceExcellent.toLocaleString()}`;
+
+          const photo = document.getElementById("resultPhoto");
+          photo.src = bikeData.photoUrl || "";
+          photo.alt = titleText;
+          photo.style.display = bikeData.photoUrl ? "block" : "none";
 
           document.getElementById("sellVehicleName").textContent = titleText;
           document.getElementById("buyVehicleName").textContent = titleText;

@@ -41,7 +41,20 @@
       bikePricesPromise ||
       fetch("https://backend.okmotors.in/api/bike-prices")
         .then((r) => r.json())
-        .then((r) => (r.success ? r.data : []))
+        // one doc per bike with prices[] -> flat rows {make, model, variant, photoUrl, year, exShowroom, onRoad}
+        .then((r) =>
+          r.success
+            ? r.data.flatMap((b) =>
+                b.prices.map((p) => ({
+                  make: b.make,
+                  model: b.model,
+                  variant: b.variant,
+                  photoUrl: b.photoUrl,
+                  ...p,
+                })),
+              )
+            : [],
+        )
         .catch(() => []);
     return bikePricesPromise;
   }
@@ -51,15 +64,48 @@
     return [...new Set(rows.map((r) => r.make))];
   }
 
+  const uniq = (arr) => [...new Set(arr)];
+
+  // Brand -> Model (once) -> Year (only years we have) -> Variant (if more than one)
   async function fetchBikeModels(make) {
     const rows = await fetchBikePrices();
-    return rows.filter((r) => r.make === make).map((r) => r.model);
+    return uniq(rows.filter((r) => r.make === make).map((r) => r.model));
   }
 
-  // returns the price record {exShowroom, onRoad, ...} or null
-  async function fetchBikeDetails(make, model) {
+  async function fetchBikeYears(make, model) {
     const rows = await fetchBikePrices();
-    return rows.find((r) => r.make === make && r.model === model) || null;
+    return uniq(
+      rows.filter((r) => r.make === make && r.model === model).map((r) => r.year),
+    ).sort((a, b) => b - a);
+  }
+
+  async function fetchBikeVariants(make, model, year) {
+    const rows = await fetchBikePrices();
+    return rows.filter(
+      (r) => r.make === make && r.model === model && r.year === parseInt(year),
+    );
+  }
+
+  // exact price record (variant optional: first one if not chosen)
+  async function fetchBikeDetails(make, model, year, variant) {
+    const rows = await fetchBikeVariants(make, model, year);
+    return rows.find((r) => r.variant === variant) || rows[0] || null;
+  }
+
+  // fills a variant <select>; hides its wrapper when there is nothing to choose
+  function fillVariants(select, rows) {
+    if (!select) return;
+    select.innerHTML = '<option value="">Select Variant</option>';
+    rows.forEach((r) => {
+      const o = document.createElement("option");
+      o.value = r.variant;
+      o.textContent = r.variant || "Standard";
+      select.appendChild(o);
+    });
+    const wrap = select.closest(".filter-card") || select.parentElement;
+    const many = rows.length > 1;
+    if (wrap) wrap.style.display = many ? "" : "none";
+    select.required = many;
   }
 
   async function loadModelsData() {
@@ -278,6 +324,8 @@
     if (!yearFilter) return;
 
     yearFilter.innerHTML = '<option value="">Select Year</option>';
+    const tab = document.querySelector(".tab-btn.active");
+    if (!tab || tab.getAttribute("data-tab") === "bike") return; // bikes: filled after model
 
     const currentYear = new Date().getFullYear();
     const years = [];
@@ -328,8 +376,33 @@
       });
     }
 
+    const yearFilter = document.getElementById("yearFilter");
+    const variantFilter = document.getElementById("variantFilter");
+    const isBike = () => {
+      const t = document.querySelector(".tab-btn.active");
+      return !t || t.getAttribute("data-tab") === "bike";
+    };
     if (modelFilter) {
-      modelFilter.addEventListener("change", function () {});
+      modelFilter.addEventListener("change", async function () {
+        if (!isBike()) return;
+        yearFilter.innerHTML = '<option value="">Select Year</option>';
+        (await fetchBikeYears(makeFilter.value, this.value)).forEach((y) => {
+          const o = document.createElement("option");
+          o.value = y;
+          o.textContent = y;
+          yearFilter.appendChild(o);
+        });
+        fillVariants(variantFilter, []);
+      });
+    }
+    if (yearFilter) {
+      yearFilter.addEventListener("change", async function () {
+        if (!isBike()) return;
+        fillVariants(
+          variantFilter,
+          await fetchBikeVariants(makeFilter.value, modelFilter.value, this.value),
+        );
+      });
     }
 
     const activeTab = document.querySelector(".tab-btn.active");
@@ -357,6 +430,7 @@
           model: formData.get("model"),
           year: formData.get("year"),
           kms: formData.get("kms"),
+          variant: formData.get("variant") || "",
           owners: 1,
           condition: "good",
         };
@@ -368,7 +442,7 @@
 
         let apiData = null;
         if (vehicleType === "bike") {
-          apiData = await fetchBikeDetails(data.make, data.model, data.year);
+          apiData = await fetchBikeDetails(data.make, data.model, data.year, data.variant);
         }
 
         const estimatedValue = await calculateValuation(
@@ -388,6 +462,7 @@
             ...data,
             vehicleType: vehicleType,
             estimatedValue: estimatedValue,
+            photoUrl: (apiData && apiData.photoUrl) || "",
           }),
         );
 
@@ -429,6 +504,7 @@
     if (resultEl && data.estimatedValue) {
       resultEl.style.display = "block";
       resultEl.innerHTML = `
+        ${data.photoUrl ? `<img src="${data.photoUrl}" alt="${data.make} ${data.model}" style="display:block;max-width:320px;width:100%;margin:0 auto 12px;border-radius:8px" />` : ""}
         <strong>Estimated Valuation:</strong> ₹ ${data.estimatedValue.toLocaleString(
           "en-IN",
         )}
@@ -468,5 +544,8 @@
   window.fetchBikeDetails = fetchBikeDetails;
   window.fetchBikeMakes = fetchBikeMakes;
   window.fetchBikeModels = fetchBikeModels;
+  window.fetchBikeYears = fetchBikeYears;
+  window.fetchBikeVariants = fetchBikeVariants;
+  window.fillVariants = fillVariants;
   window.VALUATION_API_BASE = API_BASE;
 })();

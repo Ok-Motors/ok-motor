@@ -1281,3 +1281,102 @@ input[type="range"]::-webkit-slider-thumb {
     font-size: 12px;
   }
 }
+
+/* ===== Bike Builders style card (overrides the block above) ===== */
+.bike-card {
+  height: auto;
+  background: transparent;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+.bike-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+.bike-card .image-container img {
+  transition: transform 0.3s ease;
+}
+.bike-card:hover .image-container img {
+  transform: scale(1.05);
+}
+.bike-card .photo-count,
+.bike-card .car-body {
+  display: none;
+}
+.bike-card .status-badge {
+  top: 15px;
+  right: 15px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  background: #28a745;
+  box-shadow: none;
+}
+.bike-card .status-badge.status-sold {
+  background: #dc3545;
+}
+.bike-card .status-badge.status-coming-soon {
+  background: #ffc107;
+  color: #000;
+}
+.bike-card .card-content {
+  padding: 20px;
+}
+.bike-card h3,
+.bike-card h3.vehicle-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 5px;
+}
+.bike-card .title-row {
+  display: block;
+}
+.bike-card .vehicle-meta {
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  color: #666;
+}
+.bike-card .details {
+  gap: 12px;
+  margin: 0 0 15px;
+  padding: 0;
+  border: 0;
+}
+.bike-card .detail-item,
+.bike-card .detail-item span {
+  font-size: 13px;
+  color: #555;
+  font-weight: 400;
+}
+.bike-card .price-container {
+  margin-top: 15px;
+}
+.bike-card .price {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.bike-card .emi {
+  font-size: 0.8rem;
+  color: #666;
+  margin: 5px 0;
+}
+.bike-card .button-group {
+  margin-top: 10px;
+}
+.bike-card .view-details-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.bike-card .view-details-btn:hover {
+  filter: none;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+}

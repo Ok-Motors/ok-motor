@@ -658,42 +658,7 @@
 
       async function loadBikeMakes() {
         const makeSelect = document.getElementById("make");
-        try {
-          const response = await fetch(
-            `https://backend.okmotors.in/api/bikes/makes`,
-          );
-          const result = await response.json();
-
-          if (result.success && result.data) {
-            bikeMakes = result.data;
-          } else {
-            bikeMakes = [
-              "KTM",
-              "Royal Enfield",
-              "Yamaha",
-              "Honda",
-              "Bajaj",
-              "Suzuki",
-              "TVS",
-              "Hero",
-              "Kawasaki",
-            ];
-          }
-        } catch (error) {
-          console.error("Error loading bike makes:", error);
-          bikeMakes = [
-            "KTM",
-            "Royal Enfield",
-            "Yamaha",
-            "Honda",
-            "Bajaj",
-            "Suzuki",
-            "TVS",
-            "Hero",
-            "Kawasaki",
-          ];
-        }
-
+        bikeMakes = await fetchBikeMakes();
         makeSelect.innerHTML = '<option value="">Select Make</option>';
         bikeMakes.forEach((make) => {
           const option = document.createElement("option");
@@ -703,127 +668,19 @@
         });
       }
 
-      async function loadBikeYears(make, model) {
+      async function loadBikeYears() {
         const yearSelect = document.getElementById("year");
-
-        // If no make provided, show all years from current back to 1990
-        if (!make) {
-          yearSelect.innerHTML = '<option value="">Select Year</option>';
-          const currentYear = new Date().getFullYear();
-          for (let year = currentYear; year >= 1990; year--) {
-            const option = document.createElement("option");
-            option.value = year;
-            option.textContent = year;
-            yearSelect.appendChild(option);
-          }
-          return;
-        }
-
-        yearSelect.innerHTML = '<option value="">Loading years...</option>';
-
-        try {
-          let url = `https://backend.okmotors.in/api/bikes?make=${encodeURIComponent(
-            make,
-          )}`;
-          if (model) url += `&model=${encodeURIComponent(model)}`;
-
-          const response = await fetch(url);
-          const result = await response.json();
-
-          if (result.success && result.data && result.data.length > 0) {
-            const years = [...new Set(result.data.map((bike) => bike.year))]
-              .filter((year) => year && year !== "")
-              .sort((a, b) => b.localeCompare(a)); // Sort descending
-
-            yearSelect.innerHTML = '<option value="">Select Year</option>';
-            years.forEach((year) => {
-              const option = document.createElement("option");
-              option.value = year;
-              option.textContent = year;
-              yearSelect.appendChild(option);
-            });
-
-            return years;
-          }
-
-          const currentYear = new Date().getFullYear();
-          const fallbackYears = [];
-          for (let y = currentYear; y >= currentYear - 15; y--) {
-            fallbackYears.push(y.toString());
-          }
-
-          yearSelect.innerHTML = '<option value="">Select Year</option>';
-          fallbackYears.forEach((year) => {
-            const option = document.createElement("option");
-            option.value = year;
-            option.textContent = year;
-            yearSelect.appendChild(option);
-          });
-
-          return fallbackYears;
-        } catch (error) {
-          console.error("Error loading bike years:", error);
-
-          const currentYear = new Date().getFullYear();
-          const fallbackYears = [];
-          for (let y = currentYear; y >= currentYear - 15; y--) {
-            fallbackYears.push(y.toString());
-          }
-
-          yearSelect.innerHTML = '<option value="">Select Year</option>';
-          fallbackYears.forEach((year) => {
-            const option = document.createElement("option");
-            option.value = year;
-            option.textContent = year;
-            yearSelect.appendChild(option);
-          });
-
-          return fallbackYears;
+        yearSelect.innerHTML = '<option value="">Select Year</option>';
+        const currentYear = new Date().getFullYear();
+        for (let year = currentYear; year >= 1990; year--) {
+          const option = document.createElement("option");
+          option.value = year;
+          option.textContent = year;
+          yearSelect.appendChild(option);
         }
       }
 
-      async function loadBikeModels(make) {
-        try {
-          const response = await fetch(
-            `https://backend.okmotors.in/api/bikes/models?make=${encodeURIComponent(
-              make,
-            )}`,
-          );
-          const result = await response.json();
-
-          if (result.success && result.data) {
-            return result.data;
-          }
-
-          return [];
-        } catch (error) {
-          console.error("Error loading bike models:", error);
-          return [];
-        }
-      }
-
-      async function fetchBikeData(make, model, year) {
-        try {
-          let url = `https://backend.okmotors.in/api/bikes?make=${encodeURIComponent(
-            make,
-          )}`;
-          if (model) url += `&model=${encodeURIComponent(model)}`;
-          if (year) url += `&year=${year}`;
-
-          const response = await fetch(url);
-          const result = await response.json();
-
-          if (result.success && result.data && result.data.length > 0) {
-            currentBikeData = result.data[0];
-            return currentBikeData;
-          }
-
-          return null;
-        } catch (error) {
-          console.error("Error fetching bike data:", error);
-          return null;
-        }
-      }
+      const loadBikeModels = (make) => fetchBikeModels(make);
 
       document.addEventListener("DOMContentLoaded", function () {
         loadBikeMakes();
@@ -850,17 +707,6 @@
         });
 
       document
-        .getElementById("model")
-        .addEventListener("change", async function () {
-          const makeSelect = document.getElementById("make").value;
-          const modelSelect = this.value;
-
-          if (makeSelect && modelSelect) {
-            await loadBikeYears(makeSelect, modelSelect);
-          }
-        });
-
-      document
         .getElementById("bikeValForm")
         .addEventListener("submit", async function (e) {
           e.preventDefault();
@@ -872,36 +718,27 @@
             new Date().getFullYear();
           const kms = parseInt(document.getElementById("kms").value, 10) || 0;
 
-          if (!make || !year) {
+          if (!make || !model || !year) {
             alert("Please fill in all required fields");
             return;
           }
 
-          const bikeData = await fetchBikeData(make, model, year);
+          const bikeData = await fetchBikeDetails(make, model);
+          if (!bikeData) {
+            alert(
+              "Price for this model is not available yet. Please call us for a quote.",
+            );
+            return;
+          }
 
-          const baseData = {
-            make: make,
-            model: model,
-            year: year,
-            kms: kms,
-            owners: 1,
-          };
-
-          const priceFair = await calculateValuation(
-            { ...baseData, condition: "fair" },
-            "bike",
-            bikeData,
+          const { fair, good, excellent } = calculateBikeResaleValue(
+            bikeData.exShowroom,
+            year,
+            kms,
           );
-          const priceGood = await calculateValuation(
-            { ...baseData, condition: "good" },
-            "bike",
-            bikeData,
-          );
-          const priceExcellent = await calculateValuation(
-            { ...baseData, condition: "excellent" },
-            "bike",
-            bikeData,
-          );
+          const priceFair = fair;
+          const priceGood = good;
+          const priceExcellent = excellent;
 
           const resultEl = document.getElementById("valuationResult");
           const titleText = `${make} ${model || ""} ${year}`.trim();
@@ -909,7 +746,7 @@
           document.getElementById("resultTitle").textContent =
             titleText + " bike";
           document.getElementById("resultSubtitle").textContent =
-            `${year} model ${titleText}`;
+            `${year} model ${titleText} • On-road price: Rs. ${bikeData.onRoad.toLocaleString("en-IN")}`;
           document.getElementById("priceFair").textContent =
             `Rs. ${priceFair.toLocaleString()}`;
           document.getElementById("priceGood").textContent =

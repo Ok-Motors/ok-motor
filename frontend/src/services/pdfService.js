@@ -2276,14 +2276,8 @@ class PDFService {
         console.warn("Logo not found:", logoError);
       }
 
-      // Times Roman is the PDF equivalent of Times New Roman. Keep the
-      // document scale consistent with the form: 14px headings and 12px body.
       const headerFontSize = 14;
       const contentFontSize = 12;
-      const contentX = 50;
-      const contentWidth = 500;
-      const signatureTop = 132;
-      const contentBottom = 185;
 
       const createPage = (isFirstPage = false) => {
         const p = pdfDoc.addPage([595, 842]);
@@ -2319,13 +2313,6 @@ class PDFService {
 
           p.drawText("UDAYAM-BR-26-0028550", {
             x: 400,
-            y: 820,
-            size: 14,
-            color: rgb(0.8, 0.8, 0.8),
-            font: fontBold,
-          });
-          p.drawText("GSTIN: 10BZFPR3150P1Z8", {
-            x: 400,
             y: 800,
             size: 14,
             color: rgb(0.8, 0.8, 0.8),
@@ -2342,7 +2329,7 @@ class PDFService {
 
           p.drawText("LETTER HEAD", {
             x: 240,
-            y: 757,
+            y: 758,
             size: 18,
             color: rgb(0.047, 0.098, 0.196),
             font: fontBold,
@@ -2363,36 +2350,10 @@ class PDFService {
       };
 
       const checkPageBreak = (neededSpace = 20) => {
-        if (yPosition < contentBottom + neededSpace) {
+        if (yPosition < 50 + neededSpace) {
           currentPage = createPage(false);
           yPosition = 750;
         }
-      };
-
-      const drawBodyLine = (text, justify = false, indent = 0) => {
-        const value = String(text || "");
-        const words = value.split(/\s+/).filter(Boolean);
-        const textWidth = font.widthOfTextAtSize(value, contentFontSize);
-        let wordSpacing = 0;
-
-        if (justify && words.length > 1 && textWidth < contentWidth) {
-          wordSpacing = (contentWidth - textWidth) / (words.length - 1);
-        }
-
-        let x = contentX + indent;
-        words.forEach((word, index) => {
-          currentPage.drawText(word, {
-            x,
-            y: yPosition,
-            size: contentFontSize,
-            font,
-            color: rgb(0, 0, 0),
-          });
-          x += font.widthOfTextAtSize(word, contentFontSize);
-          if (index < words.length - 1) {
-            x += font.widthOfTextAtSize(" ", contentFontSize) + wordSpacing;
-          }
-        });
       };
 
       checkPageBreak(20);
@@ -2415,56 +2376,10 @@ class PDFService {
       });
       yPosition -= 20;
 
-      // Wrap a line to maxWidth; collapses runs of spaces/tabs.
-      const wrapText = (text, f, size, maxWidth) => {
-        const out = [];
-        let line = "";
-        for (const word of String(text).trim().split(/\s+/).filter(Boolean)) {
-          const test = line ? `${line} ${word}` : word;
-          if (line && f.widthOfTextAtSize(test, size) > maxWidth) {
-            out.push(line);
-            line = word;
-          } else line = test;
-        }
-        if (line) out.push(line);
-        return out;
-      };
-
-      // Leading spaces are kept as indentation (e.g. "    W/o Name").
-      const indentOf = (l, f, size) =>
-        f.widthOfTextAtSize(l.match(/^ */)[0], size);
-      const toLines = String(sanitizedData.to || "")
-        .replace(/\r\n/g, "\n")
-        .split("\n");
-      for (const raw of toLines) {
-        const indent = indentOf(raw, font, headerFontSize);
-        const wrapped = wrapText(
-          raw,
-          font,
-          headerFontSize,
-          contentX + contentWidth - 50 - indent,
-        );
-        if (wrapped.length === 0) {
-          checkPageBreak(20);
-          yPosition -= 20;
-        }
-        for (let i = 0; i < wrapped.length; i++) {
-          const line = wrapped[i];
-          checkPageBreak(20);
-          currentPage.drawText(line, {
-            x: 50 + indent,
-            y: yPosition,
-            size: headerFontSize,
-            font: font,
-            color: rgb(0, 0, 0),
-          });
-          yPosition -= i === wrapped.length - 1 ? 20 : 15;
-        }
-      }
-
-      if (sanitizedData.recipientName) {
+      const toLines = sanitizedData.to.split("\n");
+      for (const line of toLines) {
         checkPageBreak(20);
-        currentPage.drawText(sanitizedData.recipientName, {
+        currentPage.drawText(line, {
           x: 50,
           y: yPosition,
           size: headerFontSize,
@@ -2473,6 +2388,8 @@ class PDFService {
         });
         yPosition -= 20;
       }
+
+      yPosition -= 20;
 
       checkPageBreak(20);
       currentPage.drawText("Subject:", {
@@ -2483,97 +2400,89 @@ class PDFService {
         color: rgb(0, 0, 0),
       });
 
-      const subjectX = 120;
-      wrapText(
-        sanitizedData.subject,
-        fontBold,
-        headerFontSize,
-        contentX + contentWidth - subjectX,
-      ).forEach((line, i) => {
-        if (i > 0) {
-          yPosition -= 19;
-          checkPageBreak(20);
-        }
-        currentPage.drawText(line, {
-          x: subjectX,
-          y: yPosition,
-          size: headerFontSize,
-          font: fontBold,
-          color: rgb(0, 0, 0),
-        });
+      currentPage.drawText(sanitizedData.subject, {
+        x: 120,
+        y: yPosition,
+        size: headerFontSize,
+        font: fontBold,
+        color: rgb(0, 0, 0),
       });
       yPosition -= 40;
 
       const message = sanitizedData.message || "";
-      // Same rhythm as the original letter head: 20pt between lines and
-      // paragraphs, 13pt between wrapped lines, blank lines kept, ragged right.
-      const lineGap = 20;
-      const wrapGap = 13;
+      const maxWidth = 500;
 
-      for (const raw of message.replace(/\r\n?/g, "\n").split("\n")) {
-        const indent = indentOf(raw, font, contentFontSize);
-        const words = raw.trim().split(/\s+/).filter(Boolean);
-        const maxW = contentWidth - indent;
+      const paragraphs = message.split("\n");
+
+      for (const paragraph of paragraphs) {
+        const words = paragraph.split(" ");
         let line = "";
 
         for (const word of words) {
-          const testLine = line ? line + " " + word : word;
-          if (
-            font.widthOfTextAtSize(testLine, contentFontSize) > maxW &&
-            line
-          ) {
-            checkPageBreak(lineGap);
-            drawBodyLine(line, false, indent);
-            line = word;
-            yPosition -= wrapGap;
+          const testLine = line + word + " ";
+          const textWidth = font.widthOfTextAtSize(testLine, contentFontSize);
+
+          if (textWidth > maxWidth) {
+            checkPageBreak(13);
+            currentPage.drawText(line, {
+              x: 50,
+              y: yPosition,
+              size: contentFontSize,
+              font: font,
+            });
+            line = word + " ";
+            yPosition -= 13;
           } else {
             line = testLine;
           }
         }
 
-        checkPageBreak(lineGap);
-        if (line) drawBodyLine(line, false, indent);
-        yPosition -= lineGap;
+        checkPageBreak(13);
+        currentPage.drawText(line, {
+          x: 50,
+          y: yPosition,
+          size: contentFontSize,
+          font: font,
+        });
+        yPosition -= 20;
       }
 
-      // Keep the signature block on the final page at a stable position.
-      // Body pagination reserves this area, so it cannot overlap text/footer.
-      if (yPosition < contentBottom) {
-        currentPage = createPage(false);
-      }
-      const signatureY = signatureTop;
+      checkPageBreak(100);
+      yPosition -= 30;
 
+      // Signature section with lines
       currentPage.drawLine({
-        start: { x: 70, y: signatureY },
-        end: { x: 250, y: signatureY },
+        start: { x: 70, y: yPosition },
+        end: { x: 250, y: yPosition },
         thickness: 1,
         color: rgb(0, 0, 0),
       });
 
       currentPage.drawLine({
-        start: { x: 345, y: signatureY },
-        end: { x: 525, y: signatureY },
+        start: { x: 345, y: yPosition },
+        end: { x: 525, y: yPosition },
         thickness: 1,
         color: rgb(0, 0, 0),
       });
 
       currentPage.drawText("Recipient Signature", {
         x: 120,
-        y: signatureY - 30,
-        size: contentFontSize,
+        y: yPosition - 20,
+        size: 11,
         font: font,
         color: rgb(0.5, 0.5, 0.5),
       });
 
       currentPage.drawText("Authorized Signatory", {
         x: 385,
-        y: signatureY - 30,
-        size: contentFontSize,
+        y: yPosition - 20,
+        size: 11,
         font: font,
         color: rgb(0.5, 0.5, 0.5),
       });
 
       const pages = pdfDoc.getPages();
+      const totalPages = pages.length;
 
       pages.forEach((p, index) => {
         const pageNumber = index + 1;
@@ -2605,7 +2514,8 @@ class PDFService {
           color: rgb(0.4, 0.4, 0.4),
         });
 
-        p.drawText(`${pageNumber}/${pages.length}`, {
+        // Add page number in bottom right corner
+        p.drawText(`${pageNumber}/${totalPages}`, {
           x: 560,
           y: footerY,
           size: 10,
@@ -2617,6 +2527,7 @@ class PDFService {
       const pdfBytes = await pdfDoc.save();
       const blob = new Blob([pdfBytes], { type: "application/pdf" });
 
+      // Only save to file system if not preview mode
       let saveRes = null;
       if (!previewOnly) {
         const filename = `letter-head-${Date.now()}.pdf`;

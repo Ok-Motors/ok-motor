@@ -88,6 +88,11 @@ export function getSidebarMenu(userRole) {
       path: "/announcements",
     },
     {
+      name: "Bike Prices",
+      icon: "Bike",
+      path: "/bike-prices",
+    },
+    {
       name: "Service",
       icon: "Wrench",
       submenu: [

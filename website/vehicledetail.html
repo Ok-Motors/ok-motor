@@ -99,6 +99,7 @@
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./vehicledetail.css" />
     <link rel="stylesheet" href="./inventory.css" />
+    <link rel="stylesheet" href="./vehicledetail-bb.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
@@ -305,97 +306,97 @@
             />
             <div class="vehicle-thumbnails" id="vehicleThumbnails"></div>
           </div>
-
           <div class="vehicle-details-block">
-            <h1 class="vehicle-title" id="vehicleTitle">Vehicle Brand Model</h1>
-            <p class="vehicle-subtitle" id="vehicleModel">2022 Model</p>
-
-            <div class="price-box">
-              <div class="price-label">Price</div>
-              <div class="price-row">
-                <span class="vehicle-price" id="vehiclePrice">₹0</span>
-              </div>
+            <div class="vd-head">
+              <h1 class="vehicle-title" id="vehicleTitle">Vehicle</h1>
+              <span class="vd-status" id="vdStatus">Available</span>
             </div>
-
-            <div class="specs-section">
-              <h3 class="specs-title">Key Specifications</h3>
-              <div class="specs-grid">
-                <div class="spec-item">
-                  <i class="fas fa-tachometer-alt spec-icon"></i>
-                  <div class="spec-content">
-                    <div class="spec-label">Kilometers</div>
-                    <div class="spec-value" id="vehicleKm">0 km</div>
-                  </div>
-                </div>
-                <div class="spec-item">
-                  <i class="fas fa-user spec-icon"></i>
-                  <div class="spec-content">
-                    <div class="spec-label">Ownership</div>
-                    <div class="spec-value" id="vehicleOwner">1st Owner</div>
-                  </div>
-                </div>
-                <div class="spec-item">
-                  <i class="fas fa-gas-pump spec-icon"></i>
-                  <div class="spec-content">
-                    <div class="spec-label">Fuel Type</div>
-                    <div class="spec-value" id="vehicleFuel">Petrol</div>
-                  </div>
-                </div>
-                <div class="spec-item">
-                  <i class="fas fa-palette spec-icon"></i>
-                  <div class="spec-content">
-                    <div class="spec-label">Color</div>
-                    <div class="spec-value" id="vehicleColor">-</div>
-                  </div>
-                </div>
-                <div class="spec-item">
-                  <i class="fas fa-calendar-alt spec-icon"></i>
-                  <div class="spec-content">
-                    <div class="spec-label">Registration Year</div>
-                    <div class="spec-value" id="vehicleRegYear">-</div>
-                  </div>
-                </div>
-                <div class="spec-item">
-                  <i class="fas fa-calendar-check spec-icon"></i>
-                  <div class="spec-content">
-                    <div class="spec-label">Model Year</div>
-                    <div class="spec-value" id="vehicleModelYear">-</div>
-                  </div>
-                </div>
+            <div class="vehicle-model" id="vehicleModel"></div>
+            <hr class="vd-rule" />
+            <div class="vehicle-price" id="vehiclePrice">₹0</div>
+            <div class="vehicle-emi" id="vehicleEmi"></div>
+            <ul class="vd-checks">
+              <li><i class="fas fa-check"></i>Verified documents</li>
+              <li><i class="fas fa-check"></i>Inspected before listing</li>
+              <li><i class="fas fa-check"></i>RC transfer handled</li>
+              <li><i class="fas fa-check"></i>EMI available</li>
+            </ul>
+            <aside class="vd-buybox">
+              <div class="vd-buy-price" id="vdBuyPrice">₹0</div>
+              <div class="vd-stock" id="vdStock">In stock at our showroom</div>
+              <div class="vd-btn-row">
+                <a class="vd-btn vd-btn-primary" id="vdBookBtn" href="book.html">
+                  <i class="fas fa-bolt"></i> Book now
+                </a>
+                <a class="vd-btn vd-btn-wa" id="vdWhatsApp" href="https://wa.me/917280012222" target="_blank" rel="noopener" aria-label="Enquire on WhatsApp">
+                  <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a class="vd-btn vd-btn-ghost" href="tel:+917280012222" aria-label="Call +91 72800 12222">
+                  <i class="fas fa-phone"></i> Call
+                </a>
               </div>
-            </div>
-
-            <div class="cta-section">
-              <button
-                class="btn-primary"
-                onclick="window.location.href = 'tel:+917280012222'"
-              >
-                <i class="fas fa-phone"></i> Call Now
-              </button>
-              <button
-                class="btn-secondary"
-                onclick="window.open('https://wa.me/917280012222', '_blank')"
-              >
-                <i class="fab fa-whatsapp"></i> WhatsApp
-              </button>
-            </div>
-
-            <div class="trust-badges">
-              <div class="badge-item">
-                <i class="fas fa-shield-alt"></i>
-                <span>Verified Documents</span>
+              <ul class="vd-buy-points">
+                <li><i class="fas fa-motorcycle"></i> Free test ride</li>
+                <li><i class="fas fa-file-signature"></i> RC transfer</li>
+                <li><i class="fas fa-wallet"></i> EMI available</li>
+              </ul>
+              <div class="vd-contact">
+                <strong>Ok Motors</strong>
+                <p><i class="fas fa-map-marker-alt"></i> Patna &amp; Muzaffarpur, Bihar</p>
+                <p><i class="fas fa-phone"></i> +91 72800 12222</p>
               </div>
-              <div class="badge-item">
-                <i class="fas fa-certificate"></i>
-                <span>Quality Checked</span>
-              </div>
-              <div class="badge-item">
-                <i class="fas fa-award"></i>
-                <span>Best Price</span>
-              </div>
-            </div>
+            </aside>
           </div>
         </div>
+        <section class="vd-below">
+          <div class="vd-below-col">
+            <h2 class="vd-sub">Key specifications</h2>
+            <div class="vd-specs">
+              <div class="vd-spec">
+                <i class="fas fa-car"></i>
+                <div><span>Brand</span><strong id="vdBrand">—</strong></div>
+              </div>
+              <div class="vd-spec">
+                <i class="fas fa-tag"></i>
+                <div><span>Model</span><strong id="vdModelName">—</strong></div>
+              </div>
+              <div class="vd-spec">
+                <i class="fas fa-calendar-alt"></i>
+                <div><span>Model year</span><strong id="vehicleModelYear">—</strong></div>
+              </div>
+              <div class="vd-spec">
+                <i class="fas fa-calendar-check"></i>
+                <div><span>Registration year</span><strong id="vehicleRegYear">—</strong></div>
+              </div>
+              <div class="vd-spec">
+                <i class="fas fa-tachometer-alt"></i>
+                <div><span>Kilometres driven</span><strong id="vehicleKm">—</strong></div>
+              </div>
+              <div class="vd-spec">
+                <i class="fas fa-user"></i>
+                <div><span>Ownership</span><strong id="vehicleOwner">—</strong></div>
+              </div>
+              <div class="vd-spec">
+                <i class="fas fa-gas-pump"></i>
+                <div><span>Fuel type</span><strong id="vehicleFuel">—</strong></div>
+              </div>
+              <div class="vd-spec">
+                <i class="fas fa-palette"></i>
+                <div><span>Colour</span><strong id="vehicleColor">—</strong></div>
+              </div>
+              <div class="vd-spec">
+                <i class="fas fa-rupee-sign"></i>
+                <div><span>Down payment</span><strong id="vdDown">—</strong></div>
+              </div>
+              <div class="vd-spec">
+                <i class="fas fa-credit-card"></i>
+                <div><span>EMI</span><strong id="vdEmi">—</strong></div>
+              </div>
+            </div>
+            <h2 class="vd-sub" id="vdDescription">About this vehicle</h2>
+            <ul class="vd-about" id="vdAbout"></ul>
+          </div>
+        </section>
       </div>
 
       <div class="why-choose-row">
@@ -413,6 +414,71 @@
         </div>
       </div>
     </div>
+    <section class="more-bikes-section">
+      <h2>More Vehicles You May Like</h2>
+      <div class="bike-slider-container">
+        <button class="slider-nav prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+        <div class="bike-slider" id="otherCarsRow"></div>
+        <button class="slider-nav next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div style="text-align: center; margin-top: 30px">
+        <a href="inventory.html" class="vd-btn vd-btn-primary" style="display:inline-flex;width:auto;padding:14px 36px">View All Vehicles</a>
+      </div>
+    </section>
+
+    <script>
+      // fills the extra Bike Builders style fields; called at the end of populateCar()
+      window.fillVehicleExtras = function (car) {
+        const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        const inr = (n) => "₹" + Math.round(n || 0).toLocaleString("en-IN");
+        const brand = car.brand || car.make || car.vehicleName || "";
+        const model = car.model || car.vehicleModel || "";
+        const name = (brand + " " + model).trim();
+        const year = car.modelYear || car.year || car.manufacturingYear || "";
+        const kmv = car.kilometersRun || car.kmDriven || car.kmsDriven || 0;
+        const km = kmv.toLocaleString("en-IN");
+        const owner = formatOwnership(car.ownershipNumber || car.ownership || "1");
+        const fuel = car.fuelType || "Petrol";
+        const price = car.sellingPrice || car.expectedPrice || car.price || 0;
+        const down = car.downPayment || 0;
+        const emi = car.emi || car.emiAmount || Math.round((price - down) / 36);
+        const status = car.status || car.availabilityStatus || "Available";
+
+        document.title = name + " " + year + " for sale | Ok Motors";
+        set("vehiclePrice", inr(price));
+        set("vdBuyPrice", inr(price));
+        set("vehicleEmi", "EMI from " + inr(emi) + "/mo" + (down ? " · " + inr(down) + " down" : " · no down payment"));
+        set("vehicleModel", [year, km + " km", owner, fuel].filter(Boolean).join(" · "));
+        set("vehicleKm", km + " km");
+        set("vdBrand", brand || "—");
+        set("vdModelName", model || "—");
+        set("vdDown", down ? inr(down) : "Talk to us");
+        set("vdEmi", "≈ " + inr(emi) + "/mo");
+
+        const st = document.getElementById("vdStatus");
+        st.textContent = status;
+        st.className = "vd-status " + status.toLowerCase().replace(/\s+/g, "-");
+        const available = !/sold|coming/i.test(status);
+        set("vdStock", available ? "In stock at our showroom" : /coming/i.test(status) ? "Coming soon, enquire to reserve" : "This vehicle is sold");
+        document.getElementById("vdStock").classList.toggle("out", !available);
+
+        const book = document.getElementById("vdBookBtn");
+        if (available && car._id) book.href = "book.html?vehicleId=" + encodeURIComponent(car._id);
+        if (!available) { book.classList.add("disabled"); book.removeAttribute("href"); }
+        document.getElementById("vdWhatsApp").href = "https://wa.me/917280012222?text=" +
+          encodeURIComponent("Hi Ok Motors, I'm interested in the " + name + " (" + year + ") listed at " + inr(price) + ". Is it still available?");
+
+        const about = document.getElementById("vdAbout");
+        about.innerHTML = "";
+        [
+          year + " " + name + " with " + km + " km on the odometer, " + owner.toLowerCase() + ".",
+          fuel + " engine, inspected by our team before listing.",
+          "Priced at " + inr(price) + (down ? " with a down payment of " + inr(down) : "") + "; EMI from about " + inr(emi) + "/month.",
+          "Documents verified, with help on RC transfer and insurance when you buy.",
+          "Visit the showroom for a test ride, or book online to reserve this vehicle.",
+        ].forEach((t) => { const li = document.createElement("li"); li.textContent = t.replace(/\s+/g, " ").trim(); about.appendChild(li); });
+      };
+    </script>
     <script>
       const API_BASE_URL = "https://backend.okmotors.in";
 
@@ -622,6 +688,8 @@
             additionalSection.style.display = "block";
           }
 
+          window.fillVehicleExtras(car);
+
           let images = [];
           if (car.images && Array.isArray(car.images) && car.images.length) {
             images = car.images.map((img) => {
@@ -816,135 +884,39 @@
             otherCarsRow.innerHTML = "";
 
             vehicles.forEach((vehicle) => {
-              if (vehicle._id && vehicle._id === (carIdFromQuery() || ""))
-                return;
-
-              let imgSrc = "assets/owner.png";
-              if (
-                vehicle.images &&
-                Array.isArray(vehicle.images) &&
-                vehicle.images.length > 0
-              ) {
-                const firstImage = vehicle.images[0];
-                if (typeof firstImage === "object" && firstImage.url) {
-                  imgSrc = firstImage.url;
-                } else if (typeof firstImage === "string") {
-                  imgSrc = firstImage;
-                }
-              } else if (vehicle.imageUrl && vehicle.imageUrl[0]) {
-                const candidate = vehicle.imageUrl[0];
-                if (
-                  candidate.startsWith("http://") ||
-                  candidate.startsWith("https://")
-                )
-                  imgSrc = candidate;
-                else if (candidate.startsWith("assets/")) imgSrc = candidate;
-                else imgSrc = `${API_BASE_URL}/carimages/${candidate}`;
-              }
-
-              const statusClass =
-                vehicle.availabilityStatus === "Available" ||
-                vehicle.status === "Available"
-                  ? "status-available"
-                  : vehicle.availabilityStatus === "Sold Out" ||
-                      vehicle.status === "Sold Out"
-                    ? "status-sold"
-                    : vehicle.availabilityStatus === "Coming Soon" ||
-                        vehicle.status === "Coming Soon"
-                      ? "status-coming-soon"
-                      : "status-available";
-
-              const ownerText = formatOwnership(
-                vehicle.ownershipNumber || vehicle.ownership || "1",
-              );
-
+              if (vehicle._id && vehicle._id === (carIdFromQuery() || "")) return;
+              const img0 = vehicle.images && vehicle.images[0];
+              const imgSrc = (img0 && (img0.url || img0)) || "assets/owner.png";
+              const price = vehicle.sellingPrice || vehicle.expectedPrice || 0;
+              const km = vehicle.kilometersRun || 0;
               const card = document.createElement("div");
-              card.className = "other-car-card";
+              card.className = "bike-card";
               card.innerHTML = `
                 <div class="image-container">
-                  <img src="${imgSrc}" alt="${
-                    vehicle.vehicleName || vehicle.make || vehicle.brand || ""
-                  } ${
-                    vehicle.vehicleModel || vehicle.model || ""
-                  }" class="other-car-img" />
-                  <div class="status-badge ${statusClass}">${
-                    vehicle.availabilityStatus || vehicle.status || "Available"
-                  }</div>
+                  <span class="status-badge">${vehicle.availabilityStatus || "Available"}</span>
+                  <img src="${imgSrc}" alt="${vehicle.vehicleName || ""} ${vehicle.vehicleModel || ""}" loading="lazy" />
                 </div>
                 <div class="card-content">
-                  <h3>${
-                    vehicle.vehicleName ||
-                    vehicle.make ||
-                    vehicle.brand ||
-                    "Unknown Brand"
-                  } ${
-                    vehicle.vehicleModel || vehicle.model || "Unknown Model"
-                  }</h3>
-                  <span class="model">${
-                    vehicle.manufacturingYear ||
-                    vehicle.year ||
-                    vehicle.modelYear ||
-                    "-"
-                  } Model</span>
+                  <h3 class="vehicle-title">${vehicle.vehicleName || ""} ${vehicle.vehicleModel || ""}</h3>
+                  <div class="vehicle-meta"><span class="year">${vehicle.manufacturingYear || "-"}</span></div>
                   <div class="details">
-                    <div class="detail-item"><i class="fas fa-tachometer-alt"></i> <span>${(
-                      vehicle.kilometersRun ||
-                      vehicle.kmsDriven ||
-                      vehicle.kmDriven ||
-                      0
-                    ).toLocaleString()} km</span></div>
-                    <div class="detail-item"><i class="fas fa-user"></i> <span>${ownerText}</span></div>
-                    <div class="detail-item"><i class="fas fa-gas-pump"></i> <span>${
-                      vehicle.fuelType || "Petrol"
-                    }</span></div>
+                    <div class="detail-item"><i class="fas fa-tachometer-alt"></i><span>${km.toLocaleString("en-IN")} km</span></div>
+                    <div class="detail-item"><i class="fas fa-gas-pump"></i><span>${vehicle.fuelType || "-"}</span></div>
                   </div>
                   <div class="price-container">
-                    <div class="price">₹${(
-                      vehicle.sellingPrice ||
-                      vehicle.price ||
-                      0
-                    ).toLocaleString()}</div>
-                    <div class="button-group">
-                      <button class="contact-btn" ${
-                        (vehicle.availabilityStatus || vehicle.status) !==
-                        "Available"
-                          ? "disabled"
-                          : ""
-                      }>Contact Seller</button>
-                      <button class="view-details-btn" ${
-                        (vehicle.availabilityStatus || vehicle.status) !==
-                        "Available"
-                          ? "disabled"
-                          : ""
-                      }>View Details</button>
-                    </div>
+                    <div class="price">₹${price.toLocaleString("en-IN")}</div>
+                    <div class="button-group"><button class="view-details-btn">View Details</button></div>
                   </div>
-                </div>
-              `;
-
-              setTimeout(() => {
-                const viewDetailsBtn = card.querySelector(".view-details-btn");
-                const contactBtn = card.querySelector(".contact-btn");
-
-                if (viewDetailsBtn && !viewDetailsBtn.disabled) {
-                  viewDetailsBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    window.location.href = `vehicledetail.html?id=${vehicle._id}`;
-                  };
-                }
-
-                if (contactBtn && !contactBtn.disabled) {
-                  contactBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    window.location.href = "contact.html";
-                  };
-                }
-              }, 0);
-
+                </div>`;
+              card.querySelector(".view-details-btn").addEventListener("click", () => {
+                window.location.href = "vehicledetail.html?car=" + encodeURIComponent(JSON.stringify(vehicle));
+              });
               otherCarsRow.appendChild(card);
             });
 
-            enableAutoSlider();
+            const step = () => (otherCarsRow.querySelector(".bike-card")?.offsetWidth || 280) + 20;
+            document.querySelector(".slider-nav.prev").onclick = () => otherCarsRow.scrollBy({ left: -step() });
+            document.querySelector(".slider-nav.next").onclick = () => otherCarsRow.scrollBy({ left: step() });
           }
         });
 
@@ -1359,6 +1331,91 @@
       })();
     </script>
     <script src="./scroll-bg-handler.js"></script>
+    <script>
+// Magnify: zoom button on the main photo opens a full-screen viewer
+(function () {
+  const main = document.getElementById("mainVehicleImg");
+  if (!main) return;
+
+  const wrap = document.createElement("div");
+  wrap.className = "vd-zoom-wrap";
+  main.parentNode.insertBefore(wrap, main);
+  wrap.appendChild(main);
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "vd-zoom-btn";
+  btn.setAttribute("aria-label", "View larger photo");
+  btn.innerHTML = '<i class="fas fa-search-plus"></i>';
+  wrap.appendChild(btn);
+
+  const box = document.createElement("div");
+  box.className = "vd-lightbox";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", "Bike photos");
+  box.hidden = true;
+  box.innerHTML =
+    '<button class="vd-lb-close" aria-label="Close"><i class="fas fa-times"></i></button>' +
+    '<button class="vd-lb-nav prev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>' +
+    '<img class="vd-lb-img" alt="" />' +
+    '<button class="vd-lb-nav next" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>' +
+    '<div class="vd-lb-count"></div>';
+  document.body.appendChild(box);
+  const img = box.querySelector(".vd-lb-img");
+  const count = box.querySelector(".vd-lb-count");
+
+  let list = [];
+  let i = 0;
+  const photos = () => {
+    const thumbs = [...document.querySelectorAll("#vehicleThumbnails img")].map((t) => t.src);
+    return thumbs.length ? [...new Set(thumbs)] : [main.src];
+  };
+  const show = (n) => {
+    i = (n + list.length) % list.length;
+    img.src = list[i];
+    img.alt = `${main.alt || "Bike"} photo ${i + 1}`;
+    count.textContent = `${i + 1} / ${list.length}`;
+    box.querySelectorAll(".vd-lb-nav").forEach((b) => (b.hidden = list.length < 2));
+  };
+  const open = () => {
+    list = photos();
+    show(Math.max(0, list.indexOf(main.src)));
+    box.hidden = false;
+    document.body.style.overflow = "hidden";
+    box.querySelector(".vd-lb-close").focus();
+  };
+  const close = () => {
+    box.hidden = true;
+    document.body.style.overflow = "";
+    btn.focus();
+  };
+
+  btn.addEventListener("click", open);
+  main.addEventListener("click", open);
+  box.querySelector(".vd-lb-close").addEventListener("click", close);
+  box.querySelector(".prev").addEventListener("click", () => show(i - 1));
+  box.querySelector(".next").addEventListener("click", () => show(i + 1));
+  box.addEventListener("click", (e) => { if (e.target === box) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(i - 1);
+    if (e.key === "ArrowRight") show(i + 1);
+  });
+  // swipe on phones
+  let x0 = null;
+  img.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+  img.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+})();
+
+    </script>
+    <script src="./scroll-anim.js"></script>
 
     <script src="./sticky-cta.js"></script>
 

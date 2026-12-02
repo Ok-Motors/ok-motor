@@ -27,22 +27,6 @@
     ],
   };
 
-  const BRAND_PRICING = {
-    Hero: { base: 420, multiplier: 1.0 },
-    Bajaj: { base: 450, multiplier: 1.05 },
-    TVS: { base: 430, multiplier: 1.02 },
-    Honda: { base: 480, multiplier: 1.08 },
-    Suzuki: { base: 460, multiplier: 1.06 },
-    Yamaha: { base: 520, multiplier: 1.15 },
-    KTM: { base: 850, multiplier: 1.35 },
-    "Royal Enfield": { base: 680, multiplier: 1.25 },
-    Kawasaki: { base: 1200, multiplier: 1.8 },
-    "Harley-Davidson": { base: 2800, multiplier: 3.5 },
-    Triumph: { base: 2200, multiplier: 2.8 },
-    Ducati: { base: 2500, multiplier: 3.2 },
-    BMW: { base: 2300, multiplier: 3.0 },
-  };
-
   const CONDITION_FACTORS = {
     excellent: 1.05,
     good: 1.0,
@@ -50,88 +34,32 @@
     poor: 0.85,
   };
 
+  // Bike prices come from our own DB (dashboard > Bike Prices), no third-party API.
+  let bikePricesPromise;
+  function fetchBikePrices() {
+    bikePricesPromise =
+      bikePricesPromise ||
+      fetch("https://backend.okmotors.in/api/bike-prices")
+        .then((r) => r.json())
+        .then((r) => (r.success ? r.data : []))
+        .catch(() => []);
+    return bikePricesPromise;
+  }
+
   async function fetchBikeMakes() {
-    try {
-      const response = await fetch(
-        `https://backend.okmotors.in/api/bikes/makes`,
-      );
-      const result = await response.json();
-
-      if (result.success && result.data) {
-        return result.data;
-      }
-
-      return [
-        "Kawasaki",
-        "Yamaha",
-        "Honda",
-        "Suzuki",
-        "KTM",
-        "Royal Enfield",
-        "Bajaj",
-        "TVS",
-        "Hero",
-        "Harley-Davidson",
-        "Triumph",
-      ];
-    } catch (error) {
-      console.error("Error fetching bike makes:", error);
-      return [
-        "KTM",
-        "Royal Enfield",
-        "Yamaha",
-        "Honda",
-        "Bajaj",
-        "Suzuki",
-        "TVS",
-        "Hero",
-        "Kawasaki",
-        "Harley-Davidson",
-        "Triumph",
-      ];
-    }
+    const rows = await fetchBikePrices();
+    return [...new Set(rows.map((r) => r.make))];
   }
 
   async function fetchBikeModels(make) {
-    try {
-      const response = await fetch(
-        `https://backend.okmotors.in/api/bikes/models?make=${encodeURIComponent(
-          make,
-        )}`,
-      );
-      const result = await response.json();
-
-      if (result.success && result.data) {
-        return result.data;
-      }
-
-      return [];
-    } catch (error) {
-      console.error("Error fetching bike models:", error);
-      return [];
-    }
+    const rows = await fetchBikePrices();
+    return rows.filter((r) => r.make === make).map((r) => r.model);
   }
 
-  async function fetchBikeDetails(make, model, year) {
-    try {
-      let url = `https://backend.okmotors.in/api/bikes?make=${encodeURIComponent(
-        make,
-      )}`;
-      if (model) url += `&model=${encodeURIComponent(model)}`;
-      if (year) url += `&year=${year}`;
-
-      const response = await fetch(url);
-      const result = await response.json();
-
-      if (result.success && result.data && result.data.length > 0) {
-        return result.data[0];
-      }
-
-      return null;
-    } catch (error) {
-      console.error("Error fetching bike details:", error);
-      return null;
-    }
+  // returns the price record {exShowroom, onRoad, ...} or null
+  async function fetchBikeDetails(make, model) {
+    const rows = await fetchBikePrices();
+    return rows.find((r) => r.make === make && r.model === model) || null;
   }
 
   async function loadModelsData() {
@@ -147,22 +75,38 @@
     }
   }
 
-  function calculateBikeBasePrice(apiData, make) {
-    const displacementMatch = apiData.displacement
-      ? apiData.displacement.match(/(\d+\.?\d*)/)
-      : null;
-    const cc = displacementMatch ? parseFloat(displacementMatch[0]) : 0;
+  /**
+   * Used bike resale values (fair / good / excellent), in INR.
+   * stateMultiplier = regional demand/RTO factor (default 1.0).
+   */
+  function calculateBikeResaleValue(
+    exShowroomPrice,
+    regYear,
+    kmsRun,
+    stateMultiplier = 1.0,
+  ) {
+    const age = Math.max(0, new Date().getFullYear() - regYear);
 
-    const pricing = BRAND_PRICING[make] || { base: 430, multiplier: 1.0 };
-    let basePrice = cc * pricing.base * pricing.multiplier;
+    // Age: -10% off the showroom, -15% in year 1, then ~8%/yr, floor 20%
+    const ageFactor =
+      age === 0 ? 0.9 : Math.max(0.2, 0.85 * Math.pow(0.92, age - 1));
 
-    if (basePrice < 40000) basePrice = 40000;
+    // Mileage vs 9,000 km/yr baseline: -1% per 5,000 km extra (max -20%), up to +4% if low
+    const kmDiff = kmsRun - Math.max(1, age) * 9000;
+    let mileageFactor = 1.0;
+    if (kmDiff > 0) mileageFactor = Math.max(0.8, 1 - kmDiff / 500000);
+    else if (kmDiff < 0 && age > 0)
+      mileageFactor = Math.min(1.04, 1 + Math.abs(kmDiff) / 500000);
 
-    console.log(
-      `Base Price: ${make} | CC: ${cc} | Price: ₹${basePrice.toFixed(0)}`,
-    );
+    const rawGood =
+      exShowroomPrice * ageFactor * mileageFactor * stateMultiplier;
+    const roundTo100 = (v) => Math.round(v / 100) * 100;
 
-    return basePrice;
+    return {
+      fair: roundTo100(rawGood * 0.892),
+      good: roundTo100(rawGood),
+      excellent: roundTo100(rawGood * 1.049),
+    };
   }
 
   function calculateCarBasePrice(vehicleType, make, model, year) {
@@ -242,11 +186,15 @@
     const owners = parseInt(formData.owners) || 1;
     const condition = formData.condition || "good";
 
+    if (vehicleType === "bike") {
+      if (!apiData) return 0; // model not in price list
+      const v = calculateBikeResaleValue(apiData.exShowroom, year, kms);
+      return v[condition] || v.good;
+    }
+
     let basePrice = 100000;
 
-    if (vehicleType === "bike" && apiData) {
-      basePrice = calculateBikeBasePrice(apiData, make);
-    } else if (vehicleType === "car") {
+    if (vehicleType === "car") {
       basePrice = calculateCarBasePrice(vehicleType, make, model, year);
     }
 
@@ -429,6 +377,11 @@
           apiData,
         );
 
+        if (!estimatedValue) {
+          alert("Price for this model is not available yet. Please call us for a quote.");
+          return;
+        }
+
         sessionStorage.setItem(
           "valuationData",
           JSON.stringify({
@@ -511,5 +464,9 @@
   });
 
   window.calculateValuation = calculateValuation;
+  window.calculateBikeResaleValue = calculateBikeResaleValue;
+  window.fetchBikeDetails = fetchBikeDetails;
+  window.fetchBikeMakes = fetchBikeMakes;
+  window.fetchBikeModels = fetchBikeModels;
   window.VALUATION_API_BASE = API_BASE;
 })();

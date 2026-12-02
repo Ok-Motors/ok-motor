@@ -691,9 +691,13 @@
 
           div.innerHTML = `
             <div class="image-container">
-              <span class="status-badge">${
-                vehicle.availabilityStatus || "Available"
-              }</span>
+              <span class="status-badge ${
+                /sold/i.test(vehicle.availabilityStatus || "")
+                  ? "status-sold"
+                  : /coming/i.test(vehicle.availabilityStatus || "")
+                    ? "status-coming-soon"
+                    : ""
+              }">${vehicle.availabilityStatus || "Available"}</span>
               ${
                 photos > 0
                   ? `<span class="photo-count">ðŸ“· ${photos}</span>`
@@ -757,9 +761,6 @@
                     : ""
                 }</div>
                 <div class="button-group">
-                  <button class="contact-btn" data-id="${
-                    vehicle._id
-                  }">Book Now</button>
                   <button class="view-details-btn" data-id="${
                     vehicle._id
                   }">View Details</button>
@@ -768,12 +769,7 @@
             </div>
           `;
 
-          const contactBtn = div.querySelector(".contact-btn");
           const detailsBtn = div.querySelector(".view-details-btn");
-
-          contactBtn.addEventListener("click", () => {
-            window.location.href = `book.html?vehicleId=${vehicle._id}`;
-          });
 
           detailsBtn.addEventListener("click", () => {
             const vehicleData = encodeURIComponent(JSON.stringify(vehicle));

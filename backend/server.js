@@ -102,6 +102,7 @@ app.use("/api/sell-request", sellRequestRoutes);
 app.use("/api/updates", updatesRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/bikes", bikeRoutes);
+app.use("/api/bike-prices", require("./routes/bikePriceRoutes"));
 app.use("/api/insurance", require("./routes/insuranceRoutes"));
 app.use("/api/puc", require("./routes/pucRoutes"));
 

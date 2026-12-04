@@ -692,6 +692,7 @@ const LetterHeadForm = () => {
                 <label style={styles.label}>To (Address/Person)</label>
                 <textarea
                   name="to"
+                  data-no-counter
                   value={formData.to}
                   onChange={handleChange}
                   placeholder="e.g. The Manager, SBI Bank, New Delhi..."
@@ -709,6 +710,7 @@ const LetterHeadForm = () => {
                 <input
                   type="text"
                   name="recipientName"
+                  data-no-counter
                   value={formData.recipientName}
                   onChange={handleChange}
                   placeholder="Name of person signing..."
@@ -724,6 +726,7 @@ const LetterHeadForm = () => {
               <input
                 type="text"
                 name="subject"
+                data-no-counter
                 value={formData.subject}
                 onChange={handleChange}
                 placeholder="Subject of the letter..."
@@ -737,6 +740,7 @@ const LetterHeadForm = () => {
               </label>
               <textarea
                 name="message"
+                data-no-counter
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="Type your letter content here..."

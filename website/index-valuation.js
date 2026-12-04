@@ -46,6 +46,7 @@
           r.success
             ? r.data.flatMap((b) =>
                 b.prices.map((p) => ({
+                  type: b.type,
                   make: b.make,
                   model: b.model,
                   variant: b.variant,
@@ -59,36 +60,44 @@
     return bikePricesPromise;
   }
 
-  async function fetchBikeMakes() {
-    const rows = await fetchBikePrices();
+  // rows of one vehicle type; entries saved before `type` existed are bikes
+  async function fetchRows(type = "bike") {
+    return (await fetchBikePrices()).filter((r) => (r.type || "bike") === type);
+  }
+
+  // cars use dashboard prices once any are added, else data/cars-models.json
+  const usesDb = async (type) => type === "bike" || (await fetchRows(type)).length > 0;
+
+  async function fetchBikeMakes(type) {
+    const rows = await fetchRows(type);
     return [...new Set(rows.map((r) => r.make))];
   }
 
   const uniq = (arr) => [...new Set(arr)];
 
   // Brand -> Model (once) -> Year (only years we have) -> Variant (if more than one)
-  async function fetchBikeModels(make) {
-    const rows = await fetchBikePrices();
+  async function fetchBikeModels(make, type) {
+    const rows = await fetchRows(type);
     return uniq(rows.filter((r) => r.make === make).map((r) => r.model));
   }
 
-  async function fetchBikeYears(make, model) {
-    const rows = await fetchBikePrices();
+  async function fetchBikeYears(make, model, type) {
+    const rows = await fetchRows(type);
     return uniq(
       rows.filter((r) => r.make === make && r.model === model).map((r) => r.year),
     ).sort((a, b) => b - a);
   }
 
-  async function fetchBikeVariants(make, model, year) {
-    const rows = await fetchBikePrices();
+  async function fetchBikeVariants(make, model, year, type) {
+    const rows = await fetchRows(type);
     return rows.filter(
       (r) => r.make === make && r.model === model && r.year === parseInt(year),
     );
   }
 
   // exact price record (variant optional: first one if not chosen)
-  async function fetchBikeDetails(make, model, year, variant) {
-    const rows = await fetchBikeVariants(make, model, year);
+  async function fetchBikeDetails(make, model, year, variant, type) {
+    const rows = await fetchBikeVariants(make, model, year, type);
     return rows.find((r) => r.variant === variant) || rows[0] || null;
   }
 
@@ -241,7 +250,10 @@
     let basePrice = 100000;
 
     if (vehicleType === "car") {
-      basePrice = calculateCarBasePrice(vehicleType, make, model, year);
+      // dashboard price when we have it, else the static list
+      basePrice = apiData
+        ? apiData.exShowroom
+        : calculateCarBasePrice(vehicleType, make, model, year);
     }
 
     const age = Math.max(0, new Date().getFullYear() - year);
@@ -267,9 +279,8 @@
 
     let brands = valuationBrands[vehicleType] || [];
 
-    if (vehicleType === "bike") {
-      brands = await fetchBikeMakes();
-      valuationBrands.bike = brands;
+    if (await usesDb(vehicleType)) {
+      brands = await fetchBikeMakes(vehicleType);
     }
 
     brands.forEach((brand) => {
@@ -295,8 +306,8 @@
 
     let models = [];
 
-    if (vehicleType === "bike") {
-      models = await fetchBikeModels(selectedMake);
+    if (await usesDb(vehicleType)) {
+      models = await fetchBikeModels(selectedMake, vehicleType);
     } else {
       const data = vehicleModelsData[vehicleType];
       if (data && data.brands) {
@@ -319,13 +330,14 @@
     valuationPopulateYearDropdown();
   }
 
-  function valuationPopulateYearDropdown() {
+  async function valuationPopulateYearDropdown() {
     const yearFilter = document.getElementById("yearFilter");
     if (!yearFilter) return;
 
     yearFilter.innerHTML = '<option value="">Select Year</option>';
     const tab = document.querySelector(".tab-btn.active");
-    if (!tab || tab.getAttribute("data-tab") === "bike") return; // bikes: filled after model
+    const type = tab ? tab.getAttribute("data-tab") : "bike";
+    if (await usesDb(type)) return; // DB prices: filled after model
 
     const currentYear = new Date().getFullYear();
     const years = [];
@@ -378,15 +390,16 @@
 
     const yearFilter = document.getElementById("yearFilter");
     const variantFilter = document.getElementById("variantFilter");
-    const isBike = () => {
+    const currentType = () => {
       const t = document.querySelector(".tab-btn.active");
-      return !t || t.getAttribute("data-tab") === "bike";
+      return t ? t.getAttribute("data-tab") : "bike";
     };
     if (modelFilter) {
       modelFilter.addEventListener("change", async function () {
-        if (!isBike()) return;
+        const type = currentType();
+        if (!(await usesDb(type))) return;
         yearFilter.innerHTML = '<option value="">Select Year</option>';
-        (await fetchBikeYears(makeFilter.value, this.value)).forEach((y) => {
+        (await fetchBikeYears(makeFilter.value, this.value, type)).forEach((y) => {
           const o = document.createElement("option");
           o.value = y;
           o.textContent = y;
@@ -397,10 +410,11 @@
     }
     if (yearFilter) {
       yearFilter.addEventListener("change", async function () {
-        if (!isBike()) return;
+        const type = currentType();
+        if (!(await usesDb(type))) return;
         fillVariants(
           variantFilter,
-          await fetchBikeVariants(makeFilter.value, modelFilter.value, this.value),
+          await fetchBikeVariants(makeFilter.value, modelFilter.value, this.value, type),
         );
       });
     }
@@ -441,8 +455,12 @@
         }
 
         let apiData = null;
-        if (vehicleType === "bike") {
-          apiData = await fetchBikeDetails(data.make, data.model, data.year, data.variant);
+        if (await usesDb(vehicleType)) {
+          apiData = await fetchBikeDetails(data.make, data.model, data.year, data.variant, vehicleType);
+          if (!apiData) {
+            alert("Price for this model is not available yet. Please call us for a quote.");
+            return;
+          }
         }
 
         const estimatedValue = await calculateValuation(
@@ -541,6 +559,7 @@
 
   window.calculateValuation = calculateValuation;
   window.calculateBikeResaleValue = calculateBikeResaleValue;
+  window.usesDbPrices = usesDb;
   window.fetchBikeDetails = fetchBikeDetails;
   window.fetchBikeMakes = fetchBikeMakes;
   window.fetchBikeModels = fetchBikeModels;

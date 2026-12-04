@@ -688,9 +688,29 @@
         }
       }
 
-      // Load years on page load
-      document.addEventListener("DOMContentLoaded", function () {
+      // Dashboard car prices (app > Vehicle Prices) replace the static lists once added
+      let fromDb = false;
+      function fillSelect(id, label, values) {
+        const select = document.getElementById(id);
+        select.innerHTML = "";
+        select.add(new Option(label, ""));
+        values.forEach((v) => select.add(new Option(v, v)));
+      }
+
+      document.addEventListener("DOMContentLoaded", async function () {
         loadYears();
+        fromDb = await usesDbPrices("car");
+        if (fromDb) {
+          fillSelect("make", "Select Make", await fetchBikeMakes("car"));
+          fillSelect("year", "Select Year", []);
+          document.getElementById("model").required = true;
+        }
+      });
+
+      document.getElementById("model").addEventListener("change", async function () {
+        if (!fromDb) return;
+        const make = document.getElementById("make").value;
+        fillSelect("year", "Select Year", await fetchBikeYears(make, this.value, "car"));
       });
 
       document.getElementById("make").addEventListener("change", function () {
@@ -698,6 +718,14 @@
         const modelSelect = document.getElementById("model");
 
         modelSelect.innerHTML = '<option value="">Select Model</option>';
+
+        if (fromDb) {
+          fillSelect("year", "Select Year", []);
+          fetchBikeModels(makeSelect, "car").then((models) =>
+            fillSelect("model", "Select Model", models),
+          );
+          return;
+        }
 
         if (!makeSelect || !carsData) return;
 
@@ -716,7 +744,7 @@
 
       document
         .getElementById("carValForm")
-        .addEventListener("submit", function (e) {
+        .addEventListener("submit", async function (e) {
           e.preventDefault();
 
           const make = document.getElementById("make").value.trim();
@@ -739,17 +767,29 @@
             owners: 1,
           };
 
-          const priceFair = calculateValuation(
+          // ponytail: first variant of that year is used; add a variant select if cars need it
+          const apiData = fromDb
+            ? await fetchBikeDetails(make, model, year, "", "car")
+            : null;
+          if (fromDb && !apiData) {
+            alert("Price for this model is not available yet. Please call us for a quote.");
+            return;
+          }
+
+          const priceFair = await calculateValuation(
             { ...baseData, condition: "fair" },
             "car",
+            apiData,
           );
-          const priceGood = calculateValuation(
+          const priceGood = await calculateValuation(
             { ...baseData, condition: "good" },
             "car",
+            apiData,
           );
-          const priceExcellent = calculateValuation(
+          const priceExcellent = await calculateValuation(
             { ...baseData, condition: "excellent" },
             "car",
+            apiData,
           );
 
           const resultEl = document.getElementById("valuationResult");
@@ -792,5 +832,6 @@
     <script src="./sticky-cta.js"></script>
     <script src="./index.js"></script>
       <script src="./scroll-anim.js" defer></script>
-  </body>
+  <script src="./nav-mega.js" defer></script>
+</body>
 </html>

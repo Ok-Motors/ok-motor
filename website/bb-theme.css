@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap");
 /* Bike Builders look for Ok Motors: shared shell (header, fonts, animations) */
 @font-face{font-family:"Clash Display";src:url("./assets/fonts/ClashDisplay-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Clash Display";src:url("./assets/fonts/ClashDisplay-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
@@ -65,3 +65,28 @@ h1, h2, .hero-title-line1, .hero-title-line2, .section-title { font-family: var(
   }
 }
 
+
+/* Site-wide font: Jost. Icon elements (i) are left alone. */
+:root{--font-display:"Jost",system-ui,sans-serif!important;--font-body:"Jost",system-ui,sans-serif!important}
+body,h1,h2,h3,h4,h5,h6,p,a,li,span:not([class*="fa"]),div:not([class*="fa"]),label,input,select,textarea,button:not([class*="fa"]),td,th{font-family:"Jost",system-ui,-apple-system,sans-serif!important}
+
+/* Buy Vehicle mega menu (nav-mega.js) */
+.mega-menu .mega{display:flex;gap:16px;text-align:left}
+.mega-side{display:flex;flex-direction:column;gap:6px;min-width:0}
+.mega-search{padding:10px 16px;border:1px solid #ddd;border-radius:999px;font-size:14px;color:#111;background:#fff;width:100%}
+.mega-tab{border:0;background:none;text-align:left;padding:10px 16px;border-radius:999px;font-size:16px;color:#111;cursor:pointer}
+.mega-tab.active{background:#eee;font-weight:600}
+.mega-grid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;align-content:start}
+.mega-item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border-radius:12px;color:#111!important;text-decoration:none;font-size:14px;text-align:center}
+.mega-item[hidden]{display:none}
+.mega-item:hover{background:#f4f4f4}
+.mega-item img{width:100%;max-width:110px;height:64px;object-fit:contain}
+@media (min-width:1025px){
+  .site-header .dropdown-menu.mega-menu{position:fixed!important;top:var(--mega-top,76px)!important;left:50%!important;right:auto!important;width:min(920px,94vw)!important;max-width:none!important;min-width:0!important;max-height:75vh;overflow:auto;transform:translateX(-50%)!important;margin:0!important;padding:20px!important;background:#fff;border-radius:0 0 16px 16px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+  .nav-dropdown:has(>.mega-menu)::after{content:"";position:absolute;left:0;right:0;top:100%;height:30px}
+  .mega-side{width:200px;flex-shrink:0;border-right:1px solid #eee;padding-right:16px}
+}
+@media (max-width:1024px){
+  .mega-menu .mega{flex-direction:column}
+  .mega-grid{grid-template-columns:repeat(3,1fr)}
+}

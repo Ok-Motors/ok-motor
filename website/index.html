@@ -219,6 +219,8 @@
         });
       });
     </script>
+    <link rel="stylesheet" href="./bb-copy.css" />
+    <link rel="stylesheet" href="./home-copy.css" />
     <link rel="stylesheet" href="./bb-theme.css" />
   </head>
   <body itemscope itemtype="https://schema.org/WebPage">
@@ -612,16 +614,214 @@
       <div class="hero-overlay"></div>
       <div class="hero-container">
         <div class="hero-content">
-          <span class="hero-label">India's Trusted Vehicle Portal</span>
+          <span class="hero-label">Ok Motors · Sign of Trust</span>
           <h1 itemprop="headline">
-            <span class="hero-title-line1">Find Your</span>
+            <span class="hero-title-line1">Buy &amp; Sell Used Bikes and Cars</span>
 
-            <span class="hero-title-line2">Dream Vehicle</span>
+            <span class="hero-title-line2">in Muzaffarpur &amp; Patna</span>
           </h1>
           <p class="hero-subtitle">
-            Ride into freedom with the vehicle you've always wanted
+            Certified second-hand bikes and cars in Bihar, with instant valuation, easy finance and RC transfer help.
           </p>
+          <form
+            class="hero-search-form"
+            action="inventory.html"
+            method="get"
+            role="search"
+          >
+            <div class="hero-search-pill">
+              <i class="fas fa-search hero-search-icon" aria-hidden="true"></i>
+              <input
+                type="search"
+                name="search"
+                class="hero-search-input"
+                placeholder="Search your dream vehicle..."
+                aria-label="Search vehicles"
+              />
+              <button
+                type="submit"
+                class="hero-search-filter"
+                aria-label="Search"
+              >
+                <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </form>
+          <div class="hero-brands">
+            <span class="hero-brands-label">Shop by Brand</span>
+            <div class="hero-brands-row">
+              <a href="inventory.html?brand=Hero" class="hero-brand-pill"
+                ><img
+                  src="./assets/images/brands/hero.webp"
+                  alt=""
+                  loading="lazy"
+                /><span>Hero</span></a
+              >
+              <a href="inventory.html?brand=Honda" class="hero-brand-pill"
+                ><img
+                  src="./assets/images/brands/honda.png"
+                  alt=""
+                  loading="lazy"
+                /><span>Honda</span></a
+              >
+              <a href="inventory.html?brand=Yamaha" class="hero-brand-pill"
+                ><img
+                  src="./assets/images/brands/yamaha.webp"
+                  alt=""
+                  loading="lazy"
+                /><span>Yamaha</span></a
+              >
+              <a href="inventory.html?brand=Bajaj" class="hero-brand-pill"
+                ><img
+                  src="./assets/images/brands/bajaj.webp"
+                  alt=""
+                  loading="lazy"
+                /><span>Bajaj</span></a
+              >
+              <a href="inventory.html?brand=TVS" class="hero-brand-pill"
+                ><img
+                  src="./assets/images/brands/tvs.webp"
+                  alt=""
+                  loading="lazy"
+                /><span>TVS</span></a
+              >
+              <a
+                href="inventory.html?brand=Royal%20Enfield"
+                class="hero-brand-pill"
+                ><img
+                  src="./assets/images/relogo.webp"
+                  alt=""
+                  loading="lazy"
+                /><span>RE</span></a
+              >
+              <a href="inventory.html?brand=KTM" class="hero-brand-pill"
+                ><img
+                  src="./assets/images/brands/ktm.webp"
+                  alt=""
+                  loading="lazy"
+                /><span>KTM</span></a
+              >
+              <a href="inventory.html?brand=Suzuki" class="hero-brand-pill"
+                ><img
+                  src="./assets/images/brands/suzuki.webp"
+                  alt=""
+                  loading="lazy"
+                /><span>Suzuki</span></a
+              >
+              <a href="inventory.html?brand=Kawasaki" class="hero-brand-pill"
+                ><img
+                  src="./assets/images/brands/kawasaki.png"
+                  alt=""
+                  loading="lazy"
+                /><span>Kawasaki</span></a
+              >
+
+              <a href="inventory.html?brand=Triumph" class="hero-brand-pill"
+                ><img
+                  src="./assets/images/brands/triumph.svg"
+                  alt=""
+                  loading="lazy"
+                /><span>Triumph</span></a
+              >
+
+              <a href="inventory.html?brand=Ather" class="hero-brand-pill"
+                ><img
+                  src="./assets/images/brands/ather.png"
+                  alt=""
+                  loading="lazy"
+                /><span>Ather</span></a
+              >
+              <a href="inventory.html?brand=Ola" class="hero-brand-pill"
+                ><img
+                  src="./assets/images/brands/ola.png"
+                  alt=""
+                  loading="lazy"
+                /><span>Ola</span></a
+              >
+            </div>
+          </div>
         </div>
+        <section class="category-filter-section">
+          <div class="category-tabs">
+            <button class="tab-btn active" data-tab="bike">
+              Bike Valuation
+            </button>
+
+            <button class="tab-btn" data-tab="car">Car Valuation</button>
+          </div>
+          <div class="filter-panel">
+            <form id="valuationForm" class="valuation-form">
+              <div class="filter-row">
+                <div class="filter-card">
+                  <label for="makeFilter">Make/Brand</label>
+                  <select
+                    id="makeFilter"
+                    name="make"
+                    class="filter-select"
+                    required
+                  >
+                    <option value="">Select Brand</option>
+                  </select>
+                </div>
+                <div class="filter-card">
+                  <label for="modelFilter">Model</label>
+                  <select
+                    id="modelFilter"
+                    name="model"
+                    class="filter-select"
+                    required
+                  >
+                    <option value="">Select Model</option>
+                  </select>
+                </div>
+                <div class="filter-card">
+                  <label for="yearFilter">Year</label>
+                  <select
+                    id="yearFilter"
+                    name="year"
+                    class="filter-select"
+                    required
+                  >
+                    <option value="">Select Year</option>
+                  </select>
+                </div>
+                <div class="filter-card" style="display: none">
+                  <label for="variantFilter">Variant</label>
+                  <select
+                    id="variantFilter"
+                    name="variant"
+                    class="filter-select"
+                  >
+                    <option value="">Select Variant</option>
+                  </select>
+                </div>
+                <div class="filter-card">
+                  <label for="kmsFilter">Kilometers Driven</label>
+                  <input
+                    id="kmsFilter"
+                    name="kms"
+                    class="filter-input"
+                    type="number"
+                    min="0"
+                    placeholder="e.g. 12000"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="filter-actions">
+                <button
+                  type="submit"
+                  class="search-count-btn"
+                  id="getValuationBtn"
+                >
+                  <i class="fas fa-calculator"></i>
+                  <span>Get Valuation</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -639,223 +839,248 @@
         setInterval(nextSlide, 5000);
       })();
     </script>
-    <section class="category-filter-section">
-      <div class="category-tabs">
-        <button class="tab-btn active" data-tab="bike">Bike Valuation</button>
 
-        <button class="tab-btn" data-tab="car">Car Valuation</button>
-      </div>
-      <div class="filter-panel">
-        <form id="valuationForm" class="valuation-form">
-          <div class="filter-row">
-            <div class="filter-card">
-              <label for="makeFilter">Make/Brand</label>
-              <select
-                id="makeFilter"
-                name="make"
-                class="filter-select"
-                required
-              >
-                <option value="">Select Brand</option>
-              </select>
-            </div>
-            <div class="filter-card">
-              <label for="modelFilter">Model</label>
-              <select
-                id="modelFilter"
-                name="model"
-                class="filter-select"
-                required
-              >
-                <option value="">Select Model</option>
-              </select>
-            </div>
-            <div class="filter-card">
-              <label for="yearFilter">Year</label>
-              <select
-                id="yearFilter"
-                name="year"
-                class="filter-select"
-                required
-              >
-                <option value="">Select Year</option>
-              </select>
-            </div>
-            <div class="filter-card" style="display: none">
-              <label for="variantFilter">Variant</label>
-              <select id="variantFilter" name="variant" class="filter-select">
-                <option value="">Select Variant</option>
-              </select>
-            </div>
-            <div class="filter-card">
-              <label for="kmsFilter">Kilometers Driven</label>
-              <input
-                id="kmsFilter"
-                name="kms"
-                class="filter-input"
-                type="number"
-                min="0"
-                placeholder="e.g. 12000"
-                required
-              />
-            </div>
-          </div>
-
-          <div class="filter-actions">
-            <button type="submit" class="search-count-btn" id="getValuationBtn">
-              <i class="fas fa-calculator"></i>
-              <span>Get Valuation</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <section class="budget-section" aria-label="Shop by Budget">
+    <section class="featured-bikes-section">
       <div class="section-header">
-        <h2 style="color: black">Shop by Budget</h2>
-        <p class="section-subtitle" style="color: black">
-          Find best second hand bike under range from ₹50,000 to ₹2,00,000 and
-          explore certified pre-owned options that match your budget.
+        <h2 style="color: black">Premium Pre-Owned Bikes</h2>
+        <span class="section-subtitle" style="color: black"
+          >Discover a curated selection of certified pre-owned bikes at Ok
+          Motors — inspected with a 150-point check, fitted with warranty
+          options, and priced transparently. Whether you're searching for
+          commuter motorcycles, premium cruisers, or sportbikes, find quality
+          used bikes for sale in Bihar (Patna).</span
+        >
+      </div>
+      <div class="bike-slider-container">
+        <button class="slider-nav prev" aria-label="Previous vehicles">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="bike-slider"></div>
+        <button class="slider-nav next" aria-label="Next vehicles">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+      <div class="featured-footer" style="text-align: center; margin-top: 18px">
+        <a
+          id="viewAllBikesBtn"
+          class="view-all view-all-count"
+          href="https://www.okmotors.in/inventory.html?type=bike"
+          aria-label="View all vehicles"
+          >View All</a
+        >
+      </div>
+    </section>
+    <section class="featured-cars-section">
+      <div class="section-header">
+        <h2 style="color: black">Premium Pre-Owned Cars</h2>
+        <span class="section-subtitle" style="color: black"
+          >Shop certified pre-owned cars at Ok Motors — inspected thoroughly,
+          backed by transparent pricing and warranty options. Find quality used
+          cars for sale in Bihar (Patna) across trusted brands
+          like Maruti, Hyundai, Tata, Mahindra, Toyota, Honda and more.
+        </span>
+      </div>
+      <div class="bike-slider-container">
+        <button class="slider-nav prev" aria-label="Previous cars">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="car-slider"></div>
+        <button class="slider-nav next" aria-label="Next cars">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+      <div class="featured-footer" style="text-align: center; margin-top: 18px">
+        <a
+          id="viewAllCarsBtn"
+          class="view-all view-all-count"
+          href="https://www.okmotors.in/inventory.html?type=car"
+          aria-label="View all cars"
+          >View All Cars</a
+        >
+      </div>
+    </section>
+    <section class="stats-bar" aria-label="Ok Motors by the numbers">
+      <div class="stats-bar-inner">
+        <div class="stat-card">
+          <div class="stat-number">2,000<span class="stat-plus">+</span></div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">150</div>
+          <div class="stat-label">Point Inspection</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">5<span class="stat-plus">+</span></div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Cities: Patna &amp; Muzaffarpur</div>
+        </div>
+      </div>
+    </section>
+    <section class="range-section" aria-label="Shop by Budget">
+      <div class="range-inner">
+        <div class="section-header"><h2>Shop by Budget</h2></div>
+        <p class="range-intro">
+          Find best second hand bikes from ₹50,000 to ₹2,00,000 and explore
+          certified pre-owned options that match your budget.
         </p>
-      </div>
-      <div class="budget-grid">
-        <a
-          class="budget-card"
-          href="inventory.html?maxPrice=50000"
-          aria-label="Find best second hand bike under ₹50,000"
-        >
-          <img src="./assets/images/price-range/1.webp" alt="Bike Image" />
-          <div class="budget-price">₹50,000</div>
-          <div class="budget-top">Find best second hand bike under ₹50,000</div>
-        </a>
-        <a
-          class="budget-card"
-          href="inventory.html?maxPrice=75000"
-          aria-label="Find best second hand bike under ₹75,000"
-        >
-          <img src="./assets/images/price-range/2.webp" alt="Bike Image" />
-          <div class="budget-price">₹75,000</div>
-          <div class="budget-top">Find best second hand bike under ₹75,000</div>
-        </a>
-        <a
-          class="budget-card"
-          href="inventory.html?maxPrice=100000"
-          aria-label="Find best second hand bike under ₹1,00,000"
-        >
-          <img src="./assets/images/price-range/3.webp" alt="Bike Image" />
-          <div class="budget-price">₹1,00,000</div>
-          <div class="budget-top">
-            Find best second hand bike under ₹1,00,000
-          </div>
-        </a>
-        <a
-          class="budget-card"
-          href="inventory.html?maxPrice=125000"
-          aria-label="Find best second hand bike under ₹1,25,000"
-        >
-          <img src="./assets/images/price-range/4.webp" alt="Bike Image" />
-          <div class="budget-price">₹1,25,000</div>
-          <div class="budget-top">
-            Find best second hand bike under ₹1,25,000
-          </div>
-        </a>
-        <a
-          class="budget-card"
-          href="inventory.html?maxPrice=150000"
-          aria-label="Find best second hand bike under ₹1,50,000"
-        >
-          <img src="./assets/images/price-range/5.webp" alt="Bike Image" />
-          <div class="budget-price">₹1,50,000</div>
-          <div class="budget-top">
-            Find best second hand bike under ₹1,50,000
-          </div>
-        </a>
-        <a
-          class="budget-card"
-          href="inventory.html?maxPrice=200000"
-          aria-label="Find best second hand bike under ₹2,00,000"
-        >
-          <img src="./assets/images/price-range/6.webp" alt="Bike Image" />
-          <div class="budget-price">₹2,00,000</div>
-          <div class="budget-top">
-            Find best second hand bike under ₹2,00,000
-          </div>
-        </a>
-      </div>
-    </section>
-    <section class="book-service-section" aria-label="Book a Service">
-      <div class="book-service-container">
-        <div class="book-service-left">
-          <h2>Quality Service<br />at Your Convenience</h2>
-          <div class="service-cards">
-            <div class="svc-card">
-              <div>
-                <img
-                  class="svc-icon"
-                  src="./assets/images/service-home/1.webp"
-                  alt="Fast Track Service"
-                />
-              </div>
-              <h4>Fast Track Service</h4>
-              <p>
-                Eliminate waiting with our lightning-fast service turnaround.
-              </p>
+        <div class="range-container">
+          <a class="range-card" href="inventory.html?maxPrice=50000">
+            <img
+              class="range-image"
+              src="./assets/images/price-range/1.webp"
+              alt="Used bikes under ₹50,000"
+              loading="lazy"
+            />
+            <div class="range-title">Under ₹50,000</div>
+            <div class="range-sub">
+              Find the best second hand bikes under ₹50,000
             </div>
-            <div class="svc-card">
-              <div>
-                <img
-                  class="svc-icon"
-                  src="./assets/images/service-home/2.webp"
-                  alt="Reliable Service"
-                />
-              </div>
-              <h4>Reliable</h4>
-              <p>Serviced with care for peak performance and safe rides.</p>
+          </a>
+          <a class="range-card" href="inventory.html?maxPrice=75000">
+            <img
+              class="range-image"
+              src="./assets/images/price-range/2.webp"
+              alt="Used bikes under ₹75,000"
+              loading="lazy"
+            />
+            <div class="range-title">Under ₹75,000</div>
+            <div class="range-sub">
+              Find the best second hand bikes under ₹75,000
             </div>
-            <div class="svc-card">
-              <div>
-                <img
-                  class="svc-icon"
-                  src="./assets/images/service-home/3.webp"
-                  alt="Economical Service"
-                />
-              </div>
-              <h4>Economical</h4>
-              <p>Expert service made affordable for every two-wheeler.</p>
+          </a>
+          <a class="range-card" href="inventory.html?maxPrice=100000">
+            <img
+              class="range-image"
+              src="./assets/images/price-range/3.webp"
+              alt="Used bikes under ₹1,00,000"
+              loading="lazy"
+            />
+            <div class="range-title">Under ₹1,00,000</div>
+            <div class="range-sub">
+              Find the best second hand bikes under ₹1,00,000
             </div>
-            <div class="svc-card">
-              <div>
-                <img
-                  class="svc-icon"
-                  src="./assets/images/service-home/4.webp"
-                  alt="Expert Technicians"
-                />
-              </div>
-              <h4>Expert Technicians</h4>
-              <p>
-                Highly trained technicians ensuring a quality service everytime.
-              </p>
+          </a>
+          <a class="range-card" href="inventory.html?maxPrice=125000">
+            <img
+              class="range-image"
+              src="./assets/images/price-range/4.webp"
+              alt="Used bikes under ₹1,25,000"
+              loading="lazy"
+            />
+            <div class="range-title">Under ₹1,25,000</div>
+            <div class="range-sub">
+              Find the best second hand bikes under ₹1,25,000
             </div>
-          </div>
-          <a
-            class="book-service-btn"
-            href="https://wa.me/917280012222?text=Hi%20Ok%20Motors%2C%20I%20want%20to%20book%20a%20service%20for%20my%20vehicle.%20Please%20help."
-            target="_blank"
-            rel="noopener noreferrer"
-            >Book a Service Now</a
-          >
-        </div>
-        <div class="book-service-right">
-          <img
-            src="./assets/images/oil products/service.png"
-            alt="Service"
-            loading="lazy"
-          />
+          </a>
+          <a class="range-card" href="inventory.html?maxPrice=150000">
+            <img
+              class="range-image"
+              src="./assets/images/price-range/5.webp"
+              alt="Used bikes under ₹1,50,000"
+              loading="lazy"
+            />
+            <div class="range-title">Under ₹1,50,000</div>
+            <div class="range-sub">
+              Find the best second hand bikes under ₹1,50,000
+            </div>
+          </a>
+          <a class="range-card" href="inventory.html?maxPrice=200000">
+            <img
+              class="range-image"
+              src="./assets/images/price-range/6.webp"
+              alt="Used bikes under ₹2,00,000"
+              loading="lazy"
+            />
+            <div class="range-title">Under ₹2,00,000</div>
+            <div class="range-sub">
+              Find the best second hand bikes under ₹2,00,000
+            </div>
+          </a>
         </div>
       </div>
     </section>
-
+    <section class="trust-badges" aria-label="Why buy from Ok Motors">
+      <div class="trust-badges-inner">
+        <div class="badge-item">
+          <div class="badge-icon">
+            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+          </div>
+          <div class="badge-text">
+            <div class="badge-label">Verified Vehicles</div>
+            <div class="badge-sub">100% verified & quality checked</div>
+          </div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-icon">
+            <i class="fas fa-hand-holding-usd" aria-hidden="true"></i>
+          </div>
+          <div class="badge-text">
+            <div class="badge-label">Best Price Guarantee</div>
+            <div class="badge-sub">Transparent pricing, no hidden costs</div>
+          </div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-icon">
+            <i class="fas fa-file-alt" aria-hidden="true"></i>
+          </div>
+          <div class="badge-text">
+            <div class="badge-label">Free RC Transfer</div>
+            <div class="badge-sub">Complete documentation support</div>
+          </div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-icon">
+            <i class="fas fa-headset" aria-hidden="true"></i>
+          </div>
+          <div class="badge-text">
+            <div class="badge-label">24/7 Support</div>
+            <div class="badge-sub">Always here to help you</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="styles-section">
+      <div class="section-header">
+        <h2>Choose Your Style</h2>
+        <p>Explore quality-checked pre-owned bikes and cars.</p>
+      </div>
+      <div class="styles-container">
+        <a href="inventory.html?type=bike" class="style-card-link"
+          ><div class="style-card">
+            <img
+              src="https://images.pexels.com/photos/17394011/pexels-photo-17394011.jpeg?cs=srgb&dl=pexels-jisso-heby-597210750-17394011.jpg&fm=jpg"
+              alt="Premium pre-owned motorcycles at Ok Motors - Browse certified bikes with 150-point inspection and warranty in India"
+              loading="lazy"
+            />
+            <div class="style-content">
+              <h3>Bikes</h3>
+              <p>
+                Explore our wide range of motorcycles from commuters to sport
+                vehicles.
+              </p>
+              <span>View Bikes</span>
+            </div>
+          </div></a
+        >
+        <a href="inventory.html?type=car" class="style-card-link"
+          ><div class="style-card">
+            <img
+              src="https://i.pinimg.com/736x/4c/dd/d0/4cddd048bf0f7f7e972cd90c9d8a403c.jpg"
+              alt="Certified pre-owned cars at Ok Motors - Quality used cars from trusted brands with comprehensive inspection in India"
+              loading="lazy"
+            />
+            <div class="style-content">
+              <h3>Cars</h3>
+              <p>Find your perfect pre-owned car from trusted brands.</p>
+              <span>View Cars</span>
+            </div>
+          </div></a
+        >
+      </div>
+    </section>
     <section class="services-section">
       <div class="section-header">
         <h2 style="color: black">Our Services</h2>
@@ -869,71 +1094,51 @@
         </p>
       </div>
 
-      <div class="services-grid">
-        <div
-          class="service-card"
-          data-bg="https://wpblogassets.paytm.com/paytmblog/uploads/2022/01/21_Traffic-Fines_How-to-Check-and-Pay-Bangalore-Traffic-Fines-1-800x500.png"
-        >
-          <div class="service-row">
-            <div class="service-icon">🚦</div>
-            <div>
-              <h3>Traffic Challan Payment</h3>
-              <p>
-                Pay your Traffic Challans instantly and securely online. Check
-                pending fines and clear them hassle-free.
-              </p>
-            </div>
-          </div>
-          <button
-            class="service-btn"
-            onclick="location.href = 'tax-challan.html'"
-          >
-            Pay Now
-          </button>
+      <div class="services-container">
+        <div class="service-card">
+          <img
+            src="https://wpblogassets.paytm.com/paytmblog/uploads/2022/01/21_Traffic-Fines_How-to-Check-and-Pay-Bangalore-Traffic-Fines-1-800x500.png"
+            alt="Traffic Challan Payment"
+            loading="lazy"
+          />
+          <h3>Traffic Challan Payment</h3>
+          <p>
+            Pay your Traffic Challans instantly and securely online. Check
+            pending fines and clear them hassle-free.
+          </p>
+          <a href="tax-challan.html"
+            >Pay Now <i class="fas fa-arrow-right"></i
+          ></a>
         </div>
-
-        <div
-          class="service-card"
-          data-bg="https://bsmedia.business-standard.com/_media/bs/img/article/2024-11/17/full/1731861367-2866.jpg?im=FitAndFill=(826,465)"
-        >
-          <div class="service-row">
-            <div class="service-icon">🛡️</div>
-            <div>
-              <h3>Insurance Portal</h3>
-              <p>
-                Compare and purchase vehicle insurance plans. Renew existing
-                policies with just a few clicks.
-              </p>
-            </div>
-          </div>
-          <button
-            class="service-btn"
-            onclick="location.href = 'insaurance.html'"
-          >
-            Get Insured
-          </button>
+        <div class="service-card">
+          <img
+            src="https://bsmedia.business-standard.com/_media/bs/img/article/2024-11/17/full/1731861367-2866.jpg?im=FitAndFill=(826,465)"
+            alt="Insurance Portal"
+            loading="lazy"
+          />
+          <h3>Insurance Portal</h3>
+          <p>
+            Compare and purchase vehicle insurance plans. Renew existing
+            policies with just a few clicks.
+          </p>
+          <a href="insaurance.html"
+            >Get Insured <i class="fas fa-arrow-right"></i
+          ></a>
         </div>
-
-        <div
-          class="service-card"
-          data-bg="https://www.reliancegeneral.co.in/SiteAssets/RgiclAssets/images/blogs-images/rc-transfer-how-to-transfer-vehicle-ownership.webp"
-        >
-          <div class="service-row">
-            <div class="service-icon">🔧</div>
-            <div>
-              <h3>Vehicle Documentation & Ownership Services</h3>
-              <p>
-                Assistance with vehicle registration, ownership transfer, and
-                other documentation services to keep your vehicle compliant.
-              </p>
-            </div>
-          </div>
-          <button
-            class="service-btn"
-            onclick="location.href = 'rto-services.html'"
-          >
-            Get Assistance
-          </button>
+        <div class="service-card">
+          <img
+            src="https://www.reliancegeneral.co.in/SiteAssets/RgiclAssets/images/blogs-images/rc-transfer-how-to-transfer-vehicle-ownership.webp"
+            alt="Vehicle Documentation & Ownership Services"
+            loading="lazy"
+          />
+          <h3>Vehicle Documentation & Ownership Services</h3>
+          <p>
+            Assistance with vehicle registration, ownership transfer, and other
+            documentation services to keep your vehicle compliant.
+          </p>
+          <a href="rto-services.html"
+            >Get Assistance <i class="fas fa-arrow-right"></i
+          ></a>
         </div>
       </div>
     </section>
@@ -1026,103 +1231,6 @@
       </div>
     </section>
 
-    <section class="styles-section">
-      <div class="styles-container">
-        <a href="inventory.html?type=bike" class="style-card-link"
-          ><div class="style-card">
-            <img
-              src="https://images.pexels.com/photos/17394011/pexels-photo-17394011.jpeg?cs=srgb&dl=pexels-jisso-heby-597210750-17394011.jpg&fm=jpg"
-              alt="Premium pre-owned motorcycles at Ok Motors - Browse certified bikes with 150-point inspection and warranty in India"
-              loading="lazy"
-            />
-            <div class="style-content">
-              <h3>Bikes</h3>
-              <p>
-                Explore our wide range of motorcycles from commuters to sport
-                vehicles.
-              </p>
-              <span>View Bikes</span>
-            </div>
-          </div></a
-        >
-        <a href="inventory.html?type=car" class="style-card-link"
-          ><div class="style-card">
-            <img
-              src="https://i.pinimg.com/736x/4c/dd/d0/4cddd048bf0f7f7e972cd90c9d8a403c.jpg"
-              alt="Certified pre-owned cars at Ok Motors - Quality used cars from trusted brands with comprehensive inspection in India"
-              loading="lazy"
-            />
-            <div class="style-content">
-              <h3>Cars</h3>
-              <p>Find your perfect pre-owned car from trusted brands.</p>
-              <span>View Cars</span>
-            </div>
-          </div></a
-        >
-      </div>
-    </section>
-
-    <section class="featured-bikes-section">
-      <div class="section-header">
-        <h2 style="color: black">Premium Pre-Owned Bikes</h2>
-        <span class="section-subtitle" style="color: black"
-          >Discover a curated selection of certified pre-owned bikes at Ok
-          Motors — inspected with a 150-point check, fitted with warranty
-          options, and priced transparently. Whether you're searching for
-          commuter motorcycles, premium cruisers, or sportbikes, find quality
-          used bikes for sale in Bihar (Muzaffarpur & Patna).</span
-        >
-      </div>
-      <div class="bike-slider-container">
-        <button class="slider-nav prev" aria-label="Previous vehicles">
-          <i class="fas fa-chevron-left"></i>
-        </button>
-        <div class="bike-slider"></div>
-        <button class="slider-nav next" aria-label="Next vehicles">
-          <i class="fas fa-chevron-right"></i>
-        </button>
-      </div>
-      <div class="featured-footer" style="text-align: center; margin-top: 18px">
-        <a
-          id="viewAllBikesBtn"
-          class="view-all view-all-count"
-          href="https://www.okmotors.in/inventory.html?type=bike"
-          aria-label="View all vehicles"
-          >View All</a
-        >
-      </div>
-    </section>
-
-    <section class="featured-cars-section">
-      <div class="section-header">
-        <h2 style="color: black">Premium Pre-Owned Cars</h2>
-        <span class="section-subtitle" style="color: black"
-          >Shop certified pre-owned cars at Ok Motors — inspected thoroughly,
-          backed by transparent pricing and warranty options. Find quality used
-          cars for sale in Bihar (Muzaffarpur & Patna) across trusted brands
-          like Maruti, Hyundai, Tata, Mahindra, Toyota, Honda and more.
-        </span>
-      </div>
-      <div class="bike-slider-container">
-        <button class="slider-nav prev" aria-label="Previous cars">
-          <i class="fas fa-chevron-left"></i>
-        </button>
-        <div class="car-slider"></div>
-        <button class="slider-nav next" aria-label="Next cars">
-          <i class="fas fa-chevron-right"></i>
-        </button>
-      </div>
-      <div class="featured-footer" style="text-align: center; margin-top: 18px">
-        <a
-          id="viewAllCarsBtn"
-          class="view-all view-all-count"
-          href="https://www.okmotors.in/inventory.html?type=car"
-          aria-label="View all cars"
-          >View All Cars</a
-        >
-      </div>
-    </section>
-
     <section
       class="brands-section bikes-brands-section"
       style="
@@ -1152,190 +1260,381 @@
           your old vehicle.</span
         >
       </div>
-      <div class="brands-grid" style="position: relative; z-index: 2">
-        <a
-          href="inventory.html?type=bike&brand=Royal%20Enfield"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="./assets/images/relogo.png"
-              alt="Royal Enfield motorcycles - Buy certified pre-owned Royal Enfield bikes at Ok Motors with warranty and inspection"
-              loading="lazy"
-            />
+      <div class="brands-marquee-wrap" style="position: relative; z-index: 2">
+        <div class="brand-marquee">
+          <div class="brand-track">
+            <a
+              href="inventory.html?type=bike&brand=Royal%20Enfield"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="./assets/images/relogo.png"
+                  alt="Royal Enfield motorcycles - Buy certified pre-owned Royal Enfield bikes at Ok Motors with warranty and inspection"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Royal Enfield</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Bajaj"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/bajaj-auto-logo.svg"
+                  alt="Bajaj motorcycles - Quality used Bajaj bikes for sale at Ok Motors with certified inspection"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Bajaj</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Hero"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/hero-motocorp-logo.svg"
+                  alt="Hero motorcycles - Certified pre-owned Hero bikes at Ok Motors with best prices in India"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Hero</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Yamaha"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/yamaha-2-1.svg"
+                  alt="Yamaha motorcycles - Pre-owned Yamaha bikes with warranty and comprehensive inspection at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Yamaha</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=KTM"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/ktm-logo-1.svg"
+                  alt="KTM motorcycles - Premium sports bikes and pre-owned KTM motorcycles at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>KTM</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=TVS"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/tvs-motor-logo.svg"
+                  alt="TVS motorcycles - Reliable used TVS bikes with certified quality at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>TVS</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Honda"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg"
+                  alt="Honda motorcycles - Quality pre-owned Honda bikes at Ok Motors with warranty"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Honda</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Royal%20Enfield"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="./assets/images/relogo.png"
+                  alt="Royal Enfield motorcycles - Buy certified pre-owned Royal Enfield bikes at Ok Motors with warranty and inspection"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Royal Enfield</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Bajaj"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/bajaj-auto-logo.svg"
+                  alt="Bajaj motorcycles - Quality used Bajaj bikes for sale at Ok Motors with certified inspection"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Bajaj</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Hero"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/hero-motocorp-logo.svg"
+                  alt="Hero motorcycles - Certified pre-owned Hero bikes at Ok Motors with best prices in India"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Hero</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Yamaha"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/yamaha-2-1.svg"
+                  alt="Yamaha motorcycles - Pre-owned Yamaha bikes with warranty and comprehensive inspection at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Yamaha</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=KTM"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/ktm-logo-1.svg"
+                  alt="KTM motorcycles - Premium sports bikes and pre-owned KTM motorcycles at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>KTM</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=TVS"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/tvs-motor-logo.svg"
+                  alt="TVS motorcycles - Reliable used TVS bikes with certified quality at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>TVS</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Honda"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg"
+                  alt="Honda motorcycles - Quality pre-owned Honda bikes at Ok Motors with warranty"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Honda</h3>
+            </a>
           </div>
-          <h3>Royal Enfield</h3>
-        </a>
-        <a
-          href="inventory.html?type=bike&brand=Bajaj"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/bajaj-auto-logo.svg"
-              alt="Bajaj motorcycles - Quality used Bajaj bikes for sale at Ok Motors with certified inspection"
-              loading="lazy"
-            />
+        </div>
+        <div class="brand-marquee reverse">
+          <div class="brand-track">
+            <a
+              href="inventory.html?type=bike&brand=Suzuki"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/suzuki-12.svg"
+                  alt="Suzuki motorcycles - Certified used Suzuki bikes including Hayabusa at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Suzuki</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Jawa"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://1000logos.net/wp-content/uploads/2021/04/Jawa-logo.png"
+                  alt="Jawa motorcycles - Classic pre-owned Jawa bikes at Ok Motors with inspection"
+                  loading="lazy"
+                  onerror="this.style.display = 'none'"
+                />
+              </div>
+              <h3>Jawa</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Harley-Davidson"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/harley-davidson-logo.svg"
+                  alt="Harley-Davidson motorcycles - Premium cruiser bikes and pre-owned Harley-Davidson at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Harley-Davidson</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Kawasaki"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/kawasaki-logo.svg"
+                  alt="Kawasaki motorcycles - High-performance bikes and pre-owned Kawasaki Ninja at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Kawasaki</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Triumph"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/logo-triumph.svg"
+                  alt="Triumph motorcycles - Premium British bikes and pre-owned Triumph at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Triumph</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=BMW"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/bmw-8.svg"
+                  alt="BMW motorcycles - Luxury touring bikes and pre-owned BMW motorcycles at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>BMW</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Suzuki"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/suzuki-12.svg"
+                  alt="Suzuki motorcycles - Certified used Suzuki bikes including Hayabusa at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Suzuki</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Jawa"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://1000logos.net/wp-content/uploads/2021/04/Jawa-logo.png"
+                  alt="Jawa motorcycles - Classic pre-owned Jawa bikes at Ok Motors with inspection"
+                  loading="lazy"
+                  onerror="this.style.display = 'none'"
+                />
+              </div>
+              <h3>Jawa</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Harley-Davidson"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/harley-davidson-logo.svg"
+                  alt="Harley-Davidson motorcycles - Premium cruiser bikes and pre-owned Harley-Davidson at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Harley-Davidson</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Kawasaki"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/kawasaki-logo.svg"
+                  alt="Kawasaki motorcycles - High-performance bikes and pre-owned Kawasaki Ninja at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Kawasaki</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=Triumph"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/logo-triumph.svg"
+                  alt="Triumph motorcycles - Premium British bikes and pre-owned Triumph at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Triumph</h3>
+            </a>
+            <a
+              href="inventory.html?type=bike&brand=BMW"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/bmw-8.svg"
+                  alt="BMW motorcycles - Luxury touring bikes and pre-owned BMW motorcycles at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>BMW</h3>
+            </a>
           </div>
-          <h3>Bajaj</h3>
-        </a>
-        <a
-          href="inventory.html?type=bike&brand=Hero"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/hero-motocorp-logo.svg"
-              alt="Hero motorcycles - Certified pre-owned Hero bikes at Ok Motors with best prices in India"
-              loading="lazy"
-            />
-          </div>
-          <h3>Hero</h3>
-        </a>
-        <a
-          href="inventory.html?type=bike&brand=Yamaha"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/yamaha-2-1.svg"
-              alt="Yamaha motorcycles - Pre-owned Yamaha bikes with warranty and comprehensive inspection at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Yamaha</h3>
-        </a>
-        <a
-          href="inventory.html?type=bike&brand=KTM"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/ktm-logo-1.svg"
-              alt="KTM motorcycles - Premium sports bikes and pre-owned KTM motorcycles at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>KTM</h3>
-        </a>
-        <a
-          href="inventory.html?type=bike&brand=TVS"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/tvs-motor-logo.svg"
-              alt="TVS motorcycles - Reliable used TVS bikes with certified quality at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>TVS</h3>
-        </a>
-        <a
-          href="inventory.html?type=bike&brand=Honda"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg"
-              alt="Honda motorcycles - Quality pre-owned Honda bikes at Ok Motors with warranty"
-              loading="lazy"
-            />
-          </div>
-          <h3>Honda</h3>
-        </a>
-        <a
-          href="inventory.html?type=bike&brand=Suzuki"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/suzuki-12.svg"
-              alt="Suzuki motorcycles - Certified used Suzuki bikes including Hayabusa at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Suzuki</h3>
-        </a>
-        <a
-          href="inventory.html?type=bike&brand=Jawa"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://1000logos.net/wp-content/uploads/2021/04/Jawa-logo.png"
-              alt="Jawa motorcycles - Classic pre-owned Jawa bikes at Ok Motors with inspection"
-              loading="lazy"
-              onerror="this.style.display = 'none'"
-            />
-          </div>
-          <h3>Jawa</h3>
-        </a>
-        <a
-          href="inventory.html?type=bike&brand=Harley-Davidson"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/harley-davidson-logo.svg"
-              alt="Harley-Davidson motorcycles - Premium cruiser bikes and pre-owned Harley-Davidson at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Harley-Davidson</h3>
-        </a>
-        <a
-          href="inventory.html?type=bike&brand=Kawasaki"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/kawasaki-logo.svg"
-              alt="Kawasaki motorcycles - High-performance bikes and pre-owned Kawasaki Ninja at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Kawasaki</h3>
-        </a>
-        <a
-          href="inventory.html?type=bike&brand=Triumph"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/logo-triumph.svg"
-              alt="Triumph motorcycles - Premium British bikes and pre-owned Triumph at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Triumph</h3>
-        </a>
-        <a
-          href="inventory.html?type=bike&brand=BMW"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/bmw-8.svg"
-              alt="BMW motorcycles - Luxury touring bikes and pre-owned BMW motorcycles at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>BMW</h3>
-        </a>
+        </div>
       </div>
     </section>
 
@@ -1367,246 +1666,493 @@
           experience.</span
         >
       </div>
-      <div class="brands-grid" style="position: relative; z-index: 2">
-        <a
-          href="inventory.html?type=car&brand=Maruti"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/maruti-suzuki-logo.svg"
-              alt="Maruti Suzuki cars - Best certified pre-owned Maruti cars at Ok Motors with warranty and inspection"
-              loading="lazy"
-            />
+      <div class="brands-marquee-wrap" style="position: relative; z-index: 2">
+        <div class="brand-marquee">
+          <div class="brand-track">
+            <a
+              href="inventory.html?type=car&brand=Maruti"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/maruti-suzuki-logo.svg"
+                  alt="Maruti Suzuki cars - Best certified pre-owned Maruti cars at Ok Motors with warranty and inspection"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Maruti</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Hyundai"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/hyundai-motor-company-2.svg"
+                  alt="Hyundai cars - Certified pre-owned Hyundai vehicles at Ok Motors with comprehensive inspection"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Hyundai</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Tata"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/tata-logo.svg"
+                  alt="Tata Motors cars - Quality used Tata vehicles including Nexon and Harrier at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Tata</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Mahindra"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/mahindra-mahindra-logo.svg"
+                  alt="Mahindra cars - Reliable pre-owned Mahindra SUVs and vehicles at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Mahindra</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Toyota"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/toyota-7.svg"
+                  alt="Toyota cars - Premium used Toyota vehicles including Fortuner and Innova at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Toyota</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Honda"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg"
+                  alt="Honda cars - Quality pre-owned Honda City, Amaze and other vehicles at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Honda</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Kia"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/kia-4.svg"
+                  alt="Kia cars - Modern certified pre-owned Kia Seltos and Sonet at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Kia</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Renault"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/renault.svg"
+                  alt="Renault cars - European pre-owned Renault vehicles at Ok Motors with warranty"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Renault</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Nissan"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/nissan-6.svg"
+                  alt="Nissan cars - Certified used Nissan vehicles with quality inspection at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Nissan</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Maruti"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/maruti-suzuki-logo.svg"
+                  alt="Maruti Suzuki cars - Best certified pre-owned Maruti cars at Ok Motors with warranty and inspection"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Maruti</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Hyundai"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/hyundai-motor-company-2.svg"
+                  alt="Hyundai cars - Certified pre-owned Hyundai vehicles at Ok Motors with comprehensive inspection"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Hyundai</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Tata"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/tata-logo.svg"
+                  alt="Tata Motors cars - Quality used Tata vehicles including Nexon and Harrier at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Tata</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Mahindra"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/mahindra-mahindra-logo.svg"
+                  alt="Mahindra cars - Reliable pre-owned Mahindra SUVs and vehicles at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Mahindra</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Toyota"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/toyota-7.svg"
+                  alt="Toyota cars - Premium used Toyota vehicles including Fortuner and Innova at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Toyota</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Honda"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg"
+                  alt="Honda cars - Quality pre-owned Honda City, Amaze and other vehicles at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Honda</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Kia"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/kia-4.svg"
+                  alt="Kia cars - Modern certified pre-owned Kia Seltos and Sonet at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Kia</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Renault"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/renault.svg"
+                  alt="Renault cars - European pre-owned Renault vehicles at Ok Motors with warranty"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Renault</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Nissan"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/nissan-6.svg"
+                  alt="Nissan cars - Certified used Nissan vehicles with quality inspection at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Nissan</h3>
+            </a>
           </div>
-          <h3>Maruti</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=Hyundai"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/hyundai-motor-company-2.svg"
-              alt="Hyundai cars - Certified pre-owned Hyundai vehicles at Ok Motors with comprehensive inspection"
-              loading="lazy"
-            />
+        </div>
+        <div class="brand-marquee reverse">
+          <div class="brand-track">
+            <a
+              href="inventory.html?type=car&brand=Volkswagen"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/volkswagen-10.svg"
+                  alt="Volkswagen cars - Premium German pre-owned vehicles including Polo and Vento at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Volkswagen</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Skoda"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/skoda-6.svg"
+                  alt="Skoda cars - European certified used Skoda vehicles at Ok Motors"
+                  loading="lazy"
+                  onerror="this.style.display = 'none'"
+                />
+              </div>
+              <h3>Skoda</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=MG"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/mg.svg"
+                  alt="MG Motors cars - Modern pre-owned MG Hector and Astor at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>MG</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Ford"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Ford_logo_flat.svg"
+                  alt="Ford cars - American used Ford EcoSport and Endeavour at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Ford</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Jeep"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/jeep-7.svg"
+                  alt="Jeep SUVs - Premium off-road vehicles and pre-owned Jeep Compass at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Jeep</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Mercedes-Benz"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/mercedes-benz-9.svg"
+                  alt="Mercedes-Benz cars - Luxury pre-owned Mercedes vehicles with certified inspection at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Mercedes-Benz</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=BMW"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/bmw-7.svg"
+                  alt="BMW cars - Premium luxury German vehicles and pre-owned BMW at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>BMW</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Audi"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/audi-11.svg"
+                  alt="Audi cars - Luxury German pre-owned vehicles including Q3, Q5 and A4 at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Audi</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Volkswagen"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/volkswagen-10.svg"
+                  alt="Volkswagen cars - Premium German pre-owned vehicles including Polo and Vento at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Volkswagen</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Skoda"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/skoda-6.svg"
+                  alt="Skoda cars - European certified used Skoda vehicles at Ok Motors"
+                  loading="lazy"
+                  onerror="this.style.display = 'none'"
+                />
+              </div>
+              <h3>Skoda</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=MG"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/mg.svg"
+                  alt="MG Motors cars - Modern pre-owned MG Hector and Astor at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>MG</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Ford"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Ford_logo_flat.svg"
+                  alt="Ford cars - American used Ford EcoSport and Endeavour at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Ford</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Jeep"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/jeep-7.svg"
+                  alt="Jeep SUVs - Premium off-road vehicles and pre-owned Jeep Compass at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Jeep</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Mercedes-Benz"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/mercedes-benz-9.svg"
+                  alt="Mercedes-Benz cars - Luxury pre-owned Mercedes vehicles with certified inspection at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Mercedes-Benz</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=BMW"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/bmw-7.svg"
+                  alt="BMW cars - Premium luxury German vehicles and pre-owned BMW at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>BMW</h3>
+            </a>
+            <a
+              href="inventory.html?type=car&brand=Audi"
+              class="brand-card"
+              style="text-decoration: none"
+            >
+              <div class="brand-logo">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/audi-11.svg"
+                  alt="Audi cars - Luxury German pre-owned vehicles including Q3, Q5 and A4 at Ok Motors"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Audi</h3>
+            </a>
           </div>
-          <h3>Hyundai</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=Tata"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/tata-logo.svg"
-              alt="Tata Motors cars - Quality used Tata vehicles including Nexon and Harrier at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Tata</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=Mahindra"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/mahindra-mahindra-logo.svg"
-              alt="Mahindra cars - Reliable pre-owned Mahindra SUVs and vehicles at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Mahindra</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=Toyota"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/toyota-7.svg"
-              alt="Toyota cars - Premium used Toyota vehicles including Fortuner and Innova at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Toyota</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=Honda"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg"
-              alt="Honda cars - Quality pre-owned Honda City, Amaze and other vehicles at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Honda</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=Kia"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/kia-4.svg"
-              alt="Kia cars - Modern certified pre-owned Kia Seltos and Sonet at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Kia</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=Renault"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/renault.svg"
-              alt="Renault cars - European pre-owned Renault vehicles at Ok Motors with warranty"
-              loading="lazy"
-            />
-          </div>
-          <h3>Renault</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=Nissan"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/nissan-6.svg"
-              alt="Nissan cars - Certified used Nissan vehicles with quality inspection at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Nissan</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=Volkswagen"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/volkswagen-10.svg"
-              alt="Volkswagen cars - Premium German pre-owned vehicles including Polo and Vento at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Volkswagen</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=Skoda"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/skoda-6.svg"
-              alt="Skoda cars - European certified used Skoda vehicles at Ok Motors"
-              loading="lazy"
-              onerror="this.style.display = 'none'"
-            />
-          </div>
-          <h3>Skoda</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=MG"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/mg.svg"
-              alt="MG Motors cars - Modern pre-owned MG Hector and Astor at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>MG</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=Ford"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Ford_logo_flat.svg"
-              alt="Ford cars - American used Ford EcoSport and Endeavour at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Ford</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=Jeep"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/jeep-7.svg"
-              alt="Jeep SUVs - Premium off-road vehicles and pre-owned Jeep Compass at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Jeep</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=Mercedes-Benz"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/mercedes-benz-9.svg"
-              alt="Mercedes-Benz cars - Luxury pre-owned Mercedes vehicles with certified inspection at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Mercedes-Benz</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=BMW"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/bmw-7.svg"
-              alt="BMW cars - Premium luxury German vehicles and pre-owned BMW at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>BMW</h3>
-        </a>
-        <a
-          href="inventory.html?type=car&brand=Audi"
-          class="brand-card"
-          style="text-decoration: none"
-        >
-          <div class="brand-logo">
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/audi-11.svg"
-              alt="Audi cars - Luxury German pre-owned vehicles including Q3, Q5 and A4 at Ok Motors"
-              loading="lazy"
-            />
-          </div>
-          <h3>Audi</h3>
-        </a>
+        </div>
       </div>
     </section>
     <section class="gallery-section">
@@ -1770,47 +2316,14 @@
       </div>
     </section>
 
-    <section class="trust-badges-section">
-      <div class="trust-badges-container">
-        <div class="trust-badge">
-          <div class="badge-icon">
-            <i class="fas fa-shield-alt"></i>
-          </div>
-          <h3>Verified Vehicles</h3>
-          <p>100% verified & quality checked</p>
-        </div>
-        <div class="trust-badge">
-          <div class="badge-icon">
-            <i class="fas fa-hand-holding-usd"></i>
-          </div>
-          <h3>Best Price Guarantee</h3>
-          <p>Transparent pricing, no hidden costs</p>
-        </div>
-        <div class="trust-badge">
-          <div class="badge-icon">
-            <i class="fas fa-file-alt"></i>
-          </div>
-          <h3>Free RC Transfer</h3>
-          <p>Complete documentation support</p>
-        </div>
-        <div class="trust-badge">
-          <div class="badge-icon">
-            <i class="fas fa-headset"></i>
-          </div>
-          <h3>24/7 Support</h3>
-          <p>Always here to help you</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="why-choose-section">
+    <section class="additional-info-section">
       <div class="section-header">
         <h2>Why Choose Ok Motors?</h2>
         <p>Your trusted partner for pre-owned vehicles in Bihar</p>
       </div>
       <div class="why-choose-grid">
-        <div class="choose-card">
-          <div class="choose-icon">
+        <div class="why-card">
+          <div class="why-icon">
             <i class="fas fa-clipboard-check"></i>
           </div>
           <h3>Quality Assured</h3>
@@ -1819,8 +2332,8 @@
             before listing. We ensure you get only the best condition vehicles.
           </p>
         </div>
-        <div class="choose-card">
-          <div class="choose-icon">
+        <div class="why-card">
+          <div class="why-icon">
             <i class="fas fa-rupee-sign"></i>
           </div>
           <h3>Easy Finance Options</h3>
@@ -1829,8 +2342,8 @@
             with minimal documentation for hassle-free financing.
           </p>
         </div>
-        <div class="choose-card">
-          <div class="choose-icon">
+        <div class="why-card">
+          <div class="why-icon">
             <i class="fas fa-exchange-alt"></i>
           </div>
           <h3>Best Exchange Value</h3>
@@ -1839,8 +2352,8 @@
             prices and transparent exchange deals.
           </p>
         </div>
-        <div class="choose-card">
-          <div class="choose-icon">
+        <div class="why-card">
+          <div class="why-icon">
             <i class="fas fa-truck"></i>
           </div>
           <h3>Home Delivery</h3>
@@ -1849,8 +2362,8 @@
             before making the final decision.
           </p>
         </div>
-        <div class="choose-card">
-          <div class="choose-icon">
+        <div class="why-card">
+          <div class="why-icon">
             <i class="fas fa-tools"></i>
           </div>
           <h3>After Sales Service</h3>
@@ -1859,8 +2372,8 @@
             our vehicles even after the sale.
           </p>
         </div>
-        <div class="choose-card">
-          <div class="choose-icon">
+        <div class="why-card">
+          <div class="why-icon">
             <i class="fas fa-award"></i>
           </div>
           <h3>5+ Years Experience</h3>
@@ -2796,8 +3309,9 @@
         else init();
       })();
     </script>
-      <script src="./scroll-anim.js" defer></script>
-  </body>
+    <script src="./scroll-anim.js" defer></script>
+  <script src="./nav-mega.js" defer></script>
+</body>
   <script>
     (function () {
       function isInternalHtmlLink(href) {

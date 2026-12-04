@@ -17,7 +17,10 @@ const BikePricesPage = () => {
   const token = localStorage.getItem("token");
   const auth = { headers: { Authorization: `Bearer ${token}` } };
 
-  const [bikes, setBikes] = useState([]);
+  const [allVehicles, setBikes] = useState([]);
+  const [type, setType] = useState("bike");
+  const bikes = allVehicles.filter((b) => (b.type || "bike") === type);
+  const label = type === "car" ? "car" : "bike";
   const [form, setForm] = useState(emptyBike);
   const [editId, setEditId] = useState(null);
   const [search, setSearch] = useState("");
@@ -52,6 +55,7 @@ const BikePricesPage = () => {
     setError("");
     const body = {
       ...form,
+      type,
       prices: form.prices
         .filter((p) => p.year !== "" && p.exShowroom !== "")
         .map((p) => ({
@@ -86,7 +90,7 @@ const BikePricesPage = () => {
   };
 
   const remove = async (id) => {
-    if (!window.confirm("Delete this bike and all its prices?")) return;
+    if (!window.confirm(`Delete this ${label} and all its prices?`)) return;
     await axios.delete(`${API}/${id}`, auth);
     load();
   };
@@ -106,16 +110,32 @@ const BikePricesPage = () => {
         }}
       />
       <div style={s.main}>
-        <h1 style={s.title}>Bike Prices</h1>
+        <h1 style={s.title}>Vehicle Prices</h1>
+        <div style={{ margin: "12px 0" }}>
+          {["bike", "car"].map((t) => (
+            <button
+              key={t}
+              type="button"
+              style={{ ...(type === t ? s.btn : s.btnGhost), marginRight: 8 }}
+              onClick={() => {
+                setType(t);
+                reset();
+                setError("");
+              }}
+            >
+              {t === "car" ? "Cars" : "Bikes"}
+            </button>
+          ))}
+        </div>
         <p style={s.sub}>
-          One entry per bike with its prices year by year. The website uses these for the used-bike
+          One entry per {label} with its prices year by year. The website uses these for the used-{label}
           valuation and on-road price.
         </p>
 
         <form onSubmit={save} style={s.card}>
           <div style={s.row}>
-            <input style={s.input} placeholder="Make (e.g. KTM)" value={form.make} onChange={set("make")} required />
-            <input style={s.input} placeholder="Model (e.g. 250 Duke)" value={form.model} onChange={set("model")} required />
+            <input style={s.input} placeholder={type === "car" ? "Make (e.g. Maruti)" : "Make (e.g. KTM)"} value={form.make} onChange={set("make")} required />
+            <input style={s.input} placeholder={type === "car" ? "Model (e.g. Swift)" : "Model (e.g. 250 Duke)"} value={form.model} onChange={set("model")} required />
             <input style={s.input} placeholder="Variant (e.g. Standard)" value={form.variant} onChange={set("variant")} />
             <input style={{ ...s.input, width: 300 }} placeholder="Photo URL" value={form.photoUrl} onChange={set("photoUrl")} />
             {form.photoUrl && <img src={form.photoUrl} alt="" style={{ width: 72, height: 48, objectFit: "contain" }} />}
@@ -144,14 +164,14 @@ const BikePricesPage = () => {
             </tbody>
           </table>
           <button type="button" style={s.btnGhost} onClick={addPrice}>+ Add year</button>{" "}
-          <button style={s.btn} type="submit">{editId ? "Update bike" : "Add bike"}</button>{" "}
+          <button style={s.btn} type="submit">{editId ? `Update ${label}` : `Add ${label}`}</button>{" "}
           {editId && <button style={s.btnGhost} type="button" onClick={reset}>Cancel</button>}
         </form>
         {error && <p style={{ color: "#dc2626" }}>{error}</p>}
 
         <input style={{ ...s.input, margin: "16px 0", maxWidth: 320 }} placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
         <p style={s.sub}>
-          Showing {shown.length} of {matches.length} ({bikes.length} bikes)
+          Showing {shown.length} of {matches.length} ({bikes.length} {label}s)
         </p>
 
         <div style={{ overflowX: "auto" }}>
@@ -188,7 +208,7 @@ const BikePricesPage = () => {
                 );
               })}
               {shown.length === 0 && (
-                <tr><td style={s.td} colSpan={7}>No bikes yet.</td></tr>
+                <tr><td style={s.td} colSpan={7}>No {label}s yet.</td></tr>
               )}
             </tbody>
           </table>

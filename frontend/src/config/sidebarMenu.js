@@ -88,7 +88,7 @@ export function getSidebarMenu(userRole) {
       path: "/announcements",
     },
     {
-      name: "Bike Prices",
+      name: "Vehicle Prices",
       icon: "Bike",
       path: "/bike-prices",
     },

@@ -14,7 +14,7 @@
     "-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));" +
     "mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));" +
     "animation:bb-ring 1.4s cubic-bezier(.65,0,.35,1) infinite}" +
-    "#bb-loader img{width:72px;height:72px;object-fit:contain}" +
+    "#bb-loader img{width:100px;height:100px;object-fit:contain}" +
     "@keyframes bb-ring{from{--bb-ring:0deg}to{--bb-ring:360deg}}";
   var style = document.createElement("style");
   style.textContent = css;
@@ -23,7 +23,7 @@
   var el = document.createElement("div");
   el.id = "bb-loader";
   el.innerHTML =
-    '<img src="' + base + 'assets/logos/logo.svg" alt="Loading" />';
+    '<img src="' + base + 'assets/images/company.png" alt="Loading" />';
   document.body.prepend(el);
 
   var done = false;
@@ -36,7 +36,7 @@
     window.dispatchEvent(new Event("bb:ready"));
     setTimeout(function () {
       el.remove();
-    }, 400);
+    }, 400);  
   }
   // let the ring complete one full lap (1.4s) before opening the page
   var started = Date.now();

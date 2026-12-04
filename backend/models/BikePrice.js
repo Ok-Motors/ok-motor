@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 
-// one document per bike (make + model + variant), prices per year inside
+// one document per vehicle (make + model + variant), prices per year inside.
+// Holds bikes and cars; old docs without `type` are bikes.
 const PriceSchema = new mongoose.Schema(
   {
     year: { type: Number, required: true },
@@ -17,6 +18,7 @@ PriceSchema.virtual("onRoad").get(function () {
 
 const BikePriceSchema = new mongoose.Schema(
   {
+    type: { type: String, enum: ["bike", "car"], default: "bike" },
     make: { type: String, required: true, trim: true },
     model: { type: String, required: true, trim: true },
     variant: { type: String, default: "", trim: true },

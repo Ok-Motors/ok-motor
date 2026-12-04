@@ -6,7 +6,7 @@ const canEdit = (req, res) => {
   return false;
 };
 
-const FIELDS = ["make", "model", "variant", "photoUrl", "prices"];
+const FIELDS = ["type", "make", "model", "variant", "photoUrl", "prices"];
 const pick = (body) =>
   Object.fromEntries(FIELDS.filter((k) => k in body).map((k) => [k, body[k]]));
 

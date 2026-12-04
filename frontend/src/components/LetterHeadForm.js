@@ -104,6 +104,11 @@ const LetterHeadForm = () => {
       return;
     }
 
+    if (/[ऀ-ॿ]/.test(formData.to + formData.subject + formData.message)) {
+      alert("Hindi text cannot be printed in the letter head PDF yet. Please type in English.");
+      return;
+    }
+
     const sanitize = (str) =>
       typeof str === "string" ? str.replace(/\t/g, " ") : str;
 
@@ -178,9 +183,11 @@ const LetterHeadForm = () => {
             });
           }
         } catch (err) {
-          console.warn(
-            "Failed to save to backend, continuing to PDF generation",
-            err,
+          console.warn("Failed to save to backend", err);
+          alert(
+            "Letter was NOT saved in history: " +
+              (err.response?.data?.message || err.message) +
+              ". The PDF will still be created.",
           );
         }
       }

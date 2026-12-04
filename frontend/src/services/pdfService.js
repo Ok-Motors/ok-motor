@@ -2252,12 +2252,44 @@ class PDFService {
   sanitizeTextForPDF(text) {
     if (!text) return "";
 
+    // The built-in PDF fonts only have Latin characters: convert what pasted
+    // text commonly carries, drop the rest (control characters crash pdf-lib).
     return String(text)
-      .replace(/₹/g, "Rs. ")
-      .replace(/\r\n?/g, "\n")
+      .replace(/\u20B9/g, "Rs. ")
+      .replace(/\r\n?|[\u0085\u2028\u2029]/g, "\n")
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201C\u201D]/g, '"')
+      .replace(/[\u2013\u2014]/g, "-")
+      .replace(/\u2022/g, "\u00B7")
+      .replace(/\u2026/g, "...")
       .replace(/\t/g, " ")
-      // Keep newlines: the letter layout splits paragraphs on them.
-      .replace(/[^\n -ÿ]/g, "");
+      .replace(/[^\n\x20-\x7E\xA0-\xFF]/g, "");
+  }
+
+  // splits text into lines that fit maxWidth (also breaks very long words)
+  wrapTextForPDF(text, font, size, maxWidth) {
+    const fits = (t) => font.widthOfTextAtSize(t, size) <= maxWidth;
+    const lines = [];
+    for (const paragraph of String(text).split("\n")) {
+      let line = "";
+      for (let word of paragraph.split(" ")) {
+        const test = line ? `${line} ${word}` : word;
+        if (fits(test)) {
+          line = test;
+          continue;
+        }
+        if (line) lines.push(line);
+        while (!fits(word)) {
+          let n = word.length - 1;
+          while (n > 1 && !fits(word.slice(0, n))) n--;
+          lines.push(word.slice(0, n));
+          word = word.slice(n);
+        }
+        line = word;
+      }
+      lines.push(line);
+    }
+    return lines;
   }
 
   async generateLetterHeadPDFOffline(letterData, previewOnly = false) {
@@ -2366,29 +2398,17 @@ class PDFService {
       });
       yPosition -= 40;
 
-      checkPageBreak(20);
-      currentPage.drawText("To,", {
-        x: 50,
-        y: yPosition,
-        size: headerFontSize,
-        font: fontBold,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 20;
+      // draws wrapped text, adding as many pages as needed
+      const drawBlock = (text, { x, size, f = font, width, gap }) => {
+        for (const line of this.wrapTextForPDF(text, f, size, width)) {
+          checkPageBreak(gap);
+          currentPage.drawText(line, { x, y: yPosition, size, font: f });
+          yPosition -= gap;
+        }
+      };
 
-      const toLines = sanitizedData.to.split("\n");
-      for (const line of toLines) {
-        checkPageBreak(20);
-        currentPage.drawText(line, {
-          x: 50,
-          y: yPosition,
-          size: headerFontSize,
-          font: font,
-          color: rgb(0, 0, 0),
-        });
-        yPosition -= 20;
-      }
-
+      drawBlock("To,", { x: 50, size: headerFontSize, f: fontBold, width: 500, gap: 20 });
+      drawBlock(sanitizedData.to, { x: 50, size: headerFontSize, width: 500, gap: 20 });
       yPosition -= 20;
 
       checkPageBreak(20);
@@ -2399,53 +2419,10 @@ class PDFService {
         font: fontBold,
         color: rgb(0, 0, 0),
       });
+      drawBlock(sanitizedData.subject, { x: 120, size: headerFontSize, f: fontBold, width: 430, gap: 20 });
+      yPosition -= 20;
 
-      currentPage.drawText(sanitizedData.subject, {
-        x: 120,
-        y: yPosition,
-        size: headerFontSize,
-        font: fontBold,
-        color: rgb(0, 0, 0),
-      });
-      yPosition -= 40;
-
-      const message = sanitizedData.message || "";
-      const maxWidth = 500;
-
-      const paragraphs = message.split("\n");
-
-      for (const paragraph of paragraphs) {
-        const words = paragraph.split(" ");
-        let line = "";
-
-        for (const word of words) {
-          const testLine = line + word + " ";
-          const textWidth = font.widthOfTextAtSize(testLine, contentFontSize);
-
-          if (textWidth > maxWidth) {
-            checkPageBreak(13);
-            currentPage.drawText(line, {
-              x: 50,
-              y: yPosition,
-              size: contentFontSize,
-              font: font,
-            });
-            line = word + " ";
-            yPosition -= 13;
-          } else {
-            line = testLine;
-          }
-        }
-
-        checkPageBreak(13);
-        currentPage.drawText(line, {
-          x: 50,
-          y: yPosition,
-          size: contentFontSize,
-          font: font,
-        });
-        yPosition -= 20;
-      }
+      drawBlock(sanitizedData.message || "", { x: 50, size: contentFontSize, width: 500, gap: 15 });
 
       checkPageBreak(100);
       yPosition -= 30;

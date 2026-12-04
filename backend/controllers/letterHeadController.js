@@ -2,7 +2,7 @@ const LetterHead = require("../models/LetterHead");
 const asyncHandler = require("express-async-handler");
 
 const createLetterHead = asyncHandler(async (req, res) => {
-  const { date, to, subject, message } = req.body;
+  const { date, to, recipientName, subject, message } = req.body;
 
   if (!date || !to || !subject || !message) {
     res.status(400);
@@ -13,6 +13,7 @@ const createLetterHead = asyncHandler(async (req, res) => {
     user: req.user._id,
     date,
     to,
+    recipientName,
     subject,
     message,
   });
@@ -71,6 +72,7 @@ const updateLetterHead = asyncHandler(async (req, res) => {
   if (letterHead) {
     letterHead.date = req.body.date || letterHead.date;
     letterHead.to = req.body.to || letterHead.to;
+    letterHead.recipientName = req.body.recipientName ?? letterHead.recipientName;
     letterHead.subject = req.body.subject || letterHead.subject;
     letterHead.message = req.body.message || letterHead.message;
 

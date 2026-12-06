@@ -1,4 +1,5 @@
 const SellLetter = require("../models/SellLetter");
+const scope = require("../utils/scope");
 const BuyLetter = require("../models/BuyLetter");
 const Vehicle = require("../models/Vehicle");
 const { regRegex: regexForReg, findFreshDuplicate } = require("../utils/regDup");
@@ -918,26 +919,14 @@ exports.getVehicleDetails = async (req, res) => {
     const [buyLetters, sellLetters, vehicles] = await Promise.all([
       BuyLetter.find({
         registrationNumber: new RegExp(registrationNumber, "i"),
-        $or: [
-          { user: req.user.id },
-          { visibility: "staff" },
-          ...(req.user.role === "staff" || req.user.role === "admin"
-            ? [{}]
-            : []),
-        ],
+        ...scope(req),
       })
         .sort({ createdAt: -1 })
         .limit(1),
 
       SellLetter.find({
         registrationNumber: new RegExp(registrationNumber, "i"),
-        $or: [
-          { user: req.user.id },
-          { visibility: "staff" },
-          ...(req.user.role === "staff" || req.user.role === "admin"
-            ? [{}]
-            : []),
-        ],
+        ...scope(req),
       })
         .sort({ createdAt: -1 })
         .limit(1),
@@ -1140,11 +1129,7 @@ exports.getSellLettersByRegistration = async (req, res) => {
 
     const sellLetters = await SellLetter.find({
       registrationNumber: new RegExp(registrationNumber, "i"),
-      $or: [
-        { user: req.user.id },
-        { visibility: "staff" },
-        ...(req.user.role === "staff" ? [{}] : []),
-      ],
+      ...scope(req),
     })
       .sort({ createdAt: -1 })
       .populate("user", "name role");
@@ -1158,11 +1143,7 @@ exports.getSellLettersByRegistration = async (req, res) => {
 exports.getMySellLetters = async (req, res) => {
   try {
     const sellLetters = await SellLetter.find({
-      $or: [
-        { user: req.user.id },
-        { visibility: "staff" },
-        ...(req.user.role === "staff" ? [{}] : []),
-      ],
+      ...scope(req),
     })
       .sort({ createdAt: -1 })
       .select("-__v")
@@ -1217,12 +1198,7 @@ exports.getSellLetterById = async (req, res) => {
   try {
     const sellLetter = await SellLetter.findOne({
       _id: req.params.id,
-      $or: [
-        { user: req.user.id },
-        { visibility: "staff" },
-
-        ...(req.user.role === "staff" ? [{}] : []),
-      ],
+      ...scope(req),
     })
       .populate(
         "pucId",

@@ -1,4 +1,5 @@
 const ServiceBill = require("../models/ServiceBill");
+const scope = require("../utils/scope");
 const { generateServiceBillPDF } = require("../utils/pdfGenerator");
 const fs = require("fs");
 const path = require("path");
@@ -235,9 +236,7 @@ exports.createServiceBill = async (req, res) => {
 exports.getServiceBills = async (req, res) => {
   try {
     const query =
-      req.user.role === "staff" || req.user.role === "admin"
-        ? {}
-        : { user: req.user.id };
+      scope(req);
     const serviceBills = await ServiceBill.find(query)
       .sort({ createdAt: -1 })
       .populate("user", "name role");
@@ -266,11 +265,7 @@ exports.getServiceBillsByRegistration = async (req, res) => {
 
     const serviceBills = await ServiceBill.find({
       registrationNumber: new RegExp(registrationNumber, "i"),
-      $or: [
-        { user: req.user.id },
-        { visibility: "staff" },
-        ...(req.user.role === "staff" ? [{}] : []),
-      ],
+      ...scope(req),
     })
       .sort({ createdAt: -1 })
       .populate("user", "name role");
@@ -393,11 +388,7 @@ exports.downloadServiceBillPDF = async (req, res) => {
       });
     }
 
-    let query = { _id: id };
-    if (req.user.role === "admin" || req.user.role === "staff") {
-    } else {
-      query.user = req.user.id;
-    }
+    const query = { _id: id, ...scope(req) };
 
     const serviceBill = await ServiceBill.findOne(query);
 
@@ -445,12 +436,7 @@ exports.getServiceBill = async (req, res) => {
 
     const serviceBill = await ServiceBill.findOne({
       _id: id,
-      $or: [
-        { user: req.user.id },
-        { visibility: "staff" },
-
-        ...(req.user.role === "staff" ? [{}] : []),
-      ],
+      ...scope(req),
     });
 
     if (!serviceBill) {
@@ -658,12 +644,7 @@ exports.generateServiceBillPDF = async (req, res) => {
 
     const serviceBill = await ServiceBill.findOne({
       _id: id,
-      $or: [
-        { user: req.user.id },
-        { visibility: "staff" },
-
-        ...(req.user.role === "staff" ? [{}] : []),
-      ],
+      ...scope(req),
     });
 
     if (!serviceBill) {

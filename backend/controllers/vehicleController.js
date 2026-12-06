@@ -1,4 +1,5 @@
 const Vehicle = require("../models/Vehicle");
+const scope = require("../utils/scope");
 const ImageKit = require("imagekit");
 
 let imagekit = null;
@@ -124,10 +125,7 @@ exports.getVehicles = async (req, res) => {
       conditions.vehicleModel = new RegExp(req.query.vehicleModel, "i");
     }
 
-    if (req.user.role === "staff" || req.user.role === "admin") {
-    } else {
-      conditions.$or = [{ user: req.user.id }, { visibility: "public" }];
-    }
+    Object.assign(conditions, scope(req));
 
     const vehicles = await Vehicle.find(conditions)
       .sort({ createdAt: -1 })

@@ -311,7 +311,7 @@ exports.getIncompleteLetters = async (req, res) => {
 
 exports.getOwnerDashboardStats = async (req, res) => {
   try {
-    const isPrivileged = req.user.role === "staff" || req.user.role === "admin";
+    const isPrivileged = req.user.role === "admin";
     const ownerId = req.user.id;
 
     const matchCriteria = isPrivileged

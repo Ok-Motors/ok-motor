@@ -24,6 +24,20 @@ const VehicleLetterDownloader = ({ letter, letterType = "sell", onClose }) => {
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadProgress, setDownloadProgress] = useState(0);
   const [downloadDocs, setDownloadDocs] = useState([]);
+  const [previewUrl, setPreviewUrl] = useState(null);
+  const previewMode = React.useRef(false);
+
+  // Preview opens the PDF in an in-page viewer; otherwise it downloads.
+  const deliver = (blob, filename) => {
+    const url = window.URL.createObjectURL(blob);
+    if (previewMode.current) return setPreviewUrl(url);
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", filename);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   const isSell = letterType !== "buy";
 
@@ -2337,15 +2351,9 @@ const VehicleLetterDownloader = ({ letter, letterType = "sell", onClose }) => {
 
       const pdfBytes = await pdfDoc.save();
       const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
       const reg =
         l.registrationNumber || l.vehicle?.registrationNumber || l._id;
-      link.setAttribute("download", `OKM-SELL-${reg}.pdf`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      deliver(blob, `OKM-SELL-${reg}.pdf`);
       setDownloadProgress(100);
     } catch (error) {
       console.error("Error generating Hindi PDF:", error);
@@ -2446,15 +2454,9 @@ const VehicleLetterDownloader = ({ letter, letterType = "sell", onClose }) => {
 
       const pdfBytes = await pdfDoc.save();
       const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
       const reg =
         l.registrationNumber || l.vehicle?.registrationNumber || l._id;
-      link.setAttribute("download", `OKM-SELL-${reg}.pdf`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      deliver(blob, `OKM-SELL-${reg}.pdf`);
       setDownloadProgress(100);
     } catch (error) {
       console.error("Error generating English PDF:", error);
@@ -2538,15 +2540,9 @@ const VehicleLetterDownloader = ({ letter, letterType = "sell", onClose }) => {
 
       const pdfBytes = await pdfDoc.save();
       const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
       const reg =
         l.registrationNumber || l.vehicle?.registrationNumber || l._id;
-      link.setAttribute("download", `OKM-BUY-${reg}.pdf`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      deliver(blob, `OKM-BUY-${reg}.pdf`);
       setDownloadProgress(100);
     } catch (error) {
       console.error("Error generating PDF:", error);
@@ -2628,15 +2624,9 @@ const VehicleLetterDownloader = ({ letter, letterType = "sell", onClose }) => {
 
       const pdfBytes = await pdfDoc.save();
       const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
       const reg =
         l.registrationNumber || l.vehicle?.registrationNumber || l._id;
-      link.setAttribute("download", `OKM-BUY-${reg}.pdf`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      deliver(blob, `OKM-BUY-${reg}.pdf`);
       setDownloadProgress(100);
     } catch (error) {
       console.error("Error generating English PDF:", error);
@@ -2933,8 +2923,9 @@ const VehicleLetterDownloader = ({ letter, letterType = "sell", onClose }) => {
     setShowDocumentModal(true);
   };
 
-  const handleDownloadClick = async () => {
+  const handleDownloadClick = async (preview = false) => {
     if (!letter) return;
+    previewMode.current = preview === true;
     const filtered = isSell
       ? buildFilteredDocsSell(letter.documents, docSelections)
       : buildFilteredDocsBuy(letter.documents, docSelections);
@@ -2950,7 +2941,11 @@ const VehicleLetterDownloader = ({ letter, letterType = "sell", onClose }) => {
         await downloadHindiPdfBuy(letter, filtered);
       else await downloadEnglishPdfBuy(letter, filtered);
     }
-    // After the PDF has been generated and downloaded, let the caller know.
+    if (previewMode.current) {
+      // keep `letter` alive; close the pickers only
+      setIsDownloading(false);
+      return;
+    }
     close();
   };
 
@@ -3140,11 +3135,48 @@ const VehicleLetterDownloader = ({ letter, letterType = "sell", onClose }) => {
                   fontWeight: "600",
                   cursor: "pointer",
                 }}
-                onClick={handleDownloadClick}
+                onClick={() => handleDownloadClick(false)}
               >
                 Download PDF
               </button>
+              <button
+                style={{
+                  flex: 1,
+                  padding: "10px 16px",
+                  backgroundColor: "#088395",
+                  color: "#ffffff",
+                  border: "none",
+                  borderRadius: "8px",
+                  fontSize: "14px",
+                  fontWeight: "600",
+                  cursor: "pointer",
+                }}
+                onClick={() => handleDownloadClick(true)}
+              >
+                Preview
+              </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {previewUrl && (
+        <div style={{ ...styles.modalOverlay, zIndex: 3000 }}>
+          <div style={{ background: "#fff", width: "min(900px, 95vw)", height: "92vh", borderRadius: 8, display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", padding: 12 }}>
+              <strong>Letter Preview</strong>
+              <button
+                onClick={() => {
+                  URL.revokeObjectURL(previewUrl);
+                  setPreviewUrl(null);
+                  previewMode.current = false;
+                  close();
+                }}
+              >
+                Close
+              </button>
+            </div>
+            <iframe src={previewUrl} title="Letter Preview" style={{ flex: 1, border: 0 }} />
           </div>
         </div>
       )}

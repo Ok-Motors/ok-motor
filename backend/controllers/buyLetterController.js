@@ -1,4 +1,5 @@
 const BuyLetter = require("../models/BuyLetter");
+const scope = require("../utils/scope");
 const SellLetter = require("../models/SellLetter");
 const Vehicle = require("../models/Vehicle");
 const { regRegex: regexForReg, findFreshDuplicate } = require("../utils/regDup");
@@ -721,11 +722,7 @@ exports.getBuyLetters = async (req, res) => {
     const limit = parseInt(req.query.limit) || 10;
 
     const conditions = {
-      $or: [
-        { user: req.user.id },
-        { visibility: "staff" },
-        ...(req.user.role === "staff" || req.user.role === "admin" ? [{}] : []),
-      ],
+      ...scope(req),
     };
 
     let query = BuyLetter.find(conditions)
@@ -809,11 +806,7 @@ exports.getBuyLettersByRegistration = async (req, res) => {
 
     const buyLetters = await BuyLetter.find({
       registrationNumber: new RegExp(registrationNumber, "i"),
-      $or: [
-        { user: req.user.id },
-        { visibility: "staff" },
-        ...(req.user.role === "staff" || req.user.role === "admin" ? [{}] : []),
-      ],
+      ...scope(req),
     }).sort({ createdAt: -1 });
 
     res.json(buyLetters);
@@ -826,12 +819,7 @@ exports.getBuyLetterById = async (req, res) => {
   try {
     const buyLetter = await BuyLetter.findOne({
       _id: req.params.id,
-      $or: [
-        { user: req.user.id },
-        { visibility: "staff" },
-
-        ...(req.user.role === "staff" ? [{}] : []),
-      ],
+      ...scope(req),
     })
       .populate(
         "pucId",
@@ -1044,12 +1032,7 @@ exports.saveBuyLetterPDF = async (req, res) => {
 
     const buyLetter = await BuyLetter.findOne({
       _id: id,
-      $or: [
-        { user: req.user.id },
-        { visibility: "staff" },
-
-        ...(req.user.role === "staff" ? [{}] : []),
-      ],
+      ...scope(req),
     });
 
     if (!buyLetter) {

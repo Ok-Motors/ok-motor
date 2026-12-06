@@ -4243,11 +4243,7 @@ const SellLetterHistory = () => {
                                     : "-"}
                                 </td>
                                 <td style={styles.tableCell}>
-                                  {letter.user && letter.user.role === "admin"
-                                    ? "admin"
-                                    : letter.user && letter.user.name
-                                      ? letter.user.name
-                                      : ""}
+                                  {letter.user?.name || ""}
                                 </td>
                                 <td style={styles.tableCell}>
                                   {(() => {
@@ -5032,9 +5028,7 @@ const SellLetterHistory = () => {
                                   fontWeight: "600",
                                 }}
                               >
-                                {letter.user && letter.user.role === "admin"
-                                  ? "admin"
-                                  : letter.user?.name || ""}
+                                {letter.user?.name || ""}
                               </span>
                             </div>
                             {letter.editedAt && (

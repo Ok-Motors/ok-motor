@@ -843,11 +843,7 @@ const AdvanceHistory = () => {
                             {formatDate(bill.createdAt)}
                           </td>
                           <td style={styles.tableCell}>
-                            {bill.user && bill.user.role === "admin"
-                              ? "admin"
-                              : bill.user && bill.user.name
-                                ? bill.user.name
-                                : ""}
+                            {bill.user?.name || ""}
                           </td>
                           <td style={styles.tableCell}>
                             <button
@@ -967,9 +963,7 @@ const AdvanceHistory = () => {
                           ],
                           [
                             "Created By",
-                            bill.user?.role === "admin"
-                              ? "admin"
-                              : bill.user?.name || "",
+                            bill.user?.name || "",
                           ],
                         ].map(([label, value]) => (
                           <div

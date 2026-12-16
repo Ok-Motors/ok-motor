@@ -374,6 +374,61 @@ exports.deleteVehicleImage = async (req, res) => {
   }
 };
 
+// Fields hidden from every public vehicle endpoint.
+const PUBLIC_VEHICLE_FIELDS = "-user -internalNotes -visibility";
+const PUBLIC_ACTIVE = {
+  $or: [{ isActive: { $ne: false } }, { isActive: { $exists: false } }],
+};
+
+// Single vehicle for the public website (vehicledetail.html?id=...).
+exports.getPublicVehicleById = async (req, res) => {
+  try {
+    if (!/^[a-f0-9]{24}$/i.test(req.params.id)) {
+      return res.status(404).json({ message: "Vehicle not found" });
+    }
+    const vehicle = await Vehicle.findOne({
+      _id: req.params.id,
+      ...PUBLIC_ACTIVE,
+    }).select(PUBLIC_VEHICLE_FIELDS);
+    if (!vehicle) {
+      return res.status(404).json({ message: "Vehicle not found" });
+    }
+    res.json(vehicle);
+  } catch (error) {
+    console.error("Error fetching public vehicle:", error);
+    res.status(500).json({ message: "Server Error" });
+  }
+};
+
+// XML sitemap of vehicles for sale, served as okmotors.in/sitemap-vehicles.xml (vercel rewrite).
+exports.getPublicVehicleSitemap = async (req, res) => {
+  try {
+    const vehicles = await Vehicle.find({
+      ...PUBLIC_ACTIVE,
+      availabilityStatus: { $in: ["Available", "Reserved"] },
+    })
+      .select("_id updatedAt")
+      .sort({ updatedAt: -1 })
+      .limit(5000) // ponytail: one sitemap file caps at 50k URLs; split into an index past that
+      .lean();
+    const urls = vehicles
+      .map(
+        (v) =>
+          `  <url>\n    <loc>https://www.okmotors.in/vehicledetail.html?id=${v._id}</loc>\n    <lastmod>${new Date(v.updatedAt).toISOString().slice(0, 10)}</lastmod>\n  </url>`,
+      )
+      .join("\n");
+    res
+      .type("application/xml")
+      .set("Cache-Control", "public, max-age=3600")
+      .send(
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      );
+  } catch (error) {
+    console.error("Error building vehicle sitemap:", error);
+    res.status(500).type("text/plain").send("Server Error");
+  }
+};
+
 exports.getPublicVehicleListings = async (req, res) => {
   try {
     const page = parseInt(req.query.page) || 1;
@@ -413,7 +468,7 @@ exports.getPublicVehicleListings = async (req, res) => {
     }
 
     const vehicles = await Vehicle.find(conditions)
-      .select("-user -internalNotes -visibility")
+      .select(PUBLIC_VEHICLE_FIELDS)
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit);

@@ -1,0 +1,709 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Terms & Conditions | Ok Motors</title>
+    <link rel="canonical" href="https://www.okmotors.in/terms" />
+    <meta
+      name="description"
+      content="Ok Motors terms and conditions covering guarantees, servicing, warranty, and buyer responsibilities."
+    />
+    <link
+      rel="preload"
+      href="/css/style.css"
+      as="style"
+      onload="this.rel = 'stylesheet'"
+    />
+    <link rel="stylesheet" href="/css/inventory.css" />
+    <noscript><link rel="stylesheet" href="/css/style.css" /></noscript>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var mobileMenuBtn = document.getElementById("mobileMenuBtn"),
+          headerNav = document.querySelector(".header-nav");
+        if (!mobileMenuBtn || !headerNav) return;
+
+        function setAriaExpanded(isOpen) {
+          mobileMenuBtn.setAttribute(
+            "aria-expanded",
+            isOpen ? "true" : "false",
+          );
+        }
+
+        mobileMenuBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          var isOpen = headerNav.classList.toggle("open");
+          setAriaExpanded(isOpen);
+          document.body.style.overflow = isOpen ? "hidden" : "";
+        });
+
+        headerNav.addEventListener("click", function (e) {
+          var link = e.target.closest && e.target.closest("a");
+          if (!link) return;
+
+          var parentDropdown = link.closest && link.closest(".nav-dropdown");
+          if (
+            parentDropdown &&
+            window.innerWidth <= 1024 &&
+            (link.classList.contains("dropdown-toggle") ||
+              link.classList.contains("nav-link"))
+          ) {
+            e.preventDefault();
+            parentDropdown.classList.toggle("open");
+            return;
+          }
+
+          if (window.innerWidth <= 1024) {
+            headerNav.classList.remove("open");
+            setAriaExpanded(false);
+            document.body.style.overflow = "";
+          }
+        });
+
+        window.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && headerNav.classList.contains("open")) {
+            headerNav.classList.remove("open");
+            setAriaExpanded(false);
+            document.body.style.overflow = "";
+          }
+        });
+
+        window.addEventListener("resize", function () {
+          if (
+            window.innerWidth > 1024 &&
+            headerNav.classList.contains("open")
+          ) {
+            headerNav.classList.remove("open");
+            setAriaExpanded(false);
+            document.body.style.overflow = "";
+          }
+        });
+      });
+    </script>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/terms.css" />
+    <script src="/js/top-banner.js" defer></script>
+    <link rel="stylesheet" href="/css/bb-theme.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AutoDealer",
+        "@id": "https://www.okmotors.in/#business",
+        "name": "Ok Motors",
+        "url": "https://www.okmotors.in/",
+        "logo": "https://www.okmotors.in/assets/images/relogo.png",
+        "image": "https://www.okmotors.in/assets/images/okmotor-og.jpg",
+        "description": "Certified pre-owned bikes and cars in Bihar with 150-point inspection, engine warranty, finance, insurance and RTO help.",
+        "telephone": "+917280012222",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Pillar No. 53, Bailey Road, Samanpura, Raja Bazar, Indrapuri",
+          "addressLocality": "Patna",
+          "addressRegion": "Bihar",
+          "postalCode": "800014",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 25.594095,
+          "longitude": 85.137566
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "10:00",
+            "closes": "20:30"
+          }
+        ],
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Patna"
+          },
+          {
+            "@type": "City",
+            "name": "Muzaffarpur"
+          },
+          {
+            "@type": "State",
+            "name": "Bihar"
+          }
+        ],
+        "priceRange": "₹50,000 - ₹25,00,000",
+        "foundingDate": "1989",
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100092409081953",
+          "https://www.instagram.com/ok_motors_patna/"
+        ]
+      }
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ok Motors" />
+    <meta property="og:title" content="Terms &amp; Conditions | Ok Motors" />
+    <meta
+      property="og:description"
+      content="Ok Motors terms and conditions covering guarantees, servicing, warranty, and buyer responsibilities."
+    />
+    <meta property="og:url" content="https://www.okmotors.in/terms" />
+    <meta
+      property="og:image"
+      content="https://www.okmotors.in/assets/images/okmotor-og.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://www.okmotors.in/assets/images/okmotor-og.jpg"
+    />
+  </head>
+  <body itemscope itemtype="https://schema.org/WebPage">
+    <script src="/js/preloader.js"></script>
+    <div class="top-banner" id="topBanner" role="banner">
+      <div class="top-banner-container">
+        <div class="top-banner-left" id="topBannerMessage"></div>
+        <div
+          class="top-banner-right"
+          id="topBannerActions"
+          aria-hidden="true"
+        ></div>
+      </div>
+    </div>
+    <header class="site-header" id="siteHeader">
+      <div class="header-container">
+        <a href="/" class="header-logo"
+          ><img
+            width="1020"
+            height="370"
+            src="/assets/images/okmotorbackweb.png"
+            alt="Ok Motors Logo"
+            itemprop="logo"
+        /></a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="/" class="nav-item">Home</a>
+          <div class="nav-item nav-dropdown" aria-haspopup="true">
+            <a
+              href="https://www.okmotors.in/inventory"
+              class="nav-link dropdown-toggle"
+              >Buy Vehicle
+              <i
+                class="fa fa-caret-down"
+                aria-hidden="true"
+                style="margin-left: 6px"
+              ></i
+            ></a>
+            <div
+              class="dropdown-menu"
+              role="menu"
+              aria-label="Buy Vehicle submenu"
+            >
+              <h4 class="dropdown-column-title">Cars</h4>
+              <a class="dropdown-item" href="/inventory?type=car&brand=Maruti"
+                >Maruti</a
+              ><a class="dropdown-item" href="/inventory?type=car&brand=Hyundai"
+                >Hyundai</a
+              ><a class="dropdown-item" href="/inventory?type=car&brand=Tata"
+                >Tata</a
+              ><a
+                class="dropdown-item"
+                href="/inventory?type=car&brand=Mahindra"
+                >Mahindra</a
+              ><a class="dropdown-item" href="/inventory?type=car&brand=Toyota"
+                >Toyota</a
+              ><a class="dropdown-item" href="/inventory?type=car&brand=Honda"
+                >Honda</a
+              >
+              <h4 class="dropdown-column-title">Vehicles</h4>
+              <a class="dropdown-item" href="/inventory?brand=Royal%20Enfield"
+                >Royal Enfield</a
+              ><a class="dropdown-item" href="/inventory?brand=Bajaj">Bajaj</a
+              ><a class="dropdown-item" href="/inventory?brand=Hero">Hero</a
+              ><a class="dropdown-item" href="/inventory?brand=Yamaha">Yamaha</a
+              ><a class="dropdown-item" href="/inventory?brand=KTM">KTM</a
+              ><a class="dropdown-item" href="/inventory?brand=TVS">TVS</a
+              ><a class="dropdown-item" href="/inventory?brand=Honda">Honda</a
+              ><a class="dropdown-item" href="/inventory?brand=Suzuki"
+                >Suzuki</a
+              >
+            </div>
+          </div>
+          <a href="https://www.okmotors.in/sell" class="nav-item"
+            >Sell Your Vehicle</a
+          >
+          <a href="https://www.okmotors.in/about" class="nav-item">About Us</a>
+          <div class="nav-item nav-dropdown" aria-haspopup="true">
+            <a href="#" class="nav-link dropdown-toggle"
+              >Services
+              <i
+                class="fa fa-caret-down"
+                aria-hidden="true"
+                style="margin-left: 6px"
+              ></i
+            ></a>
+            <div
+              class="dropdown-menu"
+              role="menu"
+              aria-label="Services submenu"
+            >
+              <a
+                class="dropdown-item"
+                href="https://www.okmotors.in/tax-challan"
+                >Traffic Challan</a
+              >
+              <a class="dropdown-item" href="https://www.okmotors.in/insurance"
+                >Insurance</a
+              >
+              <a
+                class="dropdown-item"
+                href="https://www.okmotors.in/rto-services"
+                >RTO Services</a
+              >
+            </div>
+          </div>
+          <a href="https://www.okmotors.in/finance" class="nav-item"
+            >Bike Finance</a
+          >
+          <a href="https://www.okmotors.in/updates" class="nav-item">Updates</a>
+          <a href="https://www.okmotors.in/contact" class="nav-item">Contact</a>
+          <div class="nav-item nav-dropdown" aria-haspopup="true">
+            <a href="#" class="nav-link dropdown-toggle"
+              >Vehicle Valuation
+              <i
+                class="fa fa-caret-down"
+                aria-hidden="true"
+                style="margin-left: 6px"
+              ></i
+            ></a>
+            <div
+              class="dropdown-menu"
+              role="menu"
+              aria-label="Vehicle Valuation submenu"
+            >
+              <a class="dropdown-item" href="/used-bike-valuation"
+                >Used Bike Valuation</a
+              ><a class="dropdown-item" href="/used-car-valuation"
+                >Used Car Valuation</a
+              >
+            </div>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <button
+            class="mobile-menu-btn"
+            aria-label="Toggle menu"
+            id="mobileMenuBtn"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="mobile-action-banner"
+        id="mobileActionBanner"
+        role="region"
+        aria-label="Quick actions"
+      >
+        <div class="mobile-action-container">
+          <a href="https://www.okmotors.in/sell" class="mobile-action"
+            >Sell Bike</a
+          >
+          <a
+            href="https://www.okmotors.in/inventory?type=used"
+            class="mobile-action"
+            >Buy Used Bike</a
+          >
+          <a href="https://www.okmotors.in/insurance" class="mobile-action"
+            >Insurance &amp; POC</a
+          >
+          <a href="https://www.okmotors.in/investment" class="mobile-action"
+            >Investment</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <style>
+      .mobile-action-banner {
+        display: none;
+        width: 100%;
+        background: #303e27;
+        align-items: center;
+        z-index: 500;
+      }
+      .mobile-action-container {
+        display: flex;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .mobile-action {
+        flex: 0 0 auto;
+        color: #f6faf7;
+        padding: 8px 10px;
+        border-radius: 18px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      @media (max-width: 1024px) {
+        .mobile-action-banner {
+          display: flex;
+          justify-content: space-between;
+        }
+      }
+
+      .service-card.bg-cover {
+        color: #fff;
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      }
+      .service-card .service-row {
+        position: relative;
+        z-index: 2;
+      }
+      .service-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgb(34, 34, 34);
+        opacity: 0.9;
+        z-index: 1;
+        pointer-events: none;
+        transition: opacity 180ms ease;
+      }
+      .service-card .service-btn {
+        background: rgba(255, 255, 255, 0.9);
+        color: #222;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        z-index: 2;
+      }
+    </style>
+
+    <script>
+      (function () {
+        try {
+          var banner = document.getElementById("mobileActionBanner");
+          var closeBtn = document.getElementById("mobileBannerClose");
+          if (!banner || !closeBtn) return;
+
+          function updateVisibility() {
+            var isMobile = window.matchMedia("(max-width:1024px)").matches;
+            var dismissed =
+              localStorage.getItem("mobileActionBannerDismissed") === "1";
+            if (isMobile && !dismissed) {
+              banner.setAttribute("aria-hidden", "false");
+            } else {
+              banner.setAttribute("aria-hidden", "true");
+            }
+          }
+
+          closeBtn.addEventListener("click", function () {
+            banner.setAttribute("aria-hidden", "true");
+            try {
+              localStorage.setItem("mobileActionBannerDismissed", "1");
+            } catch (e) {}
+          });
+
+          window.addEventListener("resize", updateVisibility);
+          window.addEventListener("orientationchange", updateVisibility);
+          document.addEventListener("DOMContentLoaded", updateVisibility);
+          updateVisibility();
+        } catch (e) {
+          console.error("mobile banner init error", e);
+        }
+      })();
+    </script>
+    <section
+      class="hero-section"
+      itemscope
+      itemtype="https://schema.org/WPHeader"
+    >
+      <div class="hero-slider">
+        <div
+          class="hero-slide active"
+          style="
+            background-image: url(&quot;https://m.media-amazon.com/images/I/71H3Wsh8rrL._AC_UF1000,1000_QL80_.jpg&quot;);
+          "
+        ></div>
+        <div
+          class="hero-slide"
+          style="
+            background-image: url(&quot;https://wallpapercave.com/wp/wp12477050.jpg&quot;);
+          "
+        ></div>
+        <div
+          class="hero-slide"
+          style="
+            background-image: url(&quot;https://www.bmw-m.com/content/dam/bmw/marketBMW_M/www_bmw-m_com/topics/magazine-article-pool/2024/wallpaper/m-wallpaper/3-0-csl/bmw-3-0-csl-mi-05.jpg&quot;);
+          "
+        ></div>
+        <div
+          class="hero-slide"
+          style="
+            background-image: url(&quot;https://wallpapers.com/images/hd/ktm-duke-390-front-angle-o247jx7vlg7ct83k.jpg&quot;);
+          "
+        ></div>
+        <div
+          class="hero-slide"
+          style="
+            background-image: url(&quot;https://www.hdwallpapers.in/download/bmw_f30_widebody_car_4k_8k_hd_cars-1366x768.jpg&quot;);
+          "
+        ></div>
+        <div
+          class="hero-slide"
+          style="
+            background-image: url(&quot;https://wallpapers.com/images/hd/ktm-duke-pictures-zapyw35oajg0sraj.jpg&quot;);
+          "
+        ></div>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-container">
+        <div class="hero-content">
+          <span class="hero-label">India's Trusted Vehicle Portal</span>
+          <h1 itemprop="headline" id="pageTitle">
+            <span class="hero-title-line1">Terms &</span>
+            <span class="hero-title-line2">Conditions</span>
+          </h1>
+          <p class="hero-subtitle">
+            Ride into freedom with the vehicle you've always wanted
+          </p>
+        </div>
+      </div>
+    </section>
+    <script>
+      (function () {
+        const slides = document.querySelectorAll(".hero-slide");
+        let currentSlide = 0;
+
+        function nextSlide() {
+          slides[currentSlide].classList.remove("active");
+          currentSlide = (currentSlide + 1) % slides.length;
+          slides[currentSlide].classList.add("active");
+        }
+
+        setInterval(nextSlide, 4000);
+      })();
+    </script>
+
+    <main class="main">
+      <section class="section" aria-labelledby="terms-heading">
+        <h2 id="terms-heading">Guarantee and Warranty</h2>
+        <ol>
+          <li>
+            The Seller provides a three-month guarantee on the overall engine of
+            the vehicle, starting from the date of delivery.
+          </li>
+          <li>
+            The Seller further provides a warranty on the engine for a period of
+            6 months to 1 year, starting from the date of delivery. This
+            warranty covers any defects in the engine that may affect its
+            performance or functionality.
+          </li>
+          <li>
+            Please note that the guarantee does not cover the clutch plate. Any
+            repairs or replacements required for the clutch plate shall be the
+            sole responsibility of the Buyer.
+          </li>
+        </ol>
+
+        <div class="note">
+          During the three-month guarantee period, it is mandatory for the Buyer
+          to schedule and complete monthly servicing of the vehicle. Failure to
+          do so may result in the expiration of the guarantee. However, the
+          warranty (as mentioned in point 2) will still be available to the
+          Buyer.
+        </div>
+
+        <p>
+          The initial three services come to you as a heartfelt gift, with no
+          cost involved, apart from the nominal charge for the engine oil if any
+          changes are required. However, for any additional spare parts,
+          excluding the engine itself, a reasonable fee will be applicable. In
+          addition, we kindly request a modest 50% labor charge to be included,
+          ensuring our dedicated team's exceptional service and attention to
+          detail.
+        </p>
+
+        <p class="note">
+          We kindly request your esteemed presence to provide us with the
+          cherished photocopies of the sell letter and transfer challan, as they
+          hold great significance in completing the process seamlessly. Your
+          cooperation in this regard is deeply appreciated.
+        </p>
+
+        <p>
+          In the event any potential defects are discovered post-purchase of the
+          vehicle, we humbly request you to promptly lodge a complaint via the
+          registered mobile number or email within a generous timeframe of 24
+          hours. Failure to adhere to this guideline may regrettably result in
+          the company incurring repair costs. Your timely communication is
+          greatly valued, fostering a harmonious partnership.
+        </p>
+
+        <p>
+          Once the issue has been addressed and resolved, the customer is kindly
+          requested to affix their signature at the relevant section on the bill
+          copy, acknowledging their satisfaction with the service provided.
+        </p>
+      </section>
+    </main>
+    <script>
+      (function () {
+        const header = document.getElementById("siteHeader");
+        if (!header) return;
+
+        const toggleScrolled = () => {
+          header.classList.toggle("scrolled", window.scrollY > 50);
+        };
+
+        window.addEventListener("scroll", toggleScrolled);
+        toggleScrolled();
+      })();
+    </script>
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-stars" style="margin: 10px 0">
+            <span class="star" style="color: gold; font-size: 1.5em"
+              ><i class="fa fa-star"></i
+            ></span>
+            <span class="star" style="color: gold; font-size: 1.5em"
+              ><i class="fa fa-star"></i
+            ></span>
+            <span class="star" style="color: gold; font-size: 1.5em"
+              ><i class="fa fa-star"></i
+            ></span>
+            <span class="star" style="color: gold; font-size: 1.5em"
+              ><i class="fa fa-star"></i
+            ></span>
+            <span class="star" style="color: gold; font-size: 1.5em"
+              ><i class="fa fa-star"></i
+            ></span>
+          </div>
+          <div class="logo">
+            <img
+              width="2000"
+              height="1500"
+              src="/assets/images/okmotor.png"
+              style="width: 220px"
+              alt="Ok Motors - India's Trusted Vehicle Portal for Premium Pre-Owned Bikes and Cars with 150-Point Inspection"
+            />
+          </div>
+          <p>Bringing the future of bike riding to you today.</p>
+          <div class="social-icons">
+            <a
+              href="https://www.facebook.com/people/OK-motors-Patna/100092409081953/?rdid=HgY7OAFmgYcvAsoC&share_url=https%253A%252F%252Fwww.facebook.com%252Fshare%252F1BpgmB9Azo%252F"
+              ><i class="fa-brands fa-facebook-f" style="color: #0400ff"></i
+            ></a>
+            <a
+              href="https://www.instagram.com/ok_motors_patna?igsh=MXdiYzU1NDZ6ankxZw%3D%3D"
+              aria-label="Visit our Instagram profile"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
+                alt="Instagram"
+                style="width: 20px"
+                loading="lazy"
+              />
+            </a>
+            <a href="https://wa.me/917280012222"
+              ><i class="fa-brands fa-whatsapp" style="color: #00a841"></i
+            ></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li>
+              <a href="/">Home</a>
+            </li>
+            <li>
+              <a href="https://www.okmotors.in/inventory">Buy Vehicle</a>
+            </li>
+            <li>
+              <a href="https://www.okmotors.in/sell">Sell Your Vehicle</a>
+            </li>
+            <li>
+              <a
+                href="https://www.okmotors.in/about"
+                aria-label="About Ok Motors"
+                >About Us</a
+              >
+            </li>
+            <li>
+              <a href="https://www.okmotors.in/tax-challan">Traffic Challan</a>
+            </li>
+            <li>
+              <a href="https://www.okmotors.in/insurance">Insurance</a>
+            </li>
+            <li>
+              <a href="https://www.okmotors.in/rto-services">RTO Services</a>
+            </li>
+            <li>
+              <a href="https://www.okmotors.in/updates">Updates</a>
+            </li>
+            <li>
+              <a href="https://www.okmotors.in/contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Resources</h3>
+          <ul>
+            <li>
+              <a href="https://www.okmotors.in/finance">Bike Finance</a>
+            </li>
+            <li>
+              <a href="https://www.okmotors.in/terms">Terms & Conditions</a>
+            </li>
+            <li>
+              <a href="/locations-bihar">Locations</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Contact Us</h3>
+          <p>
+            <i class="fas fa-map-marker-alt"></i> Pillar No. 53, Bailey Road,
+            Samanpura, Raja Bazar, Indrapuri, Patna, Bihar 800014
+          </p>
+          <span itemprop="telephone">+91 72800 12222</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 1989 Ok Motors. All rights reserved.</p>
+        <a href="https://www.pixelatenest.com/" style="color: #a9a9a9"
+          >Designed By Pixelate Nest</a
+        >
+      </div>
+    </footer>
+    <script></script>
+    <script src="/js/index.js"></script>
+    <script src="/js/scroll-anim.js" defer></script>
+    <script src="/js/nav-mega.js" defer></script>
+  </body>
+</html>

@@ -6,6 +6,8 @@ const { protect } = require("../middleware/auth");
 router.get("/public/listings", vehicleController.getPublicVehicleListings);
 
 router.get("/public/filters", vehicleController.getPublicFilters);
+router.get("/public/sitemap.xml", vehicleController.getPublicVehicleSitemap);
+router.get("/public/:id", vehicleController.getPublicVehicleById);
 
 router.use(protect);
 

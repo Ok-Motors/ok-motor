@@ -244,6 +244,12 @@ const VehicleCreate = () => {
         images: uploadedImages,
         primaryImage: uploadedImages[0] || null,
       };
+      // car-only fields: not shown for bikes, so don't save them
+      if (vehicleData.vehicleType === "Bike") {
+        delete vehicleData.transmission;
+        delete vehicleData.seatingCapacity;
+        delete vehicleData.bodyType;
+      }
 
       if (editVehicleId) {
         await axios.put(
@@ -787,6 +793,7 @@ const VehicleCreate = () => {
                     <option value="Other">Other</option>
                   </select>
                 </div>
+                {formData.vehicleType !== "Bike" && (
                 <div style={styles.formField}>
                   <label style={styles.formLabel}>Transmission</label>
                   <select
@@ -800,6 +807,7 @@ const VehicleCreate = () => {
                     <option value="Semi-Automatic">Semi-Automatic</option>
                   </select>
                 </div>
+                )}
                 <div style={styles.formField}>
                   <label style={styles.formLabel}>Kilometers Run</label>
                   <input
@@ -894,6 +902,8 @@ const VehicleCreate = () => {
                   </select>
                 </div>
 
+                {formData.vehicleType !== "Bike" && (
+                <>
                 <div style={styles.formField}>
                   <label style={styles.formLabel}>Seating Capacity</label>
                   <input
@@ -918,6 +928,8 @@ const VehicleCreate = () => {
                     placeholder="e.g., Sedan, Hatchback, SUV"
                   />
                 </div>
+                </>
+                )}
               </div>
             </div>
 

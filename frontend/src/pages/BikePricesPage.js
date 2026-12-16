@@ -14,6 +14,7 @@ const onRoad = (p) => num(p.exShowroom) + num(p.rto) + num(p.insurance) + num(p.
 const BikePricesPage = () => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
+  const isAdmin = user?.role === "admin"; // staff can only add; the API enforces it
   const token = localStorage.getItem("token");
   const auth = { headers: { Authorization: `Bearer ${token}` } };
 
@@ -201,8 +202,10 @@ const BikePricesPage = () => {
                     <td style={s.td}>{b.prices.length ? `${b.prices[0].year}–${last.year} (${b.prices.length})` : "—"}</td>
                     <td style={s.td}>{last ? inr(last.exShowroom) : "—"}</td>
                     <td style={s.td}>
+                      {isAdmin && (<>
                       <button style={s.link} onClick={() => edit(b)}>Edit</button>{" "}
                       <button style={{ ...s.link, color: "#dc2626" }} onClick={() => remove(b._id)}>Delete</button>
+                      </>)}
                     </td>
                   </tr>
                 );

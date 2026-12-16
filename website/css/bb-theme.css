@@ -1,0 +1,783 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..800&display=swap");
+/* Bike Builders look for Ok Motors: shared shell (header, fonts, animations) */
+@font-face {
+  font-family: "Clash Display";
+  src: url("/assets/fonts/ClashDisplay-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/assets/fonts/ClashDisplay-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/assets/fonts/ClashDisplay-Semibold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/assets/fonts/ClashDisplay-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1,
+h2,
+.hero-title-line1,
+.hero-title-line2,
+.section-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* header: solid black bar, logo left, white links right */
+.top-banner {
+  display: none !important;
+}
+.site-header,
+.top-banner ~ .site-header,
+.top-banner + .site-header,
+.site-header.scrolled {
+  top: 0;
+  border-radius: 0;
+  background: #000;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+.header-container {
+  width: 100%;
+  max-width: 1400px;
+  padding: 10px 4%;
+  transform: none;
+}
+.header-logo img {
+  height: 56px;
+  width: auto;
+  border-radius: 8px;
+}
+.header-nav {
+  gap: 28px;
+}
+.nav-item,
+.site-header.scrolled .nav-item,
+.nav-link,
+.site-header.scrolled .nav-dropdown .nav-link {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}
+.nav-item:hover,
+.nav-link:hover {
+  color: var(--primary-color, #cf1819);
+}
+@media (max-width: 1100px) {
+  .header-container {
+    padding: 8px 14px;
+  }
+}
+
+/* Scroll-triggered animations */
+.scroll-anim {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.scroll-anim.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.scroll-anim-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.scroll-anim-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.scroll-anim-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.scroll-anim-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-anim,
+  .scroll-anim-left,
+  .scroll-anim-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Site-wide font: DM Sans. Icon elements (i) are left alone. */
+:root {
+  --font-display: "DM Sans", system-ui, sans-serif !important;
+  --font-body: "DM Sans", system-ui, sans-serif !important;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+li,
+span:not([class*="fa"]),
+div:not([class*="fa"]),
+label,
+input,
+select,
+textarea,
+button:not([class*="fa"]),
+td,
+th {
+  font-family:
+    "DM Sans",
+    system-ui,
+    -apple-system,
+    sans-serif !important;
+}
+
+/* Buy Vehicle mega menu (nav-mega.js) */
+.mega-menu .mega {
+  display: flex;
+  gap: 16px;
+  text-align: left;
+}
+.mega-side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.mega-search {
+  padding: 10px 16px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  font-size: 14px;
+  color: #111;
+  background: #fff;
+  width: 100%;
+}
+.mega-tab {
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 16px;
+  color: #111;
+  cursor: pointer;
+}
+.mega-tab.active {
+  background: #eee;
+  font-weight: 600;
+}
+.mega-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 12px;
+  align-content: start;
+}
+.mega-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 6px;
+  border-radius: 12px;
+  color: #111 !important;
+  text-decoration: none;
+  font-size: 14px;
+  text-align: center;
+}
+.mega-item[hidden] {
+  display: none;
+}
+.mega-item:hover {
+  background: #f4f4f4;
+}
+.mega-item img {
+  width: 100%;
+  max-width: 110px;
+  height: 64px;
+  object-fit: contain;
+}
+@media (min-width: 1025px) {
+  .site-header .dropdown-menu.mega-menu {
+    position: fixed !important;
+    top: var(--mega-top, 76px) !important;
+    left: 50% !important;
+    right: auto !important;
+    width: min(920px, 94vw) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    max-height: 75vh;
+    overflow: auto;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    background: #fff;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  }
+  .nav-dropdown:has(> .mega-menu)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 30px;
+  }
+  .mega-side {
+    width: 200px;
+    flex-shrink: 0;
+    border-right: 1px solid #eee;
+    padding-right: 16px;
+  }
+}
+@media (max-width: 1024px) {
+  .mega-menu .mega {
+    flex-direction: column;
+  }
+  .mega-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* SEO info + FAQ blocks (native <details>, no JS) */
+.seo-info {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+  color: #333;
+  line-height: 1.7;
+}
+.seo-info h2 {
+  font-size: 1.6rem;
+  margin: 28px 0 12px;
+  color: #111;
+}
+.seo-info ul {
+  padding-left: 20px;
+  margin: 8px 0 16px;
+}
+.seo-info li {
+  margin-bottom: 6px;
+}
+.seo-info details {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  background: #fff;
+}
+.seo-info summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #111;
+}
+.seo-info details p {
+  margin: 10px 0 0;
+}
+
+/* width/height attrs only reserve space (aspect-ratio); any CSS size still wins */
+:where(img[width][height]) {
+  width: auto;
+  height: auto;
+}
+
+/* header stays black on every width; menu icon white */
+.site-header .header-container {
+  background-color: transparent;
+}
+.mobile-menu-btn,
+.mobile-menu-btn i {
+  color: #fff;
+}
+
+/* homepage sliders on phones: stacked card (photo on top), not the inventory list row */
+@media (max-width: 575px) {
+  :is(.bike-slider, .car-slider) .bike-card {
+    flex-direction: column;
+    height: auto;
+  }
+  :is(.bike-slider, .car-slider) .bike-card .image-container {
+    width: 100%;
+    height: 200px;
+    flex: none;
+  }
+  :is(.bike-slider, .car-slider) .bike-card .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  :is(.bike-slider, .car-slider) .bike-card .status-badge {
+    display: inline-block;
+  }
+  :is(.bike-slider, .car-slider) .bike-card .vehicle-meta {
+    display: block;
+  }
+  :is(.bike-slider, .car-slider) .bike-card {
+    flex: 0 0 100%;
+    min-width: 0;
+    max-width: none;
+  }
+  :is(.bike-slider, .car-slider) .bike-card .price-container {
+    align-items: stretch;
+  }
+  :is(.bike-slider, .car-slider) .bike-card .button-group {
+    width: 100%;
+  }
+  :is(.bike-slider, .car-slider) .bike-card .view-details-btn {
+    flex: 1 1 100%;
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+/* section subtitles are <span>s inside .section-header, so they caught the eyebrow style (caps, wide tracking) */
+.section-header .section-subtitle {
+  display: block;
+  max-width: 680px;
+  margin: 8px auto 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.6;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: center;
+}
+/* brand sections: title starts at the section padding, no stacked header/h2 margins */
+.brands-section .section-header {
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+.brands-section .section-header h2 {
+  margin-top: 0;
+}
+
+/* engine oil products: 3 per row, styled like the vehicle cards */
+.oil-products {
+  padding: 60px 5%;
+}
+.oil-products .section-header {
+  margin-bottom: 36px;
+}
+.oil-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.oil-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.oil-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+.oil-img {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+.oil-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.oil-card:hover .oil-img img {
+  transform: scale(1.05);
+}
+.oil-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  background: #28a745;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.oil-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 16px 16px;
+}
+.oil-body h3 {
+  font-size: 1.1rem;
+  margin: 0 0 6px;
+  color: #333;
+  transition: color 0.2s;
+}
+.oil-card:hover .oil-body h3 {
+  color: var(--primary-color, #cf1819);
+}
+.oil-desc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #666;
+  margin: 0 0 10px;
+}
+.oil-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.oil-specs span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #555;
+}
+.oil-specs i {
+  color: var(--primary-color, #cf1819);
+  font-size: 14px;
+}
+.oil-price {
+  margin-top: auto;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-color, #cf1819);
+  margin-bottom: 12px;
+}
+.oil-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.oil-buy {
+  flex: 1;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  background: var(--primary-color, #cf1819);
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.oil-buy:hover {
+  background: #303e27;
+}
+.oil-call {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--primary-color, #cf1819);
+  color: var(--primary-color, #cf1819);
+  background: #fff;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.oil-call:hover {
+  background: var(--primary-color, #cf1819);
+  color: #fff;
+}
+@media (max-width: 900px) {
+  .oil-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .oil-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* footer: 4 balanced columns, tight brand block (shared by every page) */
+.footer .footer-content {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.4fr;
+  gap: 40px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+.footer .footer-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.footer .footer-section h3 {
+  font-size: 1.1rem;
+  margin: 0 0 18px;
+}
+.footer .footer-section ul {
+  margin: 0;
+}
+.footer .footer-section ul li {
+  margin-bottom: 10px;
+}
+.footer .footer-section ul li:empty {
+  display: none;
+}
+.footer .footer-section a {
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+.footer .footer-section a:hover {
+  opacity: 1;
+}
+/* logo png is ~60% transparent padding: crop it to the artwork */
+.footer .logo img {
+  width: 190px !important;
+  height: 62px;
+  object-fit: cover;
+  display: block;
+}
+.footer .footer-section > p {
+  margin: 14px 0 0;
+  max-width: 260px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.footer .footer-stars {
+  order: 3;
+  margin: 14px 0 0 !important;
+}
+.footer .footer-stars .star {
+  font-size: 1em !important;
+}
+.footer .social-icons {
+  order: 4;
+  margin-top: 16px;
+  gap: 10px;
+}
+.footer .social-icons a {
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 1;
+}
+.footer .social-icons a i {
+  color: #fff !important;
+}
+.footer .social-icons a:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+.footer .footer-section > span {
+  margin-top: 4px;
+}
+.footer .footer-bottom {
+  max-width: 1200px;
+  margin: 48px auto 0;
+  padding-top: 20px;
+  font-size: 0.85rem;
+}
+.footer .footer-bottom p {
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .footer .footer-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 16px;
+  }
+  .footer .footer-content > .footer-section:first-child,
+  .footer .footer-content > .footer-section:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* featured vehicle cards: tighter vertical rhythm, full Book Now + round arrow */
+:is(.bike-slider, .car-slider) .bike-card .card-content {
+  padding: 14px 16px 16px;
+}
+:is(.bike-slider, .car-slider) .bike-card h3 {
+  margin: 0 0 2px;
+}
+:is(.bike-slider, .car-slider) .bike-card .vehicle-meta {
+  margin: 0 0 10px;
+}
+:is(.bike-slider, .car-slider) .bike-card .model {
+  margin-bottom: 10px;
+}
+:is(.bike-slider, .car-slider) .bike-card .details {
+  gap: 8px;
+  margin-bottom: 10px;
+}
+:is(.bike-slider, .car-slider) .bike-card .price-container {
+  margin-top: 8px;
+}
+:is(.bike-slider, .car-slider) .bike-card .emi {
+  margin: 2px 0 12px;
+}
+:is(.bike-slider, .car-slider) .bike-card .price-container .button-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+}
+:is(.bike-slider, .car-slider) .bike-card .button-group .contact-btn {
+  flex: 1;
+  height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 50px;
+  cursor: pointer;
+  background: var(--primary-color, #cf1819);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+:is(.bike-slider, .car-slider) .bike-card .button-group .view-details-btn {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: var(--primary-color, #cf1819);
+  border: 2px solid var(--primary-color, #cf1819);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+:is(.bike-slider, .car-slider) .bike-card .button-group .contact-btn:hover {
+  background: #303e27;
+}
+:is(.bike-slider, .car-slider)
+  .bike-card
+  .button-group
+  .view-details-btn:hover {
+  background: var(--primary-color, #cf1819);
+  color: #fff;
+  transform: translateX(2px);
+  box-shadow: none;
+}
+:is(.bike-slider, .car-slider) .bike-card:hover .vehicle-title {
+  color: var(--primary-color, #cf1819);
+}
+:is(.featured-bikes-section, .featured-cars-section) .section-header {
+  margin-bottom: 36px;
+}
+
+/* Our Services: equal-height cards, link pinned to the bottom */
+.services-section .services-container {
+  align-items: stretch;
+}
+.services-section .service-card {
+  justify-content: flex-start;
+}
+.services-section .service-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+.services-section .service-card p {
+  text-align: left;
+}
+.services-section .service-card > a {
+  margin-top: auto;
+}
+.services-section .service-points {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  text-align: left;
+}
+.services-section .service-points li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #444;
+}
+.services-section .service-points li::before {
+  content: "\f00c";
+  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free";
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-size: 0.8rem;
+  color: var(--primary-color, #cf1819);
+}
+.services-section .service-card > a i {
+  font-size: 1rem;
+  margin: 0;
+  background: none;
+  color: #1f8a3a;
+  -webkit-text-fill-color: #1f8a3a;
+  transition: transform 0.2s;
+}
+.services-section .service-card:hover > a i {
+  transform: translateX(3px);
+}
+
+/* Shop by Budget: visible subtitle, tighter spacing */
+.range-section .range-inner {
+  gap: 0;
+}
+.range-section .section-header {
+  margin-bottom: 8px;
+}
+.range-section .range-intro {
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0 0 28px;
+  padding: 0 8px;
+}

@@ -1,0 +1,346 @@
+.sell-hero-section {
+  overflow: hidden;
+}
+
+
+
+.page-title {
+  color: black !important;
+}
+
+
+
+.sell-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  background: white;
+  gap: 50px;
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
+
+.sell-section::before {
+  display: none;
+}
+
+.sell-content {
+  flex: 1;
+  min-width: 300px;
+  position: relative;
+  z-index: 1;
+}
+
+.sell-content h2 {
+  text-align: left;
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+  background: black;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sell-content p {
+  color: rgba(0, 0, 0, 0.8);
+  line-height: 1.8;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+  max-width: 600px;
+}
+
+.sell-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.sell-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  opacity: 0.9;
+  transition: all 0.3s ease;
+}
+
+.sell-step:hover {
+  opacity: 1;
+  transform: translateX(5px);
+}
+
+.step-number {
+  background: linear-gradient(135deg, #303e26, #4a5d3a);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.step-content h4 {
+  color: black;
+  margin: 0 0 5px 0;
+  font-size: 1.1rem;
+}
+
+.step-content p {
+  color: rgba(0, 0, 0, 0.7);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.sell-cta {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sell-cta .cta-button {
+  background: linear-gradient(90deg, #303e26, #4a5d3a);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 18px 45px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 5px 15px rgba(48, 62, 38, 0.3);
+}
+
+.sell-cta .cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(48, 62, 38, 0.4);
+}
+
+.sell-cta .cta-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #4a5d3a, #303e26);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+  border-radius: 30px;
+}
+
+.sell-cta .cta-button:hover::before {
+  opacity: 1;
+}
+
+
+
+.sell-form-container {
+  flex: 1;
+  min-width: 280px;
+  max-width: 100%;
+  position: relative;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  margin: 20px 0;
+}
+
+.sell-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.sell-form h3 {
+  color: black;
+  margin: 0 0 20px 0;
+  font-size: 1.5rem;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.sell-form h3::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #303e26, #4a5d3a);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: black;
+  font-size: 0.95rem;
+}
+
+.form-group label span {
+  color: #303e26;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: black;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px 24px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #303e26;
+  box-shadow: 0 0 0 3px rgba(48, 62, 38, 0.3);
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.image-upload-container {
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.image-upload-container:hover {
+  border-color: #303e26;
+  background: rgba(48, 62, 38, 0.1);
+}
+
+.image-upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+}
+
+.image-upload-label i {
+  font-size: 2rem;
+  color: #303e26;
+}
+
+.image-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.checkbox-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox-group input {
+  width: auto;
+}
+
+.checkbox-group label {
+  margin: 0;
+}
+
+.submit-btn {
+  background: linear-gradient(90deg, #303e26, #4a5d3a);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(48, 62, 38, 0.4);
+}
+
+@media (max-width: 768px) {
+  .sell-section {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .sell-content h2 {
+    text-align: center;
+  }
+
+  .sell-content p {
+    text-align: center;
+  }
+
+  .sell-steps {
+    align-items: center;
+  }
+
+  .sell-form-container {
+    width: 100%;
+    padding: 20px;
+    margin: 10px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .sell-form h3 {
+    font-size: 1.3rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 10px 12px;
+    width: 100%;
+  }
+
+  .submit-btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+
+  .sell-form-container {
+    padding: 15px;
+  }
+}

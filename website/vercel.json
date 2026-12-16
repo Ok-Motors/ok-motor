@@ -7,6 +7,26 @@
     {
       "source": "/software/:path*",
       "destination": "https://ok-motor-frontend.vercel.app/:path*"
+    },
+    {
+      "source": "/sitemap-vehicles.xml",
+      "destination": "https://backend.okmotors.in/api/vehicles/public/sitemap.xml"
+    },
+    {
+      "source": "/:page(about|book|contact|finance|guarantee|insurance|inventory|investment|locations-bihar|rto-services|sell|tax-challan|terms|updates|used-bike-valuation|used-car-valuation|vehicledetail)",
+      "destination": "/pages/:page"
+    },
+    {
+      "source": "/second-hand-bikes-:city",
+      "destination": "/location/second-hand-bikes-:city"
+    },
+    {
+      "source": "/buy-second-hand-bike-in-:city",
+      "destination": "/buy/buy-second-hand-bike-in-:city"
+    },
+    {
+      "source": "/sell-second-hand-bike-in-:city",
+      "destination": "/sell/sell-second-hand-bike-in-:city"
     }
   ],
   "headers": [
@@ -46,8 +66,104 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
         }
       ]
     }
-  ]
+  ],
+  "redirects": [
+    {
+      "source": "/sell-second-hand-bike-in-kishanganj-2",
+      "destination": "/sell-second-hand-bike-in-kishanganj",
+      "permanent": true
+    },
+    {
+      "source": "/buy-second-hand-bike-in-kishanganj-2",
+      "destination": "/buy-second-hand-bike-in-kishanganj",
+      "permanent": true
+    },
+    {
+      "source": "/second-hand-bikes-kishanganj-2",
+      "destination": "/second-hand-bikes-kishanganj",
+      "permanent": true
+    },
+    {
+      "source": "/insaurance.html",
+      "destination": "/insurance",
+      "permanent": true
+    },
+    {
+      "source": "/insaurance",
+      "destination": "/insurance",
+      "permanent": true
+    },
+    {
+      "source": "/second-hand-bikes-:city.html",
+      "destination": "/second-hand-bikes-:city",
+      "permanent": true
+    },
+    {
+      "source": "/location-bihar-city",
+      "has": [
+        {
+          "type": "query",
+          "key": "city",
+          "value": "(?<city>[a-z0-9-]+)"
+        }
+      ],
+      "destination": "/second-hand-bikes-:city",
+      "permanent": true
+    },
+    {
+      "source": "/location-bihar-city.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "city",
+          "value": "(?<city>[a-z0-9-]+)"
+        }
+      ],
+      "destination": "/second-hand-bikes-:city",
+      "permanent": true
+    },
+    {
+      "source": "/:page(about|book|contact|finance|guarantee|insurance|inventory|investment|locations-bihar|rto-services|sell|tax-challan|terms|updates|used-bike-valuation|used-car-valuation|vehicledetail).html",
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/pages/:page",
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/location-bihar-city",
+      "destination": "/locations-bihar",
+      "permanent": true
+    },
+    {
+      "source": "/location-bihar-city.html",
+      "destination": "/locations-bihar",
+      "permanent": true
+    },
+    {
+      "source": "/location/:page",
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/buy/:page",
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/sell/:page",
+      "destination": "/:page",
+      "permanent": true
+    }
+  ],
+  "cleanUrls": true
 }

@@ -26,6 +26,7 @@ import AdvanceHistory from "./components/AdvanceHistory";
 import SettingsPage from "./pages/SettingsPage";
 import AnnouncementPage from "./pages/AnnouncementPage";
 import BikePricesPage from "./pages/BikePricesPage";
+import ValuationPage from "./pages/ValuationPage";
 import VehicleCreate from "./components/VehicleCreate";
 import VehicleHistory from "./components/VehicleHistory";
 import GalleryManagement from "./components/GalleryManagement";
@@ -368,6 +369,14 @@ function App() {
             element={
               <PrivateRoute roles={["admin", "staff"]}>
                 <AnnouncementPage />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/bike-valuation"
+            element={
+              <PrivateRoute roles={["admin"]}>
+                <ValuationPage />
               </PrivateRoute>
             }
           />

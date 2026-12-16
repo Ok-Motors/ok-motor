@@ -25,6 +25,7 @@ const getAllowedOrigins = () => {
   const origins = [
     "http://127.0.0.1:5500",
     "http://localhost:3000",
+    "http://localhost:5500",
     "http://127.0.0.1:3000",
     "https://ok-motor-frontend.vercel.app",
     "https://ok-motor-git-main-ok-motor.vercel.app",
@@ -103,6 +104,7 @@ app.use("/api/updates", updatesRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/bikes", bikeRoutes);
 app.use("/api/bike-prices", require("./routes/bikePriceRoutes"));
+app.use("/api/valuation", require("./routes/valuationRoutes"));
 app.use("/api/insurance", require("./routes/insuranceRoutes"));
 app.use("/api/puc", require("./routes/pucRoutes"));
 

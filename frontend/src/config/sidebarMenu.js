@@ -168,5 +168,8 @@ export function getSidebarMenu(userRole) {
     return baseMenu.filter((item) => item.name !== "Staff");
   }
 
+  // valuation settings are admin only (the API enforces it too)
+  const at = baseMenu.findIndex((item) => item.path === "/bike-prices");
+  baseMenu.splice(at + 1, 0, { name: "Bike Valuation", icon: "Bike", path: "/bike-valuation" });
   return baseMenu;
 }

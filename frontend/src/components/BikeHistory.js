@@ -29,6 +29,21 @@ import logo1 from "../images/okmotorback.png";
 import VehicleLetterDownloader from "./common/VehicleLetterDownloader";
 import HistoryExportToolbar from "./HistoryExportToolbar";
 
+// pdf-lib's built-in Helvetica only encodes WinAnsi: a newline in an address/note or any
+// Devanagari/emoji character makes drawText throw and the whole PDF fails.
+const winAnsi = (v) =>
+  typeof v !== "string"
+    ? v
+    : v
+        .replace(/[\r\n\t]+/g, " ")
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/[^\x20-\x7E\xA0-\xFF]/g, "?");
+const cleanLetter = ({ documents, ...rest }) => ({
+  ...Object.fromEntries(Object.entries(rest).map(([k, v]) => [k, winAnsi(v)])),
+  documents,
+});
+
 const BikeHistory = ({ externalSearchTerm }) => {
   const { user, logout } = useContext(AuthContext);
   const [searchTerm, setSearchTerm] = useState("");
@@ -651,6 +666,7 @@ const BikeHistory = ({ externalSearchTerm }) => {
   };
 
   const downloadBuyLetterPDF = async (letter, language = "hindi") => {
+    letter = cleanLetter(letter);
     try {
       const template =
         language === "english" ? "englishbuyletter.pdf" : "buyletter.pdf";
@@ -804,6 +820,7 @@ const BikeHistory = ({ externalSearchTerm }) => {
   };
 
   const downloadSellLetterPDF = async (letter, language = "hindi") => {
+    letter = cleanLetter(letter);
     try {
       const template =
         language === "english" ? "englishsell.pdf" : "sellletter.pdf";
@@ -2100,6 +2117,7 @@ const BikeHistory = ({ externalSearchTerm }) => {
   }, [searchTerm]);
 
   const previewBuyLetterPDF = async (letter, language = "hindi") => {
+    letter = cleanLetter(letter);
     try {
       const template =
         language === "english" ? "englishbuyletter.pdf" : "buyletter.pdf";
@@ -2179,11 +2197,12 @@ const BikeHistory = ({ externalSearchTerm }) => {
       setShowPdfModal(true);
     } catch (error) {
       console.error("Error generating buy letter PDF preview:", error);
-      alert("Failed to generate buy letter PDF preview");
+      alert("Failed to generate buy letter PDF preview: " + (error.message || error));
     }
   };
 
   const previewSellLetterPDF = async (letter, language = "hindi") => {
+    letter = cleanLetter(letter);
     try {
       const template =
         language === "english" ? "englishsell.pdf" : "sellletter.pdf";
@@ -2262,7 +2281,7 @@ const BikeHistory = ({ externalSearchTerm }) => {
       setShowPdfModal(true);
     } catch (error) {
       console.error("Error generating sell letter PDF preview:", error);
-      alert("Failed to generate sell letter PDF preview");
+      alert("Failed to generate sell letter PDF preview: " + (error.message || error));
     }
   };
 
